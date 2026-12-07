@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_kst": "2026-12-07T19:42:01+09:00",
+  "generated_at_kst": "2026-12-08T07:47:01+09:00",
   "mode": "changed",
   "changed_count": 72,
   "verified_count": 72,
@@ -89,9 +89,9 @@
     "gate3_weapon_mesh_pass": 72,
     "sword_verified": "24/24",
     "gloves_verified": "24/24",
-    "min_peak_pcm": 0.9139,
-    "max_file_kb": 529.4,
-    "elapsed_sec": 4.28
+    "min_peak_pcm": 0.9197,
+    "max_file_kb": 535.1,
+    "elapsed_sec": 4.57
   },
   "top3": [
     {

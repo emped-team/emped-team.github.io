@@ -1,11 +1,31 @@
 {
   "version": 1,
-  "updated": "2026-12-07T20:12:00+09:00",
+  "updated": "2026-12-08T07:56:00+09:00",
   "slots": [
     "07:30",
     "19:30"
   ],
   "deliveries": [
+    {
+      "id": "2026-12-08-0730",
+      "date": "2026-12-08",
+      "slot": "07:30",
+      "status": "pass",
+      "title": "HeroCraft v1.3.3 PC Native · 풀스크린 3D 도장 로비 & 안티-화이트아웃 공방 · Frank 121클립(72/72 재촬영) · 분리형 .pck 핫패치 · 모바일 결재 인박스 & 아침 EDU 2편",
+      "summary": "HeroCraft v1.3.3(2e26f87) 07:30 KST 정기 납품! (1) 풀스크린 1080p Layer-20 3D 도장 로비·스타터 의상 자동 착용·3점 셀 안티-화이트아웃 공방(화이트아웃 0.007%/0.338% · ui_slop_critic FAIL=0), (2) Frank Pack 21 Wave 1 실모캡 121클립(2단 바운드·에어스크류·3단 차지·1:1 패링·커맨드 잡기 · drift 0.000000m) + 72/72 매트릭스 전수 3중 게이트 PASS, (3) Option A 2-레포 분리 + HeroCraft.exe(104.21MB)/HeroCraft.pck(828.49MB) 0.5초 핫패치·3초/1PC 2인 런처·모바일 390px 결재 인박스·8모듈 해체, (4) 81.57초 자연 호흡 Hyunsu 3분할 릴스(34.04MB) + 06:30 아침 한줌(Algo.05) & Design2Code(NAACL 2025) 동봉. [토큰 원장] 12.43M / 15.0M OK (총괄 6.79M · 병렬워커 4.61M · 비서 1.02M).",
+      "report": "./reports/2026-12-08-0730/",
+      "windows_download_url": "https://github.com/emped-team/emped-team.github.io/releases/latest/download/HeroCraft-win64.zip",
+      "clip_url": "https://emped-team.github.io/emped/assets/clips/v133_lobby_workshop_3s.mp4",
+      "reels_url": "https://emped-team.github.io/emped/assets/reels/patchnote_2026-12-08_v133.mp4",
+      "reels_local_path": "site/assets/reels/patchnote_2026-12-08_v133.mp4",
+      "reels_title": "📦 12/08 아침 정기 납품 패치노트 3분할 릴스 (v1.3.3 · 81.6초 자연 호흡 Hyunsu · 풀스크린 3D 로비 + Frank 121클립 + .pck 핫패치·모바일 결재)",
+      "morning_hanjum_title": "Algo.05 · 동적 계획법(DP) · 편집 거리 · 서열 정렬",
+      "morning_hanjum_url": "https://emped-team.github.io/emped/learning/wiki/algorithms/algo05_dp_edit_distance_sequence_alignment",
+      "morning_paper_title": "Design2Code · 시각 프론트엔드 코드 생성 벤치마크 (NAACL 2025, arXiv:2403.03163)",
+      "morning_paper_url": "https://emped-team.github.io/emped/learning/wiki/papers/2025_si_design2code_frontend",
+      "commit": "2e26f87",
+      "auditor": "[DELIVERY-AUDITOR] APPROVE (P0=0·P1=0·P2=3 · v1.3.3 2e26f87 · HeroCraft.pck 868,735,784B SHA256 ea71aecfbef0 실측 일치 · Vulkan 1280x720 풀스크린 3D 도장 로비 부팅 PASS · 81.57s Hyunsu +1% 3분할 릴스 34.04MB auto_upload=false 6/6 키프레임 말줄임 0건 · 아침 EDU 2편 1:1 일치 · PII/타사IP/F1~F4/EMPED단독표기 0건 PASS)."
+    },
     {
       "id": "2026-12-07-1930",
       "date": "2026-12-07",
