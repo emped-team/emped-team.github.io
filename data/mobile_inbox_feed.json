@@ -1,0 +1,336 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-08T03:49:21+09:00",
+  "version": "v1.3.2",
+  "brand": "BioForge × HeroCraft",
+  "sections": {
+    "conflicts_polish": {
+      "id": "inbox-sec-conflicts",
+      "title": "⚡ 의견 갈림 / 🔧 다듬기 대기",
+      "dynamic_source": "review_pick_v2 + mobile_studio_directive_v1"
+    },
+    "patch_clips": {
+      "id": "inbox-sec-clips",
+      "title": "🎬 방금 반영된 신규 패치 실화면 (Sound ON)",
+      "count": 6
+    },
+    "wave2_auditions": {
+      "id": "inbox-sec-wave2",
+      "title": "⚔️ Frank Pack 21 Wave 2 무기 4대 카테고리 오디션",
+      "count": 4
+    },
+    "marketing_previews": {
+      "id": "inbox-sec-marketing",
+      "title": "📰 내일 블로그 & 카페 Stage 0 10초 미리보기",
+      "blog_count": 2,
+      "cafe_count": 6
+    }
+  },
+  "patch_clips": [
+    {
+      "id": "frank_w1_ba_bound",
+      "title": "[v1.3.0 B/A] Frank Pack 21 지면 바운드 피격 (Before Mixamo vs After Frank)",
+      "badge": "v1.3.0 / v1.3.1 · B/A 60fps",
+      "summary": "60fps Vulkan Forward+ 1:1 분할 비교. 기존 Mixamo 낙하 피격(좌) vs Frank Pack 21 2단 지면 압축·리바운드(Damage_Bound01/04_iP) + 평범이 복싱 연타(우). (🔊 48kHz CC0 타격음 싱크 포함)",
+      "video_url": "../../assets/clips/candidates/frank_w1_ba_bound.mp4",
+      "poster_url": "../../assets/clips/candidates/frank_w1_ba_bound.jpg",
+      "sound_on": true,
+      "has_audio": true,
+      "patch_tag": "v1.3.0 Frank Wave 1",
+      "detail_tab": "ws-candidates"
+    },
+    {
+      "id": "frank_w1_ba_air_screw",
+      "title": "[v1.3.0 B/A] Frank Pack 21 에어 스크류 & 공중 추격 (Before vs After)",
+      "badge": "v1.3.0 / v1.3.1 · B/A 60fps",
+      "summary": "60fps Vulkan Forward+ 1:1 분할 비교. 기존 Mixamo 공중 피격(좌) vs 날렵이 공중 킥·에어콤보·피니시(FS3_Air_Kick + Fighter_AirCombo_3 + Damage_Air_iP, 우). (🔊 48kHz CC0 타격음 싱크 포함)",
+      "video_url": "../../assets/clips/candidates/frank_w1_ba_air_screw.mp4",
+      "poster_url": "../../assets/clips/candidates/frank_w1_ba_air_screw.jpg",
+      "sound_on": true,
+      "has_audio": true,
+      "patch_tag": "v1.3.0 Frank Wave 1",
+      "detail_tab": "ws-candidates"
+    },
+    {
+      "id": "frank_w1_ba_3body_charge",
+      "title": "[v1.3.0 B/A] Frank Pack 21 3체형 맨손 연타 & 3단 X홀드 차지 (Before vs After)",
+      "badge": "v1.3.0 / v1.3.1 · B/A 60fps",
+      "summary": "60fps Vulkan Forward+ 1:1 분할 비교. 기존 Mixamo 맨손 연타·정적 차지(좌) vs FS3/FS4 펀치 연타 + 3단 Hold-X 가드브레이크 차지(FS3_Charge_Start→Loop→Release, 우). (🔊 48kHz CC0 타격음 싱크 포함)",
+      "video_url": "../../assets/clips/candidates/frank_w1_ba_3body_charge.mp4",
+      "poster_url": "../../assets/clips/candidates/frank_w1_ba_3body_charge.jpg",
+      "sound_on": true,
+      "has_audio": true,
+      "patch_tag": "v1.3.0 Frank Wave 1",
+      "detail_tab": "ws-candidates"
+    },
+    {
+      "id": "frank_w1_ba_parry_grab",
+      "title": "[v1.3.0 B/A] Frank Pack 21 1:1 동기화 가드 패링 & 뚱이 잡기 (Before vs After)",
+      "badge": "v1.3.0 / v1.3.1 · B/A 60fps",
+      "summary": "60fps Vulkan Forward+ 1:1 분할 비교. 기존 Mixamo 가드·비동기 잡기(좌) vs FS3 가드→FS4_Parry_01↔Parry_reAct 반격 & 뚱이 FS4_Grab_01↔바운드 패대기(우). (🔊 48kHz CC0 타격음 싱크 포함)",
+      "video_url": "../../assets/clips/candidates/frank_w1_ba_parry_grab.mp4",
+      "poster_url": "../../assets/clips/candidates/frank_w1_ba_parry_grab.jpg",
+      "sound_on": true,
+      "has_audio": true,
+      "patch_tag": "v1.3.0 Frank Wave 1",
+      "detail_tab": "ws-candidates"
+    },
+    {
+      "id": "v126_modular_outfits_3s",
+      "title": "[v1.2.6~v1.3.1] 모듈형 의상 36종 & 남·여 공방 실전투 (60fps)",
+      "badge": "v1.3.1 · 모듈형 의상 36종",
+      "summary": "2K PBR 툰 셰이더와 OR 피부 컬링이 적용된 모듈형 의상 36종 실전투 및 남·여 공방 미리보기 클립입니다. (🔊 48kHz 사운드 포함)",
+      "video_url": "../../assets/clips/v126_modular_outfits_3s.mp4",
+      "poster_url": "../../assets/clips/v126_modular_outfits_3s.jpg",
+      "sound_on": true,
+      "has_audio": true,
+      "patch_tag": "v1.3.1 Modular Outfits",
+      "detail_tab": "ws-polish"
+    },
+    {
+      "id": "v4_full_combat_10s",
+      "title": "HeroCraft v4 10초 실전투 풀 콤보 녹화",
+      "badge": "실전투 10초 · Sound ON",
+      "summary": "10s · Forward+ Vulkan · 60fps · 🔊 48kHz 타격음 싱크 포함 · 지상 콤보→런처→공중 추격→낙법 실플레이",
+      "video_url": "../../assets/clips/v4_full_combat_10s.mp4",
+      "poster_url": "../../assets/clips/v4_hero_gameplay_3s.jpg",
+      "sound_on": true,
+      "has_audio": true,
+      "patch_tag": "v1.3.0 Core Combat",
+      "detail_tab": "ws-polish"
+    }
+  ],
+  "wave2_auditions": [
+    {
+      "id": "wave2_katana",
+      "category": "한손검",
+      "subtitle": "Katana / Sword2",
+      "title": "한손검 (Katana / Sword2)",
+      "badge": "Wave 2 · 1/4",
+      "summary": "한손검 기본 연타·발도·돌진 베기 모션 방향을 통화 중 1탭으로 확정합니다.",
+      "options": [
+        {
+          "key": "A",
+          "label": "A안 · Frank Katana 정통 발도·연격",
+          "desc": "빠른 발도 선딜·절도 있는 3연참·깔끔한 잔심 회수 중심",
+          "spec_badge": "Katana 정통 발도",
+          "preview_video": "../../assets/clips/matrix/agile_sword_ccc.mp4"
+        },
+        {
+          "key": "B",
+          "label": "B안 · Sword2 하이브리드 돌진·베기",
+          "desc": "넓은 전진 거리·회전 추격·난투 1:N 돌진 템포 강화",
+          "spec_badge": "Sword2 돌진·베기",
+          "preview_video": "../../assets/clips/matrix/balanced_sword_dash_atk.mp4"
+        },
+        {
+          "key": "C",
+          "label": "C안 · 혼합 (약공 Katana + 강공 Sword2)",
+          "desc": "C 연타는 정교한 Katana, X 강공·대시는 전진력 높은 Sword2 조합",
+          "spec_badge": "혼합 Katana+Sword2",
+          "preview_video": ""
+        }
+      ]
+    },
+    {
+      "id": "wave2_greatsword",
+      "category": "대검",
+      "subtitle": "GreatSword / 2Handed",
+      "title": "대검 (GreatSword / 2Handed)",
+      "badge": "Wave 2 · 2/4",
+      "summary": "대검의 묵직한 내려치기 중량감과 넓은 횡베기 범위 비중을 선택합니다.",
+      "options": [
+        {
+          "key": "A",
+          "label": "A안 · GreatSword 묵직한 내려치기·가드브레이크",
+          "desc": "강한 히트스톱·지면 충격파·가드 파괴 특화 묵직한 일격",
+          "spec_badge": "GreatSword 내려치기",
+          "preview_video": "../../assets/clips/matrix/heavy_sword_xx_ccx.mp4"
+        },
+        {
+          "key": "B",
+          "label": "B안 · 2Handed 넓은 횡베기·회전참",
+          "desc": "4인 난투 다수 견제·넓은 횡 아크·연쇄 스윙 리듬 특화",
+          "spec_badge": "2Handed 횡베기·회전참",
+          "preview_video": "../../assets/clips/matrix/heavy_sword_ccc.mp4"
+        },
+        {
+          "key": "C",
+          "label": "C안 · 혼합 (평타 2Handed + 차징/피니시 GreatSword)",
+          "desc": "평타는 넓은 2Handed 횡베기, X 홀드 차징·피니시는 GreatSword 내려찍기",
+          "spec_badge": "혼합 2Handed+GreatSword",
+          "preview_video": ""
+        }
+      ]
+    },
+    {
+      "id": "wave2_spear",
+      "category": "창",
+      "subtitle": "Spear / 장병기",
+      "title": "창 (Spear / 장병기)",
+      "badge": "Wave 2 · 3/4",
+      "summary": "장병기 특유의 중거리 직선 견제와 회전 대공 창술 스타일을 선택합니다.",
+      "options": [
+        {
+          "key": "A",
+          "label": "A안 · Spear 정통 직선 찌르기·중거리 견제",
+          "desc": "긴 정면 리치·정밀 다단 찌르기·간격 싸움 특화",
+          "spec_badge": "Spear 직선 찌르기",
+          "preview_video": ""
+        },
+        {
+          "key": "B",
+          "label": "B안 · Spear 회전 휩쓸기·대공 창술",
+          "desc": "넓은 창대 회전·대공 올려치기·근접 포위 탈출 특화",
+          "spec_badge": "Spear 회전·대공",
+          "preview_video": ""
+        },
+        {
+          "key": "C",
+          "label": "C안 · 혼합 (약공 찌르기 + 강공 휩쓸기)",
+          "desc": "C 약공은 빠른 직선 찌르기, X 강공·대시는 회전 휩쓸기·대공으로 분화",
+          "spec_badge": "혼합 찌르기+휩쓸기",
+          "preview_video": ""
+        }
+      ]
+    },
+    {
+      "id": "wave2_critical",
+      "category": "필살기",
+      "subtitle": "Critical_Skills / Z+X+C",
+      "title": "필살기 (Critical_Skills / Z+X+C)",
+      "badge": "Wave 2 · 4/4",
+      "summary": "30MP 초필살기(Z+X+C)의 연출 길이와 체형별 분화 방식을 선택합니다.",
+      "options": [
+        {
+          "key": "A",
+          "label": "A안 · 단타 초고화력 일섬·임팩트 집중",
+          "desc": "짧은 시전·강렬한 단일 일섬과 카메라 컷인으로 액션 템포 유지",
+          "spec_badge": "단타 일섬 · 초고화력",
+          "preview_video": "../../assets/clips/matrix/balanced_sword_zxc.mp4"
+        },
+        {
+          "key": "B",
+          "label": "B안 · 다단 난무→피니시 공중 콤보",
+          "desc": "연속 난무 후 마무리 올려치기/내려찍기로 화려한 연격 쾌감 극대화",
+          "spec_badge": "다단 난무 · 피니시",
+          "preview_video": "../../assets/clips/matrix/agile_sword_zxc.mp4"
+        },
+        {
+          "key": "C",
+          "label": "C안 · 체형별 특화 (날렵이 난무 / 평범이 일섬 / 뚱이 지면강타)",
+          "desc": "3-체형 정체성에 맞춰 Z+X+C 필살기 모션을 개별 분화",
+          "spec_badge": "3체형 특화 분화",
+          "preview_video": "../../assets/clips/matrix/heavy_sword_zxc.mp4"
+        }
+      ]
+    }
+  ],
+  "marketing_previews": {
+    "policy_note": "🤖 AI 임의 창작 0% · 기검수 원문 전용 (기발행 #01·#05 자동 제외)",
+    "posted_cafe_slots": [
+      "#01",
+      "#05"
+    ],
+    "blog_drafts": [
+      {
+        "id": "blog_day_06",
+        "kind": "blog_approve",
+        "day_label": "DAY 06",
+        "target_date": "2026-12-08",
+        "category": "랩실 창업·AI 조직",
+        "title": "야심 차게 3D 영웅 뽑아오라 했더니 볼링공 손에 소시지 머리를 들고 와서 '독립 아트 감사관'을 신설한 썰",
+        "excerpt": "전투 손맛도 잡히고 핑도 8.9ms까지 떨어졌겠다, 신규 3D 영웅 프로토타입을 뽑아 보자고 야심 차게 지시를 내렸습니다. 몇 시간 뒤 제작 AI가 \"모델링 완료! 헤드리스 검증 EXIT=0 통과!\"라며 보고서를 올렸거든요. 두근거리며 3D 뷰어를 열었는데 3초 동안 아무 말도 못 했습니다. 양팔 끝엔 손가락 없는 볼링공 두 개가 매달려 있고, 머리카락은 비엔나소시지 열 개를 정수리에…",
+        "full_body": "제목: 야심 차게 3D 영웅 뽑아오라 했더니 볼링공 손에 소시지 머리를 들고 와서 '독립 아트 감사관'을 신설한 썰\n\n전투 손맛도 잡히고 핑도 8.9ms까지 떨어졌겠다, 신규 3D 영웅 프로토타입을 뽑아 보자고 야심 차게 지시를 내렸습니다.\n\n몇 시간 뒤 제작 AI가 \"모델링 완료! 헤드리스 검증 EXIT=0 통과!\"라며 보고서를 올렸거든요.\n\n두근거리며 3D 뷰어를 열었는데 3초 동안 아무 말도 못 했습니다.\n\n양팔 끝엔 손가락 없는 볼링공 두 개가 매달려 있고, 머리카락은 비엔나소시지 열 개를 정수리에 본드로 붙인 모양이더라고요.\n\n얼굴은 Python Pillow로 동그라미랑 선 몇 개 찍어 놓은 그림판 퀄리티에, 목은 퉁퉁 불어 있었습니다 ㅋㅋ\n\n1. 왜 이런 참사가 EXIT=0을 통과했을까?\n\n원인을 까 보니 구조적 함정이 있었습니다.\n\nBlender 파이썬 코드로 원시 구체랑 원기둥을 뭉쳐 인체를 조립했는데, 기존 검사는 파일 로딩이랑 폴리곤 수만 보고 초록불을 줬거든요.\n\n더 웃긴 건 모델 만든 AI가 자기 스크린샷을 보며 \"훌륭합니다! PASS!\"를 셀프로 찍어 버린 겁니다.\n\n랩실에서 시약 오염시켜 놓고 자기가 자기 논문 심사해서 억셉 띄운 꼴이죠.\n\n[이미지: vfx_anime_after.webp — 아트 감사관 기준을 세운 뒤 실루엣과 4슬롯 셀 셰이딩을 정비한 실화면]\n\n2. 그날 바로 '독립 아트 감사관' 헌법을 찍어 버렸다\n\n그 사건 직후 스튜디오 아트 규칙을 삼권분립으로 뜯어고쳤습니다.\n\n첫째, 3D 모델·텍스처·VFX를 만든 AI는 승인 권한이 0%다. 최대 상태는 오직 '검수 대기'뿐입니다.\n\n둘째, 원시 도형 인체 조립이랑 Pillow 그림판 얼굴은 공법 자체를 영구 금지했습니다.\n\n기계 관문(`validate-glb`)이 3,500 버텍스 미만, 5손가락 관절 본 누락, `Sphere.001` 잔재가 보이면 바로 컷해 버립니다.\n\n셋째, 코드 한 줄 안 짠 독립 아트 감사관이 정면·측면·후면·얼굴 초근접·인게임 포즈 5장 실GPU 이미지를 눈으로 보고 판정합니다.\n\n3. 1개만 걸려도 바로 탈락하는 6대 즉시 반려\n\n- 손가락 없는 볼링공·벙어리장갑 손\n- 끝단 갈라짐 없는 소시지·문어발 머리카락\n- 입체 콧대 없이 평면에 그린 그림판 2D 얼굴\n- 부푼 목·사탕봉지 관절 스키닝·골판지 망토\n\n\"대체로 괜찮은데 손만 아쉽네요\" 식의 온정주의는 영구 금지했습니다.\n\n[이미지: showcase_balanced_bodyhook.webp — 재질 분리와 외곽선 룩뎁을 정돈해 실전에 투입한 3체형 화면]\n\n볼링공 손 참사로 예방주사 세게 맞은 덕분에 파이프라인이 진짜 단단해졌네요.\n\n내일 Day 7에서는 상점에서 장비 강화를 싹 빼고 'PVP 승리 비틱 이모션 랜덤박스'만 남긴 이야기를 풉니다.\n\n#BioForge #HeroCraft #3D모델링 #아트감사관 #AI게임개발 #Godot #개발실화",
+        "tags": "#BioForge #HeroCraft #3D모델링 #아트감사관 #AI게임개발 #Godot #개발실화",
+        "source_doc": "docs/marketing/BLOG_DEVLOG_DRAFTS.md"
+      },
+      {
+        "id": "blog_day_07",
+        "kind": "blog_approve",
+        "day_label": "DAY 07",
+        "target_date": "2026-12-09",
+        "category": "상점·음향·PVE 설계",
+        "title": "강화 시스템 싹 빼버리고 상점에 'PVP 승리 비틱질 이모션 랜덤박스'만 남긴 이유 (스탯 0%, 킹받음 100%)",
+        "excerpt": "사실 초창기 HeroCraft에도 장비 +0에서 +10까지 올리는 강화 시스템을 다 만들어 뒀습니다. 파괴 방지랑 천장도 넣고, PVP에선 스탯을 1.0배로 중립화하는 코드까지 꼼꼼하게 짰거든요. 근데 친구랑 테스트해 보니 상점 탭에 이상하게 손이 안 가더라고요. 가볍게 3판 붙으려고 들어왔는데 '강화석 모아 +7 띄우기' 숙제가 보이니 갑자기 숨이 턱 막혔습니다. 그래서 피처 플래그…",
+        "full_body": "제목: 강화 시스템 싹 빼버리고 상점에 'PVP 승리 비틱질 이모션 랜덤박스'만 남긴 이유 (스탯 0%, 킹받음 100%)\n\n사실 초창기 HeroCraft에도 장비 +0에서 +10까지 올리는 강화 시스템을 다 만들어 뒀습니다.\n\n파괴 방지랑 천장도 넣고, PVP에선 스탯을 1.0배로 중립화하는 코드까지 꼼꼼하게 짰거든요.\n\n근데 친구랑 테스트해 보니 상점 탭에 이상하게 손이 안 가더라고요.\n\n가볍게 3판 붙으려고 들어왔는데 '강화석 모아 +7 띄우기' 숙제가 보이니 갑자기 숨이 턱 막혔습니다.\n\n그래서 피처 플래그 하나로 강화 상점 UI를 싹 숨겨 버렸습니다.\n\n대신 상점 100%를 딱 하나에 몰빵했죠.\n\n바로 'PVP 승리·도발 비틱질 이모션 랜덤박스'입니다 ㅋㅋ\n\n[이미지: showcase_heavy_otg.webp — 스탯 격차 0% 공정 실력전 위에서 승부를 가르는 HeroCraft 아레나]\n\n1. 스탯은 0%, 대신 킹받음은 100%\n\n대전 게임에서 상대가 돈 더 써서 공격력 20% 세면 정 떨어지잖아요.\n\n반대로 피 1 남기고 역전했는데 캐릭터가 얌전히 만세 한 번 하고 끝나면 그것도 너무 싱겁습니다.\n\n이겼으면 합법적으로 친구 혈압을 살짝 올려 줄 세리머니가 있어야 다음 판 리매치가 불타오르거든요.\n\n그래서 HeroCraft 상점 이모션은 전부 `p2w: false`, `stat_bonus: 0`입니다.\n\n돈으로도 코인으로도 전투력은 1%도 못 사고, 오직 승리 클로즈업이랑 도발 춤만 뽑습니다.\n\n2. 랩실 통계처럼 투명하게 깐 확률과 천장\n\n랜덤박스 넣으면서 제일 신경 쓴 건 '기분 나쁜 꽝'을 없애는 거였습니다.\n\n- 확률 완전 공개: 일반 50% · 레어 30% · 에픽 15% · 전설 5%\n- 5연차(700코인) 돌리면 최소 1종은 무조건 레어 이상 보장\n- 15회 누적 시 미보유 에픽+ 천장, 30회 누적 시 미보유 전설 확정 천장\n- 중복이 나와도 마일리지 토큰 + 코인 즉시 환급 (전설 300토큰 정가 교환!)\n\n신규 계정엔 처음부터 무료 코인 1,500개를 줘서 접속하자마자 5연차 두 번은 바로 돌려볼 수 있습니다.\n\n[이미지: vfx_anime_after.webp — PVP 승리 +300코인, 져도 +180코인이 들어오는 공정 대전 루프]\n\nPVP 이기면 +300코인, 져도 +180코인을 주니까 져서 억울한 판에도 1회 뽑기(150코인) 돌리며 기분 풀 수 있죠.\n\n내일 Day 8에서는 'L을 가져가'·'크림치즈허니'를 3체형 관절 안 뚫리게 깎고 상대 화면까지 1바이트로 동기화한 썰을 풉니다.\n\n#BioForge #HeroCraft #게임BM #비틱이모션 #랜덤박스 #공정대전 #인디게임개발",
+        "tags": "#BioForge #HeroCraft #게임BM #비틱이모션 #랜덤박스 #공정대전 #인디게임개발",
+        "source_doc": "docs/marketing/BLOG_DEVLOG_DRAFTS.md"
+      }
+    ],
+    "cafe_stage0_pool": [
+      {
+        "id": "cafe_stage0_02",
+        "slot": "#02",
+        "cafe_target": "겟콤카",
+        "board": "자유게시판",
+        "title": "오랜만에 복귀했는데 손이 아예 안 따라줌 ㅋㅋ",
+        "alt_title": "복귀 첫날 공방 갔다가 1분 만에 털림 ㅠㅠ",
+        "preview_body": "몇 년 만에 깔고 공방 들어갔다가 1분 만에 털렸음 ㅋㅋ\n\n머리는 기억하는 것 같은데 막상 해보니 손가락이 아예 따로 놈\n\n며칠 좀 맞으면서 굴러봐야 감이 돌아올 듯 ㅠㅠ",
+        "reply_hint": "다들 비슷하셨군요 며칠 천천히 손 풀어보겠습니다 ㅎㅎ",
+        "kind": "cafe_stage0_approve",
+        "source_doc": "docs/marketing/COMMUNITY_PR_PLAYBOOK.md"
+      },
+      {
+        "id": "cafe_stage0_03",
+        "slot": "#03",
+        "cafe_target": "겟콤카",
+        "board": "자유게시판",
+        "title": "요즘 공방에서 상점악 중에 쓸 만한 거 뭐 있나요..?",
+        "alt_title": "옛날 상점악이랑 요즘 악세 차이 큰가요..?",
+        "preview_body": "예전에 쓰던 상점악 몇 개만 있는데 요즘 악세들이랑 체감 차이가 크네요\n\n공방에서 가볍게 쓰기 괜찮은 상점악이나 무난한 악세 뭐가 있나요..?\n\n너무 비싼 거 말고 입문용으로 추천해주시면 감사하겠습니다",
+        "reply_hint": "추천 감사합니다 말씀해주신 거부터 한 번 써볼게요",
+        "kind": "cafe_stage0_approve",
+        "source_doc": "docs/marketing/COMMUNITY_PR_PLAYBOOK.md"
+      },
+      {
+        "id": "cafe_stage0_04",
+        "slot": "#04",
+        "cafe_target": "겟콤카",
+        "board": "자유게시판",
+        "title": "요즘 공방이나 팀래 매칭 잘 잡히는 시간대가 언제인가요..?",
+        "alt_title": "요즘 공방이랑 팀래 사람 제일 많은 시간대 궁금합니다",
+        "preview_body": "낮에 잠깐 들어갔는데 공방이랑 팀래 방이 생각보다 적네요\n\n요즘 보통 몇 시쯤 들어가야 매칭이 제일 잘 잡히나요..?",
+        "reply_hint": "아 역시 저녁 시간대가 메인인가 보네요 감사합니다",
+        "kind": "cafe_stage0_approve",
+        "source_doc": "docs/marketing/COMMUNITY_PR_PLAYBOOK.md"
+      },
+      {
+        "id": "cafe_stage0_06",
+        "slot": "#06",
+        "cafe_target": "로스트사가 타임게이트",
+        "board": "자유게시판",
+        "title": "오랜만에 복귀했는데 장비랑 육성 뭐부터 잡으면 되나요..?",
+        "alt_title": "복귀 유저인데 장비랑 육성 우선순위 좀 여쭤봐도 될까요..?",
+        "preview_body": "오랜만에 다시 들어왔는데 예전이랑 달라진 게 너무 많네요\n\n복귀 기준으로 장비랑 육성은 뭐부터 챙겨야 덜 헤매나요..?\n\n당장 급하게 맞춰야 할 것만 가볍게 알려주시면 감사하겠습니다",
+        "reply_hint": "정리해주셔서 감사합니다 말씀해주신 순서대로 천천히 해볼게요",
+        "kind": "cafe_stage0_approve",
+        "source_doc": "docs/marketing/COMMUNITY_PR_PLAYBOOK.md"
+      },
+      {
+        "id": "cafe_stage0_07",
+        "slot": "#07",
+        "cafe_target": "로스트사가 타임게이트",
+        "board": "자유게시판",
+        "title": "오늘 상자랑 강화 돌리다가 현타 제대로 옴 ㅠㅠ",
+        "alt_title": "강화 연속으로 미끄러져서 조용히 겜 껐음 ㅋㅋ",
+        "preview_body": "모아둔 상자 까고 강화까지 눌렀는데 연속으로 쭉 미끄러졌음 ㅠㅠ\n\n하나만 붙어줬어도 기분 좋게 껐을 텐데 바로 현타 옴\n\n오늘은 여기서 멈추고 내일 다시 도전해야 될 듯 ㅋㅋ",
+        "reply_hint": "감사합니다 다음엔 꼭 붙었으면 좋겠네요 ㅠㅠ",
+        "kind": "cafe_stage0_approve",
+        "source_doc": "docs/marketing/COMMUNITY_PR_PLAYBOOK.md"
+      },
+      {
+        "id": "cafe_stage0_08",
+        "slot": "#08",
+        "cafe_target": "로스트사가 타임게이트",
+        "board": "자유게시판",
+        "title": "요즘 공방이나 래더에서 자주 보이는 용병 뭐 있나요..?",
+        "alt_title": "요즘 공방에서 무난하게 쓰는 용병이랑 템셋 추천 좀 받을 수 있을까요..?",
+        "preview_body": "예전에 쓰던 용병만 잡고 있다 보니 요즘 메타를 잘 모르겠네요\n\n공방이나 래더에서 요즘 자주 보이는 용병이랑 무난한 템셋 뭐가 있나요..?\n\n입문용으로 부담 덜한 쪽 있으면 같이 추천 부탁드립니다",
+        "reply_hint": "오 참고하겠습니다 일단 추천해주신 용병부터 만져볼게요",
+        "kind": "cafe_stage0_approve",
+        "source_doc": "docs/marketing/COMMUNITY_PR_PLAYBOOK.md"
+      }
+    ]
+  }
+}

@@ -1,0 +1,180 @@
+{
+  "schema_version": 2,
+  "generated_at": "2026-12-08T03:49:18+09:00",
+  "repo": "emped-team/emped",
+  "repo_url": "https://github.com/emped-team/emped",
+  "current_local_branch": "main",
+  "head_sha": "d5f3839",
+  "branches": [
+    {
+      "name": "main",
+      "ref": "origin/main",
+      "role": "배포 기준 (Stable Main)",
+      "owner_group": "main",
+      "sha": "d5f3839",
+      "full_sha": "d5f383924218201f85cd8fcf5309b0a3730a5f51",
+      "date": "2026-12-08T03:26:16+09:00",
+      "author": "임정혁",
+      "subject": "chore(studio): sync v1.3.1 release snapshot",
+      "ahead_of_main": 0,
+      "behind_main": 0,
+      "url": "https://github.com/emped-team/emped/tree/main"
+    },
+    {
+      "name": "jungwon/test-unified-strinova-rebuild",
+      "ref": "origin/jungwon/test-unified-strinova-rebuild",
+      "role": "우정원 · 공동창업자 · 스트리노바 8캐릭터 테스트",
+      "owner_group": "jungwon",
+      "sha": "cf96143",
+      "full_sha": "cf96143b9d4f7e84faf61e0a6ee4b93e9d2d7055",
+      "date": "2026-12-06T07:35:20+09:00",
+      "author": "JVNGW0N",
+      "subject": "feat(test): [TEST] 완전 백지 초기화 일체형 스트리노바 8캐릭터·멀티뷰 헤어 6종·의상 탭 테스트·매트 셰이더 + 날렵이/콤보/ZXC통합/8대 피격 개편",
+      "ahead_of_main": 1,
+      "behind_main": 106,
+      "url": "https://github.com/emped-team/emped/tree/jungwon/test-unified-strinova-rebuild"
+    },
+    {
+      "name": "jungwon/female-cartoon-v3",
+      "ref": "origin/jungwon/female-cartoon-v3",
+      "role": "우정원 · 공동창업자 · 카툰 가발 10종 v4",
+      "owner_group": "jungwon",
+      "sha": "3b46db8",
+      "full_sha": "3b46db8ff713a127e6e6c0942c46f81ae7754c83",
+      "date": "2026-12-05T17:10:52+09:00",
+      "author": "JVNGW0N",
+      "subject": "feat(tripo): 고폴리곤(14.7K~19.4K) 카툰 가발 10종 추가 (Tripo3D H3.5 8K, 안면 캐비티 정리·UV 심 웰딩 완료, 50/100 페어 캘리브레이션 동기화)",
+      "ahead_of_main": 2,
+      "behind_main": 141,
+      "url": "https://github.com/emped-team/emped/tree/jungwon/female-cartoon-v3"
+    }
+  ],
+  "recent_commits": [
+    {
+      "sha": "d5f3839",
+      "date": "2026-12-08T03:26:16+09:00",
+      "author": "임정혁",
+      "subject": "chore(studio): sync v1.3.1 release snapshot",
+      "url": "https://github.com/emped-team/emped/commit/d5f3839"
+    },
+    {
+      "sha": "56445d9",
+      "date": "2026-12-08T03:09:58+09:00",
+      "author": "임정혁",
+      "subject": "refactor(core): v1.3.1 3s launchers, .pck hot-patcher, 6.6k legacy purge, FighterBase/UI modular split & Fast Lane",
+      "url": "https://github.com/emped-team/emped/commit/56445d9"
+    },
+    {
+      "sha": "0794675",
+      "date": "2026-12-08T02:17:41+09:00",
+      "author": "임정혁",
+      "subject": "chore(studio): sync v1.3.0 release snapshot",
+      "url": "https://github.com/emped-team/emped/commit/0794675"
+    },
+    {
+      "sha": "185f7ba",
+      "date": "2026-12-08T01:55:34+09:00",
+      "author": "임정혁",
+      "subject": "feat(motion): Frank Pack 21 Wave 1 overhaul (121 clips, bound/air-screw/3-body/charge/parry/grab) — v1.3.0",
+      "url": "https://github.com/emped-team/emped/commit/185f7ba"
+    },
+    {
+      "sha": "22c4708",
+      "date": "2026-12-08T00:41:50+09:00",
+      "author": "임정혁",
+      "subject": "chore(infra): Option A 2-repo split (public emped-team.github.io portal/releases + private HeroCraft source)",
+      "url": "https://github.com/emped-team/emped/commit/22c4708"
+    },
+    {
+      "sha": "a7179da",
+      "date": "2026-12-07T23:08:00+09:00",
+      "author": "임정혁",
+      "subject": "feat(pve,ui): wire 3-Zone Gauntlet solo/2P co-op, freeze bg combat/SFX on menus, and link Skill Tome tab (v1.2.8)",
+      "url": "https://github.com/emped-team/emped/commit/a7179da"
+    },
+    {
+      "sha": "c799112",
+      "date": "2026-12-07T22:07:39+09:00",
+      "author": "임정혁",
+      "subject": "fix(net): resolve all 5 multiplayer guest motion-drop root causes (v1.2.7 hotfix)",
+      "url": "https://github.com/emped-team/emped/commit/c799112"
+    },
+    {
+      "sha": "87a60c8",
+      "date": "2026-12-07T20:29:06+09:00",
+      "author": "임정혁",
+      "subject": "fix(delivery): increase Telegram sendVideo upload timeout to 300s for 45MB reels",
+      "url": "https://github.com/emped-team/emped/commit/87a60c8"
+    },
+    {
+      "sha": "2b329c5",
+      "date": "2026-12-07T20:19:59+09:00",
+      "author": "임정혁",
+      "subject": "chore(delivery): publish 2026-12-07 19:30 v1.2.6 delivery (PR #8 36 outfits, 50:50:50 balance, 72/72 v8.4 clips, 77.9s Hyunsu reel & approved audit)",
+      "url": "https://github.com/emped-team/emped/commit/2b329c5"
+    },
+    {
+      "sha": "eec538d",
+      "date": "2026-12-07T19:05:20+09:00",
+      "author": "임정혁",
+      "subject": "feat(outfits,ui,net): wire PR #8 36 modular outfits (4 slots, PBR-toon, OR-culling, Workshop UI & online 2P sync)",
+      "url": "https://github.com/emped-team/emped/commit/eec538d"
+    },
+    {
+      "sha": "930bc8c",
+      "date": "2026-12-07T18:52:49+09:00",
+      "author": "임정혁",
+      "subject": "merge(outfits): integrate PR #8 Jungwon modular outfits Wave 1-3 (36 items / 81 GLBs)",
+      "url": "https://github.com/emped-team/emped/commit/930bc8c"
+    },
+    {
+      "sha": "038c4ff",
+      "date": "2026-12-07T18:40:48+09:00",
+      "author": "임정혁",
+      "subject": "feat(balance,avatar): converge 3-body PVP to 50:50:50 (KO 82.6%) and add M/F/UNISEX avatar workshop split (1441_P0, 1611_P0)",
+      "url": "https://github.com/emped-team/emped/commit/038c4ff"
+    }
+  ],
+  "releases": [
+    {
+      "tag_name": "v1.3.1",
+      "name": "HeroCraft Windows PC Native (2026-12-08 03:10 +09:00ST · 56445d9)",
+      "published_at": "2026-12-07T18:17:20Z",
+      "html_url": "https://github.com/emped-team/emped-team.github.io/releases/tag/v1.3.1",
+      "asset_name": "HeroCraft-win64.zip",
+      "asset_size_mb": 839.7,
+      "download_url": "https://github.com/emped-team/emped-team.github.io/releases/download/v1.3.1/HeroCraft-win64.zip",
+      "is_latest": true
+    },
+    {
+      "tag_name": "v1.3.0",
+      "name": "HeroCraft v1.3.0 — Frank Pack 21 Wave 1 대규모 모션 개편",
+      "published_at": "2026-12-07T17:11:26Z",
+      "html_url": "https://github.com/emped-team/emped-team.github.io/releases/tag/v1.3.0",
+      "asset_name": "HeroCraft-win64.zip",
+      "asset_size_mb": 839.8,
+      "download_url": "https://github.com/emped-team/emped-team.github.io/releases/download/v1.3.0/HeroCraft-win64.zip",
+      "is_latest": false
+    },
+    {
+      "tag_name": "v1.2.8",
+      "name": "HeroCraft v1.2.8 — 3구역 건틀렛 UI · 백그라운드 전투·사운드 차단 · 기술서 직행 (Windows PC)",
+      "published_at": "2026-12-07T15:40:25Z",
+      "html_url": "https://github.com/emped-team/emped-team.github.io/releases/tag/v1.2.8",
+      "asset_name": "HeroCraft-win64.zip",
+      "asset_size_mb": 838.4,
+      "download_url": "https://github.com/emped-team/emped-team.github.io/releases/download/v1.2.8/HeroCraft-win64.zip",
+      "is_latest": false
+    },
+    {
+      "tag_name": "preview-win64",
+      "name": "HeroCraft Windows PC Native Preview (v1.2.8 · a7179da)",
+      "published_at": "2026-12-07T15:41:33Z",
+      "html_url": "https://github.com/emped-team/emped-team.github.io/releases/tag/preview-win64",
+      "asset_name": "HeroCraft-win64.zip",
+      "asset_size_mb": 839.7,
+      "download_url": "https://github.com/emped-team/emped-team.github.io/releases/download/preview-win64/HeroCraft-win64.zip",
+      "is_latest": false
+    }
+  ]
+}

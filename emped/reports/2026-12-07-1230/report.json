@@ -1,0 +1,108 @@
+{
+  "id": "2026-12-07-1230",
+  "date": "2026-12-07",
+  "slot": "12:30",
+  "status": "pass",
+  "title": "HeroCraft v1.2.5 PC Native (특별 납품) · 정원 PR #7 v8.4 도자기 6체형(360° 튜브탑·남캐 입체 근육) · 뚱이 7종·날렵이 8종 실모캡 전면 교체 · 타격 정점 & DEF 주먹 보정 · EXE 54% 경량화",
+  "summary": "2026-12-07 12:30 KST 특별 납품(v1.2.5 · PR #7 병합 6e1392a) 완료! 우정원 공동창업자(JVNGW0N)의 v8.4 도자기 6체형 모델링(여캐 360° 무절개 3D 튜브탑·남캐 V-테이퍼 입체 근육 · 구형 레거시 제거로 EXE 205.04MB -54% / ZIP 127.29MB -49%)과 뚱이 7종·날렵이 8종 실모캡 전면 교체, 4종 킥 타격 정점 1:1 동기화 & DEF-* 주먹 쥠 보정을 본선 병합했습니다. 30/30 QA(FAILED=0)·86/86 MP4·84.7초 Hyunsu 릴스(38.81MB) 검증 완료. [토큰 원장] 10.34M / 15M OK.",
+  "commit": "6e1392a",
+  "generated_at": "2026-12-07 12:36 KST",
+  "windows_download_url": "https://github.com/emped-team/emped-team.github.io/releases/latest/download/HeroCraft-win64.zip",
+  "play_url": "https://emped-team.github.io/emped/studio/review/",
+  "changes": [
+    {
+      "title": "[패치 #1] v8.4 도자기 6체형 전면 개편 (여캐 360° 튜브탑 · 남캐 입체 근육 · 구형 에셋 제거로 EXE -54%)",
+      "tag": "AVATAR v8.4 · 6-BODY · -54% SIZE",
+      "before_media": "",
+      "after_media": "v4_hero_gameplay_3s",
+      "before_note": "구형 avatar_v3/tripo_* 중복 에셋(EXE 445MB) · 바디페인팅 상의 · 남캐 평범이/뚱이 근육 쉐입 미완",
+      "caption": "assets/models/avatar_v4_direct/에 v8.4 도자기 베이스 6체형(여성 날렵이·평범이·뚱이: 끈 없는 360° 수평 일자 3D SOLIDIFY 튜브탑·반바지·맨발 / 남성 날렵이 비율 보존 + 평범이·뚱이 정상 히어로 V-테이퍼·대흉근·복근·광배근 3D/셀 근육 쉐입)과 1버텍스 무변경 동결 얼굴 5종·헤어 6종을 Head 소켓 1:1 피부톤으로 결합했습니다. 52본(J_Bip→DEF-*, 손가락 30본 회전 0% 보호) 유지 및 구형 avatar_v3/tripo_v2/tripo_cartoon_v3 일괄 정리로 HeroCraft.exe 용량이 445.35MB→205.04MB(-54%), zip 127.29MB(-49%)로 절반 이상 가벼워졌습니다."
+    },
+    {
+      "title": "[패치 #2] 뚱이 7종 · 날렵이 8종 전투 모션 실모캡 전면 교체 & mixamo_overhaul 탑재",
+      "tag": "MOCAP OVERHAUL · 15 MOVES",
+      "before_media": "",
+      "after_media": "heavy_sword_zxc",
+      "before_note": "로봇형·화면 이탈 cr/heavy_* 7종 및 역전·어색 프레임 cmu/tkd_*·cr/agile_* 8종",
+      "caption": "ModularAvatarAssembler에 mixamo_overhaul 라이브러리를 정식 탑재했습니다. 뚱이 7개 기술은 mutant_punch·accad_body_hook_left·m2m_two_hand_horiz_swing·heavy_slam·m2m_two_hand_overhead_slam·Mutant_Swiping·m2m_attack_ground_pound 실모캡으로 전면 교체하고 구형 절차적 팔 오버레이 간섭을 차단했습니다. 날렵이 8개 기술은 bencao·rasteira_2·accad_double_kick·chapa_2·Flying_Kick·Hurricane_Kick·accad_axe_kick·accad_uppercut_right로 교체했습니다."
+    },
+    {
+      "title": "[패치 #3] 타격 정점 1:1 동기화 & v8.4 DEF-* 스켈레톤 주먹 쥠 교정 (30/30 QA PASS)",
+      "tag": "IMPACT SYNC · DEF FIST · 30/30 QA",
+      "before_media": "",
+      "after_media": "balanced_bare_xx_ccx",
+      "before_note": "일부 실모캡 발 끝 정점과 판정 윈도우 불일치 · DEF-* 리매핑 본 주먹 쥠 미대응",
+      "caption": "ext/accad_axe_kick([0.14..0.80]), mixamo_capoeira/bencao([0.22..0.80]), mixamo/Flying_Kick([0.14..0.56]), mixamo_capoeira/rasteira_2([0.16..0.78])의 타격 판정 구간을 실모캡 발 끝 정점에 동기화했습니다. _apply_combat_fist_curl이 v8.4 DEF-* 본을 인식하도록 개선해 네이티브 Mixamo 클립은 원작 손 포즈를 보존하고, ext/cmu/cr 클립은 외적(thumb_dir_g×palm_dir_g) 축 엄지 접힘으로 갈퀴 손 없는 자연스러운 격투 주먹을 구현했습니다. Trial 6D-2 스윕 소켓 검증 보정 및 project.godot Vulkan/Web/physics_jitter_fix=0.5 보존으로 30/30 QA 전원 통과했습니다."
+    }
+  ],
+  "showcase": [
+    {
+      "body": "실전투 HUD 1080p (v8.4 도자기 여캐 + 남캐)",
+      "move": "여캐 360° 3D 튜브탑 날렵이(한 자루의 검) vs 남캐 V-테이퍼 평범이(복싱 글러브)",
+      "media": "v4_hero_gameplay_3s",
+      "caption": "v8.4 도자기 모델링 실장착 전투(서머솔트 킥 띄우기 → 3 HIT · 3D 초상화 HUD · 5히트 17 SFX · 48kHz AAC)."
+    },
+    {
+      "body": "날렵이 (AGILE · v8.4 여캐 · 한 자루의 검)",
+      "move": "쾌속 발도 베기 → 서머솔트 킥(bencao) 띄우기 → 공중 프론트 1타(Flying_Kick) → 스파이크(axe_kick)",
+      "media": "agile_sword_air_route",
+      "caption": "날렵이 8종 실모캡 교체와 4종 타격 정점 동기화가 반영된 공중 풀루트(4히트 · 14 SFX · 마젠타 0.00000)."
+    },
+    {
+      "body": "뚱이 (HEAVY · v8.4 남캐 근육 쉐입 · 한 자루의 검)",
+      "move": "Z+X+C 30MP 대지 분쇄 진동파!! (실모캡 전면 교체 + 구형 팔 오버레이 차단)",
+      "media": "heavy_sword_zxc",
+      "caption": "로봇형 cr/heavy_* 클립을 폐기하고 v8.4 남성 뚱이 근육 쉐입 + 실모캡 대검 진동파로 재촬영한 3초 클립입니다."
+    },
+    {
+      "body": "평범이 (BALANCED · v8.4 남캐 V-테이퍼 · 맨손)",
+      "move": "리드 잽 → 크로스 펀치 → 수직 도끼찍기 1차 바운딩! (DEF-* 주먹 쥠 보정)",
+      "media": "balanced_bare_xx_ccx",
+      "caption": "남성 평범이 히어로 V-테이퍼 근육 쉐입과 외적 기반 엄지 접힘 격투 주먹, 도끼찍기 바운딩 실모캡을 확인하세요."
+    }
+  ],
+  "gates": [
+    {
+      "name": "PR #7 안전 병합 + 30/30 병렬 QA 전원 EXIT=0",
+      "status": "pass",
+      "note": "백업 backup/2026-12-07-pre-1230-merge 생성 후 PR #7(9644a4f) 병합(6e1392a, tests/verify_signature_combo_trials.gd --theirs · project.godot Vulkan/Web/jitter=0.5 보존) → run_qa_parallel.ps1 30/30 PASS(FAILED=0 · verify_modular_avatar PASS · verify_motion_library 420 clips PASS · verify_combat 69/0 · verify_3body_real_input_qa 12/0 · verify_performance PASS)"
+    },
+    {
+      "name": "Windows PC 네이티브 HeroCraft.exe v1.2.5 빌드 & 실Vulkan GPU 부팅 확인",
+      "status": "pass",
+      "note": "HeroCraft.exe(205.04MB, -54% 경량화, sha 6e1392a, 헤드리스 스모크 EXIT=0, Vulkan Forward+ 1280x720 로비 실부팅 exe_boot_v125.png 육안 PASS) + HeroCraft_호환모드_실행.bat + HeroCraft-win64.zip(127.29MB, -49%)"
+    },
+    {
+      "name": "v8.4 핵심 18종 + Hero/After 증분 재촬영 & 86/86 MP4 오디오·마젠타 게이트",
+      "status": "pass",
+      "note": "shoot_studio.py --body agile,balanced,heavy --weapon bare,sword --cmd xx_ccx,air_route,zxc(18/18 3종 게이트 PASS, 마젠타 0.00000) + v4_hero_gameplay_3s & studio_after_3s v8.4 갱신 + shoot_studio.py --seed-cache(72/72 PASS) + record_move_matrix_clips.py --verify-only 86/86 PASS(33.98MB · Failures=0)"
+    },
+    {
+      "name": "84.7초 자연 호흡 Hyunsu 3분할 패치노트 릴스 (v1.2.5) & 6키프레임 육안 검수",
+      "status": "pass",
+      "note": "patchnote_2026-12-07_v125.mp4(1080x1920, 84.73s, 38.81MB < 50MB, ko-KR-HyunsuMultilingualNeural +1%, 0.52s 호흡, h264+aac 48kHz, auto_upload=false) 6키프레임(01_title~06_cta_end) 육안 PASS 및 reels_showcase.json 최상단 배치"
+    },
+    {
+      "name": "문서·브리지 위생 & 금일 토큰·시간 원장 (token_ledger.py · 2026-12-07 12:23 KST)",
+      "status": "pass",
+      "note": "doc_guardian PASS · studio_command_bridge --self-test PASS · ENABLE_RFC006_TRIAL_VFX=false · ENABLE_ANIME_HAKI_AND_LIGHTNING=false · override.cfg 미존재 · 금일 누적 토큰 10.34M / 15.00M OK (기타/워커 5.42M 52.5% · 총괄 3.79M 36.6% · 비서 1.13M 10.9% | 활성 237.1m · 대기제외 1031.7m)"
+    }
+  ],
+  "auditor": {
+    "model_label": "INDEPENDENT READ-ONLY AUDITOR (12:30 v1.2.5 SPECIAL DELIVERY GATE · P0=0 P1=0 P2=2)",
+    "verdict": "APPROVE",
+    "one_line": "PR #7(v8.4 도자기 6체형·15종 실모캡 교체·타격 정점/DEF 주먹 보정·EXE 205.04MB -54%) 반영분과 84.73초 Hyunsu v1.2.5 릴스(38.81MB)·v8.4 스틸·report/deliveries(PII 0·공동창업자 동등)·VFX/project.godot/override.cfg 위생까지 전 항목 P0=0·P1=0으로 APPROVE 판정합니다."
+  },
+  "mobile_pad_note": "[Windows PC 실행] 상단 버튼으로 HeroCraft-win64.zip(127.29MB, 기존 대비 49% 경량화!)을 받아 압축 해제 후 HeroCraft.exe(내장그래픽/노트북 튕김 시 HeroCraft_호환모드_실행.bat)를 실행하세요. 웹/폰에서 바로 v8.4 리뉴얼 클립 3축 검수를 하려면 /studio/review/ 를 열어주세요.",
+  "remaining": [
+    "후속 작업 1 (PR #7 명시): 의상(2) 탭 2번 코스튬(techwear)은 v8.4 동결 베이스 바디 위 독립 3D 파츠로 후속 제작 예정.",
+    "후속 작업 2 (PR #7 명시): sp_j_x(bounce_axe_slam)는 시그니처 콤보 호환성 유지를 위해 기존 절차적 경로를 의도적으로 보존함.",
+    "후속 작업 3: 72종 매트릭스 중 이번 12:30 특별 납품에서 우선 재촬영한 핵심 18종 외 나머지 54종 클립은 19:30 정기 납품 전 v8.4 일괄 갱신 예정."
+  ],
+  "next_preview": "2026-12-07 19:30 KST — v8.4 나머지 매트릭스 클립 일괄 갱신 + 공동창업자 시사·구매 결재 피드백 반영 정기 납품",
+  "learning_links": {
+    "hanjum_latest": "https://emped-team.github.io/emped/learning/wiki/algorithms/algo04_aabb_sphere_bvh_collision",
+    "paper_latest": "https://emped-team.github.io/emped/learning/wiki/papers/2025_yang_swebench_multimodal",
+    "hub": "https://emped-team.github.io/emped/learning/wiki/"
+  }
+}

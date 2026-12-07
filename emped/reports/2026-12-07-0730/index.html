@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BioForge · HeroCraft 납품 보고서 · 2026-12-07 07:30</title>
+    <meta name="theme-color" content="#F5F3EE" />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="../report.css" />
+    <style>
+      /* BioForge × HeroCraft — Frontend Slides Anti-AI-Slop Editorial Refinement */
+      html, body {
+        overflow-x: clip;
+        word-break: keep-all;
+        -moz-osx-font-smoothing: grayscale;
+      }
+      .mono {
+        font-variant-numeric: tabular-nums;
+      }
+      .deck-topbar {
+        height: 52px;
+        border-bottom: 1px solid var(--hairline-strong);
+        background: rgba(245, 243, 238, 0.96);
+      }
+      .deck-brand {
+        font-family: var(--font-display);
+        font-size: 13px;
+        letter-spacing: 0.05em;
+      }
+      .deck-back-link,
+      .btn-primary,
+      .btn-outline,
+      .deck-step-btn,
+      .deck-dot {
+        transition: background-color 0.15s cubic-bezier(0.2, 0, 0, 1),
+          color 0.15s cubic-bezier(0.2, 0, 0, 1),
+          border-color 0.15s cubic-bezier(0.2, 0, 0, 1),
+          transform 0.14s cubic-bezier(0.2, 0, 0, 1);
+      }
+      .deck-back-link:focus-visible,
+      .btn-primary:focus-visible,
+      .btn-outline:focus-visible,
+      .deck-step-btn:focus-visible,
+      .deck-dot:focus-visible {
+        outline: 2px solid var(--vermilion);
+        outline-offset: 2px;
+      }
+      .btn-primary:not(:disabled):active,
+      .btn-outline:not(:disabled):active,
+      .deck-step-btn:not(:disabled):active {
+        transform: scale(0.97);
+      }
+      .slide {
+        padding: 68px 20px 68px;
+      }
+      .slide-inner {
+        max-width: 1080px;
+        gap: 18px;
+      }
+      .slide-title {
+        font-size: clamp(24px, 4.2vw, 40px);
+        line-height: 1.16;
+        letter-spacing: -0.028em;
+        text-wrap: balance;
+      }
+      .cover-card {
+        background: var(--paper-card);
+        color: var(--ink);
+        border: 1px solid var(--ink);
+        border-top: 3px solid var(--vermilion);
+        border-left: 1px solid var(--ink);
+        border-radius: 2px;
+        padding: clamp(24px, 4.5vw, 44px);
+        gap: 18px;
+        box-shadow: 0 1px 2px rgba(20, 21, 26, 0.05), 0 16px 36px rgba(20, 21, 26, 0.07);
+      }
+      .cover-id {
+        color: var(--ink-soft);
+        font-weight: 600;
+      }
+      .verdict-badge {
+        background: var(--obsidian);
+        color: #FFFFFF;
+        border-width: 1px;
+        font-size: 12px;
+        padding: 5px 12px;
+      }
+      .cover-title {
+        color: var(--ink);
+        font-size: clamp(26px, 5vw, 44px);
+        line-height: 1.14;
+        letter-spacing: -0.03em;
+        text-wrap: balance;
+      }
+      .cover-summary {
+        color: var(--ink-muted);
+        font-size: clamp(15px, 2.2vw, 18px);
+        line-height: 1.62;
+        max-width: 66ch;
+        text-wrap: pretty;
+      }
+      .cover-meta-row {
+        padding-top: 14px;
+        border-top: 1px solid var(--hairline);
+        color: var(--ink-muted);
+      }
+      .meta-chip {
+        background: var(--paper);
+        border: 1px solid var(--hairline-strong);
+        color: var(--ink);
+        font-weight: 600;
+      }
+      .change-card,
+      .showcase-card {
+        border: 1px solid var(--hairline-strong);
+        box-shadow: 0 1px 2px rgba(20, 21, 26, 0.04);
+      }
+      .slide-dark .showcase-card {
+        border-color: var(--obsidian-border);
+      }
+      .video-pane {
+        outline: 1px solid oklch(0 0 0 / 0.1);
+        outline-offset: -1px;
+      }
+      .slide-dark .video-pane {
+        outline-color: oklch(1 0 0 / 0.1);
+      }
+      .key-card {
+        border: 1px solid var(--hairline-strong);
+        box-shadow: none;
+        padding: 12px 14px;
+        gap: 6px;
+      }
+      .gate-row {
+        padding: 12px 16px;
+        border-left: 2px solid var(--obsidian-border);
+      }
+      .gate-row.is-pass {
+        border-left-color: var(--led-pass);
+      }
+      .gate-row.is-fail {
+        border-left-color: var(--vermilion);
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        @keyframes bioforgeSlideIn {
+          from { opacity: 0; transform: translateY(10px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        .slide-inner > * {
+          animation: bioforgeSlideIn 0.28s cubic-bezier(0.2, 0, 0, 1) both;
+        }
+        .slide-inner > *:nth-child(2) { animation-delay: 45ms; }
+        .slide-inner > *:nth-child(3) { animation-delay: 90ms; }
+        .slide-inner > *:nth-child(4) { animation-delay: 135ms; }
+      }
+      .cover-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+        gap: 22px;
+        align-items: center;
+      }
+      .cover-copy-col {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        min-width: 0;
+      }
+      .cover-clip-card {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        min-width: 0;
+      }
+      .cover-clip-caption {
+        margin: 0;
+        font-size: 11.5px;
+        line-height: 1.45;
+        color: var(--ink-soft);
+      }
+      @media (max-width: 860px) {
+        .cover-layout {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 16px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .slide-inner > * { animation: none; }
+        .deck-back-link, .btn-primary, .btn-outline, .deck-step-btn, .deck-dot { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="deck-topbar">
+      <a class="deck-brand mono" href="../../#deliveries">
+        <span class="deck-brand-dot" aria-hidden="true"></span>
+        <span>BIOFORGE // DELIVERY</span>
+      </a>
+      <span class="deck-counter mono" id="deck-counter">01 / 06</span>
+      <a class="deck-back-link mono" href="../../#deliveries">캘린더 ←</a>
+    </header>
+
+    <main class="deck-scroller" id="deck-scroller">
+      <!-- Slide 1: Cover -->
+      <section class="slide" aria-label="표지">
+        <div class="slide-inner">
+          <div class="cover-card">
+            <div class="cover-top">
+              <span class="cover-id mono">HEROCRAFT DELIVERY #2026-12-07-0730 · 2026-12-07 07:30 KST</span>
+              <span class="verdict-badge is-pass mono"><i class="led is-pass"></i>통과 · PASS</span>
+            </div>
+            <div class="cover-layout">
+              <div class="cover-copy-col">
+                <h1 class="cover-title">HeroCraft v1.2.4 PC Native · 정원 아바타 v3 + 32종 모션 · 72종 3축 시사실 · RFC-006 3겹 CC0 타격음 &amp; 무료 VFX 격리 검증 · 납품 캘린더 &amp; 에셋 구매 보드 · 78.9초 자연 호흡 Hyunsu 릴스 · 아침 EDU 2편</h1>
+                <p class="cover-summary">2026-12-07 07:30 KST 정기 납품(v1.2.4 · main 951c357) 완료! (1) Windows PC 네이티브 HeroCraft.exe(445.35MB / zip 249.65MB · Vulkan Forward+ 실부팅 육안 PASS + OpenGL3 호환 배치), (2) 우정원 클린 쿼드 아바타 v3(6체형·6헤어·2K 셀 셰이더) + 날렵이·뚱이 32종 모션 본선 병합 &amp; README 제3자 IP 100% 소각, (3) RFC-006 3겹 실녹음 CC0 타격음(Whoosh+Snap+10ms Thud · 72/72 매트릭스 자동 재촬영 0마젠타) + Burnt Fish Lite/Obssidian Free 외부 격리(공개 레포 커밋 금지 조항 준수 · BC7 +2.22MB · 3드라이버 PASS · 60fps Before/After 클립), (4) /studio/review/ 정기 납품 캘린더 전면 부활 + 13종($34.88) 에셋 소싱·구매 결재 보드 신설 + 78.9초 자연 호흡 Hyunsu 3분할 패치노트 릴스(45.74MB · auto_upload=false), (5) BioForge Intelligence 에디토리얼 v4(53편 · 21편 논문) 및 06:30 아침 한줌(Algo.04 AABB·Sphere·BVH) + AX 논문 브리핑(ICLR 2025 SWE-bench Multimodal) 동봉. [금일 토큰 원장] 총 6.77M / 15M OK (워커·연구소 4.87M 71.9% · 총괄 1.85M 27.3% · 비서 0.05M 0.8% | 활성 185.7m · 대기 제외 780.9m).</p>
+              </div>
+              <div class="cover-clip-card"><div class="video-pane"><span class="video-pane-label mono is-after">3S LIVE PLAY · VULKAN FORWARD+</span><video autoplay muted loop playsinline preload="metadata" poster="../../assets/clips/v4_hero_gameplay_3s.jpg"><source src="../../assets/clips/v4_hero_gameplay_3s.mp4" type="video/mp4" /></video><div class="video-placeholder mono" hidden><span>영상은 배포본에서 재생</span><span>v4_hero_gameplay_3s.mp4</span></div></div><p class="cover-clip-caption mono">HeroCraft v4 실플레이 3초 자동재생 루프 (Vulkan Forward+)</p></div>
+            </div>
+            <div class="cover-meta-row mono">
+              <span class="meta-chip">STUDIO BioForge</span>
+              <span class="meta-chip">COMMIT 951c357</span>
+              <span class="meta-chip">SLOT 07:30 KST</span>
+              <span class="meta-chip">BUILT 2026-12-07 07:50 KST</span>
+            </div>
+            <div class="cta-row" style="margin-top:14px;"><a class="btn-primary" href="https://github.com/emped-team/emped-team.github.io/releases/latest/download/HeroCraft-win64.zip" target="_blank" rel="noopener">Windows PC 다운로드 (HeroCraft.exe · Forward+) ↓</a><a class="btn-outline" href="https://emped-team.github.io/emped/studio/review/" target="_blank" rel="noopener">웹 빠른 확인 (Preview) ↗</a></div>
+          </div>
+          <p class="slide-lead mono">아래로 스와이프하거나 → 키로 슬라이드를 넘기세요.</p>
+        </div>
+      </section>
+
+      <!-- Slide 2: Top 3 Changes (Before / After Video) -->
+      <section class="slide" aria-label="핵심 변경 3장">
+        <div class="slide-inner">
+          <span class="slide-kicker mono">02 / CORE CHANGES (BEFORE · AFTER)</span>
+          <h2 class="slide-title">핵심 변경 3장</h2>
+          <div class="changes-grid">
+            <article class="change-card"><div class="card-head"><span>RFC-006 무료 우선 3밴드 셀 VFX 격리 실장착 &amp; $0 3겹 CC0 타격음 (60fps Before/After)</span><span class="card-tag mono">RFC-006 · 3-LAYER SFX · BC7</span></div><div class="split-videos is-single"><div class="video-pane"><span class="video-pane-label mono is-after">AFTER</span><video autoplay muted loop playsinline preload="metadata" poster="./media/rfc006_before_vs_after_3s.jpg"><source src="./media/rfc006_before_vs_after_3s.mp4" type="video/mp4" /></video><div class="video-placeholder mono" hidden><span>영상은 배포본에서 재생</span><span>rfc006_before_vs_after_3s.mp4</span></div></div></div><p class="card-caption">sfx_helper.gd에 Whoosh(-6dB) + Snap(0dB ±1.5dB 피치 변주) + 10ms Thud(-2dB) 3겹 실녹음 CC0 합성과 SFX 버스 Compressor+HardLimiter를 적용하고 72/72 매트릭스를 자동 재촬영했습니다. Burnt Fish Lite &amp; Obssidian Free는 공개 Git 레포 커밋 금지 조항을 적발해 외부 스테이징에 완전 격리한 채 BC7 +2.22MB 및 Vulkan/D3D12/OpenGL3 3드라이버 마젠타 0건을 실측 검증했습니다(Burnt Fish Full $9.99 조건부 GO · Obssidian HOLD).</p><p class="before-note mono">이전: Kenney 정지 PNG + 단일 hit_light.ogg · 공개 레포 라이선스 미검증</p></article>
+<article class="change-card"><div class="card-head"><span>정원 클린 쿼드 아바타 v3 + 32종 모션 본선 병합 &amp; 72종 8커맨드 3축 시사·선정실</span><span class="card-tag mono">AVATAR V3 · 72 CLIPS · LIVE SYNC</span></div><div class="split-videos is-single"><div class="video-pane"><span class="video-pane-label mono is-after">AFTER</span><video autoplay muted loop playsinline preload="metadata" poster="./media/agile_sword_air_route.jpg"><source src="./media/agile_sword_air_route.mp4" type="video/mp4" /></video><div class="video-placeholder mono" hidden><span>영상은 배포본에서 재생</span><span>agile_sword_air_route.mp4</span></div></div></div><p class="card-caption">origin/jungwon/motion-overhaul-agile-heavy(6체형·6헤어·2K 셀 셰이더·32종 모션)를 무충돌 병합하고 네온 마젠타 번개를 영구 OFF했습니다. /studio/review/는 72종(Z+X+C 필살기·대시 포함) 모션/VFX/타격음 3축 분리 평가, 0.5x 슬로모, 카드 내 즉석 WebAudio 타격음 교체, 공유 서버 실시간 동기화를 지원하며 Skill #3 shoot_studio.py로 0토큰 증분 촬영·3종 게이트를 자동화했습니다.</p><p class="before-note mono">이전: 구형 마네킹 바디 · 54종 단일 평가 · localStorage 수동 복붙</p></article>
+<article class="change-card"><div class="card-head"><span>정기 납품 캘린더 전면 부활 · 13종 에셋 구매 결재 보드 · 78.9초 자연 호흡 Hyunsu 릴스 &amp; 에디토리얼 v4 위키</span><span class="card-tag mono">CALENDAR · PROCUREMENT · REELS 78.9S</span></div><div class="split-videos is-single"><div class="video-pane"><span class="video-pane-label mono is-after">AFTER</span><video autoplay muted loop playsinline preload="metadata" poster="./media/vfx_cand_awk_shockwave_3s.jpg"><source src="./media/vfx_cand_awk_shockwave_3s.mp4" type="video/mp4" /></video><div class="video-placeholder mono" hidden><span>영상은 배포본에서 재생</span><span>vfx_cand_awk_shockwave_3s.mp4</span></div></div></div><p class="card-caption">/studio/review/#ws-calendar 월간 펼침 그리드와 #ws-procurement 13종($34.88) 공동창업자 동등 결재 보드를 신설했습니다. 패치노트 3분할 릴스는 HyunsuMultilingual(+1%, 0.52s 호흡 쉼표, 78.9초, 45.74MB) 규격으로 전면 개편했고, BioForge Intelligence는 에디토리얼 v4(53편 · 21편 논문) + 06:30 아침 EDU 2편(Algo.04 · SWE-bench Multimodal)을 반영했습니다.</p><p class="before-note mono">이전: 접힌 납품표 · 구매 결재 창구 부재 · 27.5초 배속 InJoon 릴스</p></article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 3: 3-Body Motion Showcase -->
+      <section class="slide slide-dark" aria-label="모션 쇼케이스">
+        <div class="slide-inner">
+          <span class="slide-kicker mono">03 / 3-BODY MOTION SHOWCASE</span>
+          <h2 class="slide-title">3체형 공격→피격→복귀 루프</h2>
+          <div class="showcase-grid">
+            <article class="showcase-card"><div class="card-head"><span>RFC-006 60fps Before vs After</span><span class="card-tag mono">기존 정지 PNG + 단일 SFX vs Burnt Fish 3밴드 셀 + 3겹 CC0 SFX</span></div><div class="split-videos is-single"><div class="video-pane"><span class="video-pane-label mono is-after">LOOP 30FPS</span><video autoplay muted loop playsinline preload="metadata" poster="./media/rfc006_before_vs_after_3s.jpg"><source src="./media/rfc006_before_vs_after_3s.mp4" type="video/mp4" /></video><div class="video-placeholder mono" hidden><span>영상은 배포본에서 재생</span><span>rfc006_before_vs_after_3s.mp4</span></div></div></div><p class="card-caption">클린 쿼드 아바타 v3 실장착 1:1 분할 60fps 비교 클립(BC7 +2.22MB · 3드라이버 마젠타 0건 · 48kHz 3겹 CC0 타격음).</p></article>
+<article class="showcase-card"><div class="card-head"><span>날렵이 (AGILE · 한 자루의 검)</span><span class="card-tag mono">C·X → [V] 공중 추격 → 공중 C → 공중 X (3겹 CC0 SFX 자동 재촬영)</span></div><div class="split-videos is-single"><div class="video-pane"><span class="video-pane-label mono is-after">LOOP 30FPS</span><video autoplay muted loop playsinline preload="metadata" poster="./media/agile_sword_air_route.jpg"><source src="./media/agile_sword_air_route.mp4" type="video/mp4" /></video><div class="video-placeholder mono" hidden><span>영상은 배포본에서 재생</span><span>agile_sword_air_route.mp4</span></div></div></div><p class="card-caption">Skill #3 Move Showcase CI가 3겹 SFX 변경을 자동 감지해 72종 전수를 0토큰 재촬영·검문 통과한 아바타 v3 실전 콤보입니다.</p></article>
+<article class="showcase-card"><div class="card-head"><span>Obssidian 3D 각성 정화 파일럿</span><span class="card-tag mono">비네온 3밴드 셀(EMISSION &lt;= 1.35) 쌍링·화염 꽃잎 3드라이버 패리티</span></div><div class="split-videos is-single"><div class="video-pane"><span class="video-pane-label mono is-after">LOOP 30FPS</span><video autoplay muted loop playsinline preload="metadata" poster="./media/vfx_cand_awk_shockwave_3s.jpg"><source src="./media/vfx_cand_awk_shockwave_3s.mp4" type="video/mp4" /></video><div class="video-placeholder mono" hidden><span>영상은 배포본에서 재생</span><span>vfx_cand_awk_shockwave_3s.mp4</span></div></div></div><p class="card-caption">원본 6.24x 형광 에미션을 비네온 3밴드 셀로 정화해 Vulkan/D3D12/OpenGL3 3드라이버 마젠타 0건을 확인했습니다(클린룸 자체 구현 권장).</p></article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 4: 5 Gates + Independent Auditor -->
+      <section class="slide slide-dark" aria-label="납품 관문 현황">
+        <div class="slide-inner">
+          <span class="slide-kicker mono">04 / 5-GATE CHECK &amp; INDEPENDENT AUDITOR</span>
+          <h2 class="slide-title">납품 관문 5개 현황</h2>
+          <div class="gates-list"><div class="gate-row is-pass"><span class="gate-icon mono" aria-hidden="true">✓</span><div class="gate-body"><div class="gate-name">1. 30종 병렬 QA + 86/86 MP4 오디오·마젠타 게이트 + 문서·브리지 전원 EXIT=0</div><div class="gate-note">run_qa_parallel.ps1 30/30 PASS(FAILED=0) + verify_audio_bgm &amp; verify_wave10(10/0) PASS + record_move_matrix_clips.py 86/86 PASS(34.07MB · Failures=0 · 72/72 3종 게이트 PASS) + doc_guardian(204파일) PASS + studio_command_bridge --self-test(7/7) PASS</div></div></div><div class="gate-row is-pass"><span class="gate-icon mono" aria-hidden="true">✓</span><div class="gate-body"><div class="gate-name">2. Windows PC 네이티브 HeroCraft.exe v1.2.4 빌드 &amp; 실Vulkan GPU 부팅 확인</div><div class="gate-note">HeroCraft.exe(445.35MB, sha c5227bf, 헤드리스 스모크 EXIT=0, Vulkan Forward+ 1280x720 로비 부팅 exe_boot_v124.png 육안 PASS) + HeroCraft_호환모드_실행.bat + HeroCraft-win64.zip(249.65MB)</div></div></div><div class="gate-row is-pass"><span class="gate-icon mono" aria-hidden="true">✓</span><div class="gate-body"><div class="gate-name">3. 78.9초 자연 호흡 Hyunsu 패치노트 릴스 (0001_P1) &amp; 6키프레임 육안 검수</div><div class="gate-note">patchnote_2026-12-07_v124.mp4(1080x1920, 78.90s, 45.74MB &lt; 50MB, ko-KR-HyunsuMultilingualNeural +1%, 0.52s 호흡, h264+aac 48kHz, auto_upload=false) 6키프레임 육안 PASS 및 /studio/review/#ws-reels 실브라우저 기본 로드 확인</div></div></div><div class="gate-row is-pass"><span class="gate-icon mono" aria-hidden="true">✓</span><div class="gate-body"><div class="gate-name">4. 법무 격리 · 공동창업자 동등 표기 · Chrome 1280/390px 실렌더 검수</div><div class="gate-note">assets/vfx_trials/ 제한 서드파티 파일 0건(ATTRIBUTION_VFX_TRIALS.md 단독) · ENABLE_RFC006_TRIAL_VFX=false · ENABLE_ANIME_HAKI_AND_LIGHTNING=false · override.cfg 미존재 · 임정혁/우정원 100% 동등 · Chrome 1280/390px 캘린더/구매보드(13종)/후보/위키(53편·21논문) 오버플로 0건</div></div></div><div class="gate-row is-pass"><span class="gate-icon mono" aria-hidden="true">✓</span><div class="gate-body"><div class="gate-name">5. 금일 토큰·시간 원장 (token_ledger.py · 2026-12-07 07:49 KST)</div><div class="gate-note">총 6.77M / 15M OK (워커·연구소 4.87M 71.9% · 총괄디렉터 1.85M 27.3% · 비서 0.05M 0.8% | 모델: neon-xhigh 4.43M 65.4% · carbon-high 1.16M 17.2% · hydrogen 0.63M 9.4% · 기타 0.54M 8.0% | 활성 185.7m · 대기제외 780.9m)</div></div></div></div>
+<div class="auditor-box is-pass"><div class="auditor-label mono">INDEPENDENT READ-ONLY AUDITOR (07:30 DELIVERY GATE · P0=0 P1=0 P2=3) VERDICT // APPROVE</div><p class="auditor-line">커밋 951c357 재검수 결과 reels_showcase.json v1.2.4 동기화·/studio/review/#ws-reels 실브라우저 재생·v4_hero_gameplay_3s/studio_after_3s 아바타 v3 포스터 갱신·86/86 MP4 게이트·KST 캘린더·doc_guardian·클린 워킹트리까지 모두 통과하여 P0=0·P1=0으로 APPROVE 판정합니다.</p></div>
+        </div>
+      </section>
+
+      <!-- Slide 5: 3-Minute Test Guide -->
+      <section class="slide" aria-label="3분 테스트 가이드">
+        <div class="slide-inner">
+          <span class="slide-kicker mono">05 / 3-MIN QUICK TEST</span>
+          <h2 class="slide-title">3분 테스트 가이드</h2>
+          <div class="key-grid">
+            <div class="key-card"><span class="key-cap mono">C</span><span class="key-desc">약공격 / 연타 콤보 (C→C→C)</span></div>
+<div class="key-card"><span class="key-cap mono">X</span><span class="key-desc">강공격 / 홀드 가드브레이크</span></div>
+<div class="key-card"><span class="key-cap mono">X+C</span><span class="key-desc">전방 180° 가드 · 반격</span></div>
+<div class="key-card"><span class="key-cap mono">V</span><span class="key-desc">점프 · 착지 직전 낙법</span></div>
+<div class="key-card"><span class="key-cap mono">Z+C</span><span class="key-desc">조준 약기술 · 견제</span></div>
+<div class="key-card"><span class="key-cap mono">Z+X</span><span class="key-desc">조준 강기술 · 띄우기/특수</span></div>
+<div class="key-card"><span class="key-cap mono">방향 2연타</span><span class="key-desc">대시 (D+C / D+X 연계)</span></div>
+          </div>
+          <div class="mobile-pad-note">[Windows PC 실행] 상단 버튼으로 HeroCraft-win64.zip(249.65MB)을 받아 압축 해제 후 HeroCraft.exe(내장그래픽/노트북 튕김 시 HeroCraft_호환모드_실행.bat)를 실행하세요. 웹/폰에서 바로 72종 3축 검수와 13종 에셋 구매 결재를 하려면 /studio/review/ 를 열어주세요.</div>
+          <div class="cta-row">
+            <a class="btn-primary" href="https://github.com/emped-team/emped-team.github.io/releases/latest/download/HeroCraft-win64.zip" target="_blank" rel="noopener">Windows PC 다운로드 (HeroCraft.exe) ↓</a>
+            <a class="btn-outline" href="https://emped-team.github.io/emped/studio/review/" target="_blank" rel="noopener">웹 빠른 확인 (Preview) ↗</a>
+            <a class="btn-outline" href="../../#deliveries">납품 캘린더로</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 6: Remaining Issues & Next Delivery -->
+      <section class="slide slide-dark" aria-label="남은 문제와 다음 납품 예고">
+        <div class="slide-inner">
+          <span class="slide-kicker mono">06 / REMAINING &amp; NEXT SLOT</span>
+          <h2 class="slide-title">남은 문제 · 다음 납품 예고</h2>
+          <ul class="next-list">
+            <li class="next-item">공동창업자 결재 대기: /studio/review/#ws-procurement 에서 Burnt Fish Full Kit ($9.99, 레포 비공개 또는 .gitignore 오버레이 선행 조건부 GO) 최종 승인 여부 선택.</li>
+<li class="next-item">P1 백로그(15:00 KST 15M 미만 자율 개선 스프린트 큐): 온라인 상대 화면 마이페이지 외형 동기화 및 공격 첫 프레임 발미끄러짐/글러브 X홀드 정합 개선.</li>
+          </ul>
+          <div class="next-slot-box mono">NEXT // 2026-12-07 19:30 KST — 공동창업자 시사·구매 결재 피드백 반영 + P1 백로그 개선 및 차기 정기 납품</div>
+          <div class="cta-row">
+            <a class="btn-primary" href="https://github.com/emped-team/emped-team.github.io/releases/latest/download/HeroCraft-win64.zip" target="_blank" rel="noopener">Windows PC 다운로드 (HeroCraft.exe) ↓</a>
+            <a class="btn-outline" href="../../#deliveries">납품 캘린더로 돌아가기 ←</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="deck-footer-nav">
+      <button type="button" class="deck-step-btn mono" id="deck-prev">◀ 이전</button>
+      <div class="deck-dots" role="tablist" aria-label="슬라이드 이동">
+        <button type="button" class="deck-dot is-active" aria-label="1번 슬라이드"></button>
+<button type="button" class="deck-dot" aria-label="2번 슬라이드"></button>
+<button type="button" class="deck-dot" aria-label="3번 슬라이드"></button>
+<button type="button" class="deck-dot" aria-label="4번 슬라이드"></button>
+<button type="button" class="deck-dot" aria-label="5번 슬라이드"></button>
+<button type="button" class="deck-dot" aria-label="6번 슬라이드"></button>
+      </div>
+      <button type="button" class="deck-step-btn mono" id="deck-next">다음 ▶</button>
+    </footer>
+
+    <script src="../report.js"></script>
+    <script>
+      (() => {
+        const mq = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+        if (!mq) return;
+        const applyReducedMotion = () => {
+          document.querySelectorAll('.video-pane video').forEach((v) => {
+            if (mq.matches) {
+              v.removeAttribute('autoplay');
+              v.controls = true;
+              try { v.pause(); } catch (_) {}
+            }
+          });
+        };
+        document.querySelectorAll('.video-pane video').forEach((v) => {
+          v.addEventListener('pointerdown', () => { v.dataset.userPlayed = '1'; });
+          v.addEventListener('keydown', () => { v.dataset.userPlayed = '1'; });
+          v.addEventListener('play', () => {
+            if (mq.matches && v.dataset.userPlayed !== '1') {
+              try { v.pause(); } catch (_) {}
+            }
+          });
+        });
+        applyReducedMotion();
+        if (typeof mq.addEventListener === 'function') {
+          mq.addEventListener('change', applyReducedMotion);
+        }
+      })();
+    </script>
+  </body>
+</html>
