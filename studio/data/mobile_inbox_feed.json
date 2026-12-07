@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-08T03:49:21+09:00",
-  "version": "v1.3.2",
+  "generated_at": "2026-12-08T04:41:53+09:00",
+  "version": "v1.3.3",
   "brand": "BioForge × HeroCraft",
   "sections": {
     "conflicts_polish": {
@@ -27,6 +27,19 @@
     }
   },
   "patch_clips": [
+    {
+      "id": "v133_lobby_workshop_redesign",
+      "title": "로비 & 아바타 공방 UI 전면 리디자인 (Before v1.2.8 vs After v1.3.3)",
+      "badge": "v1.3.3 · 1080p 실조작 10초",
+      "summary": "Skill #4(godot-action-ui-craft) 탑재 · 네이티브 1080p 3D 풀스크린 로비 스테이지, 남/여 스타터 의상 풀세트 자동 착용, 공방 3점 셀 조명 교정(화이트아웃 0.34% · 로비 0.01%), 사선 버밀리온(#E5392D) 3-Zone 레이아웃 + 온라인 4자리 방코드 드로어, 빈 로비 채팅창·유니코드 가짜 아이콘·무지개 버튼 완전 퇴출 (ui_slop_critic FAIL=0, QA 32/32 PASS).",
+      "video_url": "../../assets/clips/v133_lobby_workshop_redesign_10s.mp4",
+      "poster_url": "../../assets/clips/v133_lobby_workshop_before_after.jpg",
+      "sound_on": true,
+      "has_audio": true,
+      "patch_tag": "v1.3.3 UI 리디자인",
+      "duration_sec": 10.2,
+      "focus_axis": "ui_overhaul"
+    },
     {
       "id": "frank_w1_ba_bound",
       "title": "[v1.3.0 B/A] Frank Pack 21 지면 바운드 피격 (Before Mixamo vs After Frank)",
@@ -85,18 +98,6 @@
       "sound_on": true,
       "has_audio": true,
       "patch_tag": "v1.3.1 Modular Outfits",
-      "detail_tab": "ws-polish"
-    },
-    {
-      "id": "v4_full_combat_10s",
-      "title": "HeroCraft v4 10초 실전투 풀 콤보 녹화",
-      "badge": "실전투 10초 · Sound ON",
-      "summary": "10s · Forward+ Vulkan · 60fps · 🔊 48kHz 타격음 싱크 포함 · 지상 콤보→런처→공중 추격→낙법 실플레이",
-      "video_url": "../../assets/clips/v4_full_combat_10s.mp4",
-      "poster_url": "../../assets/clips/v4_hero_gameplay_3s.jpg",
-      "sound_on": true,
-      "has_audio": true,
-      "patch_tag": "v1.3.0 Core Combat",
       "detail_tab": "ws-polish"
     }
   ],

@@ -1,21 +1,21 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-08T03:49:18+09:00",
+  "generated_at": "2026-12-08T04:41:53+09:00",
   "repo": "emped-team/emped",
   "repo_url": "https://github.com/emped-team/emped",
   "current_local_branch": "main",
-  "head_sha": "d5f3839",
+  "head_sha": "b62dbf3",
   "branches": [
     {
       "name": "main",
       "ref": "origin/main",
       "role": "배포 기준 (Stable Main)",
       "owner_group": "main",
-      "sha": "d5f3839",
-      "full_sha": "d5f383924218201f85cd8fcf5309b0a3730a5f51",
-      "date": "2026-12-08T03:26:16+09:00",
+      "sha": "b62dbf3",
+      "full_sha": "b62dbf314304648720ab2939e7648559cc5ffce6",
+      "date": "2026-12-08T03:53:15+09:00",
       "author": "임정혁",
-      "subject": "chore(studio): sync v1.3.1 release snapshot",
+      "subject": "feat(studio,ops): v1.3.2 mobile commute inbox feed, PIN-signed relay poller & blog/cafe auto-retry (0100_P1)",
       "ahead_of_main": 0,
       "behind_main": 0,
       "url": "https://github.com/emped-team/emped/tree/main"
@@ -31,7 +31,7 @@
       "author": "JVNGW0N",
       "subject": "feat(test): [TEST] 완전 백지 초기화 일체형 스트리노바 8캐릭터·멀티뷰 헤어 6종·의상 탭 테스트·매트 셰이더 + 날렵이/콤보/ZXC통합/8대 피격 개편",
       "ahead_of_main": 1,
-      "behind_main": 106,
+      "behind_main": 107,
       "url": "https://github.com/emped-team/emped/tree/jungwon/test-unified-strinova-rebuild"
     },
     {
@@ -45,11 +45,18 @@
       "author": "JVNGW0N",
       "subject": "feat(tripo): 고폴리곤(14.7K~19.4K) 카툰 가발 10종 추가 (Tripo3D H3.5 8K, 안면 캐비티 정리·UV 심 웰딩 완료, 50/100 페어 캘리브레이션 동기화)",
       "ahead_of_main": 2,
-      "behind_main": 141,
+      "behind_main": 142,
       "url": "https://github.com/emped-team/emped/tree/jungwon/female-cartoon-v3"
     }
   ],
   "recent_commits": [
+    {
+      "sha": "b62dbf3",
+      "date": "2026-12-08T03:53:15+09:00",
+      "author": "임정혁",
+      "subject": "feat(studio,ops): v1.3.2 mobile commute inbox feed, PIN-signed relay poller & blog/cafe auto-retry (0100_P1)",
+      "url": "https://github.com/emped-team/emped/commit/b62dbf3"
+    },
     {
       "sha": "d5f3839",
       "date": "2026-12-08T03:26:16+09:00",
@@ -126,13 +133,6 @@
       "author": "임정혁",
       "subject": "merge(outfits): integrate PR #8 Jungwon modular outfits Wave 1-3 (36 items / 81 GLBs)",
       "url": "https://github.com/emped-team/emped/commit/930bc8c"
-    },
-    {
-      "sha": "038c4ff",
-      "date": "2026-12-07T18:40:48+09:00",
-      "author": "임정혁",
-      "subject": "feat(balance,avatar): converge 3-body PVP to 50:50:50 (KO 82.6%) and add M/F/UNISEX avatar workshop split (1441_P0, 1611_P0)",
-      "url": "https://github.com/emped-team/emped/commit/038c4ff"
     }
   ],
   "releases": [

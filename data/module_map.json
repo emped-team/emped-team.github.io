@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-08T03:49:18+09:00",
+  "generated_at": "2026-12-08T04:41:53+09:00",
   "repo": "emped-team/emped",
   "split_threshold_lines": 3500,
   "summary": {
     "domain_count": 12,
-    "total_lines": 101751,
+    "total_lines": 102510,
     "monolith_count": 0,
     "hybrid_count": 5,
     "modularized_count": 1,
     "clean_module_count": 6,
-    "extracted_file_count": 16,
+    "extracted_file_count": 17,
     "jungwon_owned_count": 5,
     "parallel_track_count": 7,
     "split_threshold_lines": 3500
@@ -80,11 +80,11 @@
         }
       ],
       "last_commit": {
-        "sha": "56445d9",
-        "date": "2026-12-08T03:09:58+09:00",
+        "sha": "b62dbf3",
+        "date": "2026-12-08T03:53:15+09:00",
         "author": "임정혁",
-        "subject": "refactor(core): v1.3.1 3s launchers, .pck hot-patcher, 6.6k legacy purge, FighterBase/UI modular split & Fast Lane",
-        "url": "https://github.com/emped-team/emped/commit/56445d9"
+        "subject": "feat(studio,ops): v1.3.2 mobile commute inbox feed, PIN-signed relay poller & blog/cafe auto-retry (0100_P1)",
+        "url": "https://github.com/emped-team/emped/commit/b62dbf3"
       }
     },
     {
@@ -328,27 +328,27 @@
       "owner_group": "jungwon",
       "qa": "test_ui_layout · verify_tutorial_and_ux",
       "status": "HYBRID",
-      "total_lines": 10730,
-      "max_file_lines": 4734,
-      "extracted_count": 3,
+      "total_lines": 11484,
+      "max_file_lines": 4744,
+      "extracted_count": 4,
       "module_dir": "scripts/modules/ui_panels/",
       "files": [
         {
           "path": "scripts/ui.gd",
           "kind": "file",
-          "lines": 4734,
+          "lines": 4744,
           "over_threshold": true
         },
         {
           "path": "scripts/ui/my_page_panel.gd",
           "kind": "file",
-          "lines": 2087,
+          "lines": 2239,
           "over_threshold": false
         },
         {
           "path": "scripts/ui/mypage_loadout_store.gd",
           "kind": "file",
-          "lines": 1480,
+          "lines": 1598,
           "over_threshold": false
         }
       ],
@@ -366,6 +366,11 @@
         {
           "path": "scripts/modules/ui_panels/command_guide_builder.gd",
           "lines": 596,
+          "over_threshold": false
+        },
+        {
+          "path": "scripts/modules/ui_panels/lobby_3d_stage_director.gd",
+          "lines": 474,
           "over_threshold": false
         }
       ],
@@ -543,7 +548,7 @@
       "owner_group": "auditor",
       "qa": "run_qa_parallel · doc_guardian · gd_aci_inspector",
       "status": "CLEAN MODULE",
-      "total_lines": 23114,
+      "total_lines": 23119,
       "max_file_lines": 2639,
       "extracted_count": 0,
       "module_dir": null,
@@ -570,7 +575,7 @@
           "path": "tests/",
           "kind": "directory",
           "file_count": 34,
-          "lines": 21281,
+          "lines": 21286,
           "max_file_lines": 2639,
           "largest_file": "verify_combat.gd",
           "over_threshold": false
