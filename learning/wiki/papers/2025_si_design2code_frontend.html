@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ko" dir="ltr"><head><title>[평가·UI] Design2Code · 시각 프론트엔드 코드 생성 벤치마크 (2025) · BioForge Intelligence</title><meta charset="utf-8"/><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source Serif 4:wght@400;700&amp;family=Inter:ital,wght@0,400;0,600;1,400;1,600&amp;family=JetBrains Mono:wght@400;600&amp;display=swap"/><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin="anonymous"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="og:site_name" content="BioForge Intelligence"/><meta property="og:title" content="[평가·UI] Design2Code · 시각 프론트엔드 코드 생성 벤치마크 (2025) · BioForge Intelligence"/><meta property="og:type" content="website"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="[평가·UI] Design2Code · 시각 프론트엔드 코드 생성 벤치마크 (2025) · BioForge Intelligence"/><meta name="twitter:description" content="Si, Zhang, Li, Yang, Liu &amp; Yang (NAACL 2025) — Design2Code: Benchmarking Multimodal Code Generation for Automated Front-End Engineering IMPORTANT 핵심 발견: 스탠퍼드 SALT Lab 연구진은 127.9k 개 실제 웹페이지(C4 검증셋)에서 정제한 실세계 프론트엔드 벤치마크 Design2Code (484 건 + 고난도 Design2Code-HARD 80 건) 와 5축 자동 시각 평가 지표(Block-Match ·..."/><meta property="og:description" content="Si, Zhang, Li, Yang, Liu &amp; Yang (NAACL 2025) — Design2Code: Benchmarking Multimodal Code Generation for Automated Front-End Engineering IMPORTANT 핵심 발견: 스탠퍼드 SALT Lab 연구진은 127.9k 개 실제 웹페이지(C4 검증셋)에서 정제한 실세계 프론트엔드 벤치마크 Design2Code (484 건 + 고난도 Design2Code-HARD 80 건) 와 5축 자동 시각 평가 지표(Block-Match ·..."/><meta property="og:image:alt" content="Si, Zhang, Li, Yang, Liu &amp; Yang (NAACL 2025) — Design2Code: Benchmarking Multimodal Code Generation for Automated Front-End Engineering IMPORTANT 핵심 발견: 스탠퍼드 SALT Lab 연구진은 127.9k 개 실제 웹페이지(C4 검증셋)에서 정제한 실세계 프론트엔드 벤치마크 Design2Code (484 건 + 고난도 Design2Code-HARD 80 건) 와 5축 자동 시각 평가 지표(Block-Match ·..."/><meta property="og:image" content="https://emped-team.github.io/emped/learning/wiki/static/og-image.png"/><meta property="og:image:url" content="https://emped-team.github.io/emped/learning/wiki/static/og-image.png"/><meta name="twitter:image" content="https://emped-team.github.io/emped/learning/wiki/static/og-image.png"/><meta property="og:image:type" content="image/.png"/><meta property="twitter:domain" content="emped-team.github.io/emped/learning/wiki"/><meta property="og:url" content="https://emped-team.github.io/emped/learning/wiki/papers/2025_si_design2code_frontend"/><meta property="twitter:url" content="https://emped-team.github.io/emped/learning/wiki/papers/2025_si_design2code_frontend"/><link rel="icon" type="image/svg+xml" href="../static/bioforge_mark.svg"/><link rel="icon" type="image/png" href="../static/icon.png"/><link rel="apple-touch-icon" href="../static/icon.png"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,500..700;1,8..60,400&amp;display=swap"/><link rel="stylesheet" as="style" crossorigin="anonymous" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"/><meta name="description" content="Si, Zhang, Li, Yang, Liu &amp; Yang (NAACL 2025) — Design2Code: Benchmarking Multimodal Code Generation for Automated Front-End Engineering IMPORTANT 핵심 발견: 스탠퍼드 SALT Lab 연구진은 127.9k 개 실제 웹페이지(C4 검증셋)에서 정제한 실세계 프론트엔드 벤치마크 Design2Code (484 건 + 고난도 Design2Code-HARD 80 건) 와 5축 자동 시각 평가 지표(Block-Match ·..."/><meta name="generator" content="Quartz"/><link href="../index.css" rel="stylesheet" type="text/css" data-persist="true"/><style>.expand-button {
+  position: absolute;
+  display: flex;
+  float: right;
+  padding: 0.4rem;
+  margin: 0.3rem;
+  right: 0;
+  color: var(--gray);
+  border-color: var(--dark);
+  background-color: var(--light);
+  border: 1px solid;
+  border-radius: 5px;
+  opacity: 0;
+  transition: 0.2s;
+}
+.expand-button > svg {
+  fill: var(--light);
+  filter: contrast(0.3);
+}
+.expand-button:hover {
+  cursor: pointer;
+  border-color: var(--secondary);
+}
+.expand-button:focus {
+  outline: 0;
+}
+
+pre:hover > .expand-button {
+  opacity: 1;
+  transition: 0.2s;
+}
+
+#mermaid-container {
+  position: fixed;
+  contain: layout;
+  z-index: 999;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  display: none;
+  backdrop-filter: blur(4px);
+  background: rgba(0, 0, 0, 0.5);
+}
+#mermaid-container.active {
+  display: inline-block;
+}
+#mermaid-container > #mermaid-space {
+  border: 1px solid var(--lightgray);
+  background-color: var(--light);
+  border-radius: 5px;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  height: 80vh;
+  width: 80vw;
+  overflow: hidden;
+}
+#mermaid-container > #mermaid-space > .mermaid-content {
+  position: relative;
+  transform-origin: 0 0;
+  transition: transform 0.1s ease;
+  overflow: visible;
+  min-height: 200px;
+  min-width: 200px;
+}
+#mermaid-container > #mermaid-space > .mermaid-content pre {
+  margin: 0;
+  border: none;
+}
+#mermaid-container > #mermaid-space > .mermaid-content svg {
+  max-width: none;
+  height: auto;
+}
+#mermaid-container > #mermaid-space > .mermaid-controls {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  display: flex;
+  gap: 8px;
+  padding: 8px;
+  background: var(--light);
+  border: 1px solid var(--lightgray);
+  border-radius: 6px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  z-index: 2;
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--lightgray);
+  background: var(--light);
+  color: var(--dark);
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  font-family: var(--bodyFont);
+  transition: all 0.2s ease;
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button:hover {
+  background: var(--lightgray);
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button:active {
+  transform: translateY(1px);
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button:nth-child(2) {
+  width: auto;
+  padding: 0 12px;
+  font-size: 14px;
+}
+/*# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VSb290IjoiQzpcXGRldlxcYmlvZm9yZ2Vfd2lraVxccXVhcnR6XFxxdWFydHpcXGNvbXBvbmVudHNcXHN0eWxlcyIsInNvdXJjZXMiOlsibWVybWFpZC5pbmxpbmUuc2NzcyJdLCJuYW1lcyI6W10sIm1hcHBpbmdzIjoiQUFBQTtFQUNFO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBOztBQUVBO0VBQ0U7RUFDQTs7QUFHRjtFQUNFO0VBQ0E7O0FBR0Y7RUFDRTs7O0FBS0Y7RUFDRTtFQUNBOzs7QUFJSjtFQUNFO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7O0FBRUE7RUFDRTs7QUFHRjtFQUNFO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBOztBQUVBO0VBQ0U7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBOztBQUVBO0VBQ0U7RUFDQTs7QUFHRjtFQUNFO0VBQ0E7O0FBSUo7RUFDRTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBOztBQUVBO0VBQ0U7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTs7QUFFQTtFQUNFOztBQUdGO0VBQ0U7O0FBSUY7RUFDRTtFQUNBO0VBQ0EiLCJzb3VyY2VzQ29udGVudCI6WyIuZXhwYW5kLWJ1dHRvbiB7XG4gIHBvc2l0aW9uOiBhYnNvbHV0ZTtcbiAgZGlzcGxheTogZmxleDtcbiAgZmxvYXQ6IHJpZ2h0O1xuICBwYWRkaW5nOiAwLjRyZW07XG4gIG1hcmdpbjogMC4zcmVtO1xuICByaWdodDogMDsgLy8gTk9URTogcmlnaHQgd2lsbCBiZSBzZXQgaW4gbWVybWFpZC5pbmxpbmUudHNcbiAgY29sb3I6IHZhcigtLWdyYXkpO1xuICBib3JkZXItY29sb3I6IHZhcigtLWRhcmspO1xuICBiYWNrZ3JvdW5kLWNvbG9yOiB2YXIoLS1saWdodCk7XG4gIGJvcmRlcjogMXB4IHNvbGlkO1xuICBib3JkZXItcmFkaXVzOiA1cHg7XG4gIG9wYWNpdHk6IDA7XG4gIHRyYW5zaXRpb246IDAuMnM7XG5cbiAgJiA+IHN2ZyB7XG4gICAgZmlsbDogdmFyKC0tbGlnaHQpO1xuICAgIGZpbHRlcjogY29udHJhc3QoMC4zKTtcbiAgfVxuXG4gICY6aG92ZXIge1xuICAgIGN1cnNvcjogcG9pbnRlcjtcbiAgICBib3JkZXItY29sb3I6IHZhcigtLXNlY29uZGFyeSk7XG4gIH1cblxuICAmOmZvY3VzIHtcbiAgICBvdXRsaW5lOiAwO1xuICB9XG59XG5cbnByZSB7XG4gICY6aG92ZXIgPiAuZXhwYW5kLWJ1dHRvbiB7XG4gICAgb3BhY2l0eTogMTtcbiAgICB0cmFuc2l0aW9uOiAwLjJzO1xuICB9XG59XG5cbiNtZXJtYWlkLWNvbnRhaW5lciB7XG4gIHBvc2l0aW9uOiBmaXhlZDtcbiAgY29udGFpbjogbGF5b3V0O1xuICB6LWluZGV4OiA5OTk7XG4gIGxlZnQ6IDA7XG4gIHRvcDogMDtcbiAgd2lkdGg6IDEwMHZ3O1xuICBoZWlnaHQ6IDEwMHZoO1xuICBvdmVyZmxvdzogaGlkZGVuO1xuICBkaXNwbGF5OiBub25lO1xuICBiYWNrZHJvcC1maWx0ZXI6IGJsdXIoNHB4KTtcbiAgYmFja2dyb3VuZDogcmdiYSgwLCAwLCAwLCAwLjUpO1xuXG4gICYuYWN0aXZlIHtcbiAgICBkaXNwbGF5OiBpbmxpbmUtYmxvY2s7XG4gIH1cblxuICAmID4gI21lcm1haWQtc3BhY2Uge1xuICAgIGJvcmRlcjogMXB4IHNvbGlkIHZhcigtLWxpZ2h0Z3JheSk7XG4gICAgYmFja2dyb3VuZC1jb2xvcjogdmFyKC0tbGlnaHQpO1xuICAgIGJvcmRlci1yYWRpdXM6IDVweDtcbiAgICBwb3NpdGlvbjogZml4ZWQ7XG4gICAgdG9wOiA1MCU7XG4gICAgbGVmdDogNTAlO1xuICAgIHRyYW5zZm9ybTogdHJhbnNsYXRlKC01MCUsIC01MCUpO1xuICAgIGhlaWdodDogODB2aDtcbiAgICB3aWR0aDogODB2dztcbiAgICBvdmVyZmxvdzogaGlkZGVuO1xuXG4gICAgJiA+IC5tZXJtYWlkLWNvbnRlbnQge1xuICAgICAgcG9zaXRpb246IHJlbGF0aXZlO1xuICAgICAgdHJhbnNmb3JtLW9yaWdpbjogMCAwO1xuICAgICAgdHJhbnNpdGlvbjogdHJhbnNmb3JtIDAuMXMgZWFzZTtcbiAgICAgIG92ZXJmbG93OiB2aXNpYmxlO1xuICAgICAgbWluLWhlaWdodDogMjAwcHg7XG4gICAgICBtaW4td2lkdGg6IDIwMHB4O1xuXG4gICAgICBwcmUge1xuICAgICAgICBtYXJnaW46IDA7XG4gICAgICAgIGJvcmRlcjogbm9uZTtcbiAgICAgIH1cblxuICAgICAgc3ZnIHtcbiAgICAgICAgbWF4LXdpZHRoOiBub25lO1xuICAgICAgICBoZWlnaHQ6IGF1dG87XG4gICAgICB9XG4gICAgfVxuXG4gICAgJiA+IC5tZXJtYWlkLWNvbnRyb2xzIHtcbiAgICAgIHBvc2l0aW9uOiBhYnNvbHV0ZTtcbiAgICAgIGJvdHRvbTogMjBweDtcbiAgICAgIHJpZ2h0OiAyMHB4O1xuICAgICAgZGlzcGxheTogZmxleDtcbiAgICAgIGdhcDogOHB4O1xuICAgICAgcGFkZGluZzogOHB4O1xuICAgICAgYmFja2dyb3VuZDogdmFyKC0tbGlnaHQpO1xuICAgICAgYm9yZGVyOiAxcHggc29saWQgdmFyKC0tbGlnaHRncmF5KTtcbiAgICAgIGJvcmRlci1yYWRpdXM6IDZweDtcbiAgICAgIGJveC1zaGFkb3c6IDAgMnB4IDRweCByZ2JhKDAsIDAsIDAsIDAuMSk7XG4gICAgICB6LWluZGV4OiAyO1xuXG4gICAgICAubWVybWFpZC1jb250cm9sLWJ1dHRvbiB7XG4gICAgICAgIGRpc3BsYXk6IGZsZXg7XG4gICAgICAgIGFsaWduLWl0ZW1zOiBjZW50ZXI7XG4gICAgICAgIGp1c3RpZnktY29udGVudDogY2VudGVyO1xuICAgICAgICB3aWR0aDogMzJweDtcbiAgICAgICAgaGVpZ2h0OiAzMnB4O1xuICAgICAgICBwYWRkaW5nOiAwO1xuICAgICAgICBib3JkZXI6IDFweCBzb2xpZCB2YXIoLS1saWdodGdyYXkpO1xuICAgICAgICBiYWNrZ3JvdW5kOiB2YXIoLS1saWdodCk7XG4gICAgICAgIGNvbG9yOiB2YXIoLS1kYXJrKTtcbiAgICAgICAgYm9yZGVyLXJhZGl1czogNHB4O1xuICAgICAgICBjdXJzb3I6IHBvaW50ZXI7XG4gICAgICAgIGZvbnQtc2l6ZTogMTZweDtcbiAgICAgICAgZm9udC1mYW1pbHk6IHZhcigtLWJvZHlGb250KTtcbiAgICAgICAgdHJhbnNpdGlvbjogYWxsIDAuMnMgZWFzZTtcblxuICAgICAgICAmOmhvdmVyIHtcbiAgICAgICAgICBiYWNrZ3JvdW5kOiB2YXIoLS1saWdodGdyYXkpO1xuICAgICAgICB9XG5cbiAgICAgICAgJjphY3RpdmUge1xuICAgICAgICAgIHRyYW5zZm9ybTogdHJhbnNsYXRlWSgxcHgpO1xuICAgICAgICB9XG5cbiAgICAgICAgLy8gU3R5bGUgdGhlIHJlc2V0IGJ1dHRvbiBkaWZmZXJlbnRseVxuICAgICAgICAmOm50aC1jaGlsZCgyKSB7XG4gICAgICAgICAgd2lkdGg6IGF1dG87XG4gICAgICAgICAgcGFkZGluZzogMCAxMnB4O1xuICAgICAgICAgIGZvbnQtc2l6ZTogMTRweDtcbiAgICAgICAgfVxuICAgICAgfVxuICAgIH1cbiAgfVxufVxuIl19 */</style><link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet" type="text/css" data-persist="true"/><script src="../prescript.js" type="application/javascript" data-persist="true"></script><script type="application/javascript" data-persist="true">const fetchData = fetch("../static/contentIndex.json").then(data => data.json())</script></head><body data-slug="papers/2025_si_design2code_frontend"><div id="quartz-root" class="page"><div class="inst-topbar-slot"><header><div class="inst-masthead" role="banner"><div class="inst-masthead-inner"><div class="inst-masthead-left"><button type="button" class="inst-mobile-index-btn" aria-label="Open research index" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><line x1="3" y1="5" x2="17" y2="5"></line><line x1="3" y1="10" x2="17" y2="10"></line><line x1="3" y1="15" x2="17" y2="15"></line></svg><span class="inst-mobile-index-label">Index</span></button><a href=".." class="inst-brand internal" aria-label="BioForge Intelligence Home"><img class="inst-mark inst-mark-light" src="../static/bioforge_mark.svg" alt width="26" height="26"/><img class="inst-mark inst-mark-dark" src="../static/bioforge_mark_dark.svg" alt width="26" height="26"/><span class="inst-brand-text"><span class="inst-wordmark">BioForge Intelligence</span><span class="inst-division-tag">RESEARCH ARCHIVE</span></span></a></div><div class="inst-masthead-actions"><div class="inst-masthead-search"><div class="search"><button class="search-button"><svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19.9 19.7"><title>Search</title><g class="search-path" fill="none"><path stroke-linecap="square" d="M18.5 18.3l-5.4-5.4"></path><circle cx="8" cy="8" r="7"></circle></g></svg><p>검색</p></button><div class="search-container"><div class="search-space"><input autocomplete="off" class="search-bar" name="search" type="text" aria-label="검색어를 입력하세요" placeholder="검색어를 입력하세요"/><div class="search-layout" data-preview="true"></div></div></div></div></div><button type="button" class="inst-nav-btn global-graph-icon" aria-label="Open interactive knowledge graph" title="Knowledge Graph (Ctrl+G)"><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="5" cy="6" r="2.2"></circle><circle cx="15" cy="5.5" r="2.2"></circle><circle cx="10" cy="14.5" r="2.4"></circle><line x1="6.9" y1="7.3" x2="8.8" y2="12.5"></line><line x1="13.5" y1="7.3" x2="11.3" y2="12.5"></line><line x1="7.2" y1="5.9" x2="12.8" y2="5.6"></line></svg><span class="inst-nav-btn-label">Graph</span></button><div class="inst-masthead-theme"><button class="darkmode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="dayIcon" x="0px" y="0px" viewBox="0 0 35 35" style="enable-background:new 0 0 35 35" xml:space="preserve" aria-label="다크 모드"><title>다크 모드</title><path d="M6,17.5C6,16.672,5.328,16,4.5,16h-3C0.672,16,0,16.672,0,17.5    S0.672,19,1.5,19h3C5.328,19,6,18.328,6,17.5z M7.5,26c-0.414,0-0.789,0.168-1.061,0.439l-2,2C4.168,28.711,4,29.086,4,29.5    C4,30.328,4.671,31,5.5,31c0.414,0,0.789-0.168,1.06-0.44l2-2C8.832,28.289,9,27.914,9,27.5C9,26.672,8.329,26,7.5,26z M17.5,6    C18.329,6,19,5.328,19,4.5v-3C19,0.672,18.329,0,17.5,0S16,0.672,16,1.5v3C16,5.328,16.671,6,17.5,6z M27.5,9    c0.414,0,0.789-0.168,1.06-0.439l2-2C30.832,6.289,31,5.914,31,5.5C31,4.672,30.329,4,29.5,4c-0.414,0-0.789,0.168-1.061,0.44    l-2,2C26.168,6.711,26,7.086,26,7.5C26,8.328,26.671,9,27.5,9z M6.439,8.561C6.711,8.832,7.086,9,7.5,9C8.328,9,9,8.328,9,7.5    c0-0.414-0.168-0.789-0.439-1.061l-2-2C6.289,4.168,5.914,4,5.5,4C4.672,4,4,4.672,4,5.5c0,0.414,0.168,0.789,0.439,1.06    L6.439,8.561z M33.5,16h-3c-0.828,0-1.5,0.672-1.5,1.5s0.672,1.5,1.5,1.5h3c0.828,0,1.5-0.672,1.5-1.5S34.328,16,33.5,16z     M28.561,26.439C28.289,26.168,27.914,26,27.5,26c-0.828,0-1.5,0.672-1.5,1.5c0,0.414,0.168,0.789,0.439,1.06l2,2    C28.711,30.832,29.086,31,29.5,31c0.828,0,1.5-0.672,1.5-1.5c0-0.414-0.168-0.789-0.439-1.061L28.561,26.439z M17.5,29    c-0.829,0-1.5,0.672-1.5,1.5v3c0,0.828,0.671,1.5,1.5,1.5s1.5-0.672,1.5-1.5v-3C19,29.672,18.329,29,17.5,29z M17.5,7    C11.71,7,7,11.71,7,17.5S11.71,28,17.5,28S28,23.29,28,17.5S23.29,7,17.5,7z M17.5,25c-4.136,0-7.5-3.364-7.5-7.5    c0-4.136,3.364-7.5,7.5-7.5c4.136,0,7.5,3.364,7.5,7.5C25,21.636,21.636,25,17.5,25z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="nightIcon" x="0px" y="0px" viewBox="0 0 100 100" style="enable-background:new 0 0 100 100" xml:space="preserve" aria-label="라이트 모드"><title>라이트 모드</title><path d="M96.76,66.458c-0.853-0.852-2.15-1.064-3.23-0.534c-6.063,2.991-12.858,4.571-19.655,4.571  C62.022,70.495,50.88,65.88,42.5,57.5C29.043,44.043,25.658,23.536,34.076,6.47c0.532-1.08,0.318-2.379-0.534-3.23  c-0.851-0.852-2.15-1.064-3.23-0.534c-4.918,2.427-9.375,5.619-13.246,9.491c-9.447,9.447-14.65,22.008-14.65,35.369  c0,13.36,5.203,25.921,14.65,35.368s22.008,14.65,35.368,14.65c13.361,0,25.921-5.203,35.369-14.65  c3.872-3.871,7.064-8.328,9.491-13.246C97.826,68.608,97.611,67.309,96.76,66.458z"></path></svg></button></div><span class="inst-masthead-divider" aria-hidden="true"></span><a href="https://emped-team.github.io/emped/studio/review/" class="inst-studio-link" target="_blank" rel="noopener noreferrer"><span>BioForge Studio</span><span class="inst-ext-arrow" aria-hidden="true">↗</span></a></div></div></div><div class="inst-drawer-backdrop" aria-hidden="true"></div></header></div><div id="quartz-body"><div class="left sidebar"><div class="explorer" data-behavior="collapse" data-collapsed="collapsed" data-savestate="true" data-data-fns="{&quot;order&quot;:[&quot;filter&quot;,&quot;map&quot;,&quot;sort&quot;],&quot;sortFn&quot;:&quot;(a,b)=>{let folderOrder={skills:1,reviews:2,algorithms:3,bio_ai:4,papers:5,troubleshooting:6},itemOrder={bioforge_signature_skills_showcase:1,rfc_004_skill_1_godot_combat_xray:2,rfc_005_skill_2_godot_vram_diet:3,rfc_007_skill_3_godot_move_showcase_ci:4,gamedev_skill_ecosystem_gap_analysis:5,ch0_ai_agent_empirical_review:20,ch1_context_window_physics:21,ch2_prompt_to_context_engineering:22,ch3_agent_loops_and_tool_interfaces:23,ch4_modern_harness_4_layers:24,ch5_memory_persistence_and_llm_wiki:25,ch6_workflows_vs_autonomous_agents:26,ch7_multi_agent_topology_and_modularity:27,ch8_critics_debate_and_physical_verifiers:28,ch9_eval_observability_and_token_economics:29,ch10_2026_frontier_living_chapter:30,harness_4_layers:31,multi_agent_scaling_and_failure:32,algo00_practical_cs_roadmap:40,algo01_big_o_and_data_structures:41,algo02_sorting_and_binary_search:42,algo03_trees_graphs_and_astar:43,algo04_aabb_sphere_bvh_collision:44,algo05_dp_edit_distance_sequence_alignment:45,critic_and_physical_verifiers:50,\&quot;2025_swanson_virtual_lab\&quot;:51,\&quot;2026_gottweis_ai_coscientist\&quot;:52,\&quot;2026_huang_biomni\&quot;:53,rfc_008_action_boss_and_stage_design:59,rfc_002_herocraft_rule_hygiene_and_godot_aci:60,rfc_003_herocraft_verified_godot_skills:61,herocraft_asset_sourcing_catalog:62,rfc_006_herocraft_free_vfx_motion_sfx_pilot:63,rfc_001_studio_4plus1_architecture:64,\&quot;2024_liu_lost_in_the_middle\&quot;:71,\&quot;2025_modarressi_nolima\&quot;:72,\&quot;2022_wei_chain_of_thought\&quot;:73,\&quot;2024_zheng_personas_system_prompts\&quot;:74,\&quot;2024_tam_speak_freely_format_restrictions\&quot;:75,\&quot;2023_yao_react\&quot;:76,\&quot;2024_yang_swe_agent_aci\&quot;:77,\&quot;2024_wang_codeact\&quot;:78,\&quot;2026_kassis_scientific_agent_skills\&quot;:79,\&quot;2025_gan_rag_mcp_prompt_bloat\&quot;:80,\&quot;2025_xu_amem_agentic_memory\&quot;:81,\&quot;2025_chhikara_mem0_scalable_memory\&quot;:82,\&quot;2024_xia_agentless\&quot;:83,\&quot;2025_xia_live_swe_agent\&quot;:84,\&quot;2025_cemri_mast_multi_agent_failure\&quot;:85,\&quot;2025_kim_scaling_agent_systems\&quot;:86,\&quot;2025_cui_free_mad\&quot;:87,\&quot;2025_zhang_swebench_live\&quot;:88,\&quot;2025_yang_swebench_multimodal\&quot;:88.5,\&quot;2025_si_design2code_frontend\&quot;:88.7,\&quot;2025_snell_test_time_compute\&quot;:89,\&quot;2025_guo_deepseek_r1\&quot;:90,case00_troubleshooting_compendium_hub:110,case01_multiplayer_guest_motion_drop:111,case02_lobby_background_combat_audio_leak:112,case03_intel_arc_d3d12_crash_and_vram_diet:113,case04_phantom_hitbox_224m_combat_xray:114,case05_heavy_winrate_skew_and_270match_convergence:115};if(a.isFolder&amp;&amp;b.isFolder){let oa=folderOrder[a.slugSegment]??99,ob=folderOrder[b.slugSegment]??99;return oa!==ob?oa-ob:a.displayName.localeCompare(b.displayName,\&quot;ko\&quot;,{numeric:!0,sensitivity:\&quot;base\&quot;})}if(!a.isFolder&amp;&amp;!b.isFolder){let ia=itemOrder[a.slugSegment]??999,ib=itemOrder[b.slugSegment]??999;return ia!==ib?ia-ib:a.displayName.localeCompare(b.displayName,\&quot;ko\&quot;,{numeric:!0,sensitivity:\&quot;base\&quot;})}return a.isFolder?-1:1}&quot;,&quot;filterFn&quot;:&quot;node=>node.slugSegment!==\&quot;tags\&quot;&amp;&amp;node.slugSegment!==\&quot;assets\&quot;&quot;,&quot;mapFn&quot;:&quot;node=>{if(node.isFolder){let folderNames={skills:\&quot;01 \\xB7 Signature Skills\&quot;,reviews:\&quot;02 \\xB7 Agent Architecture\&quot;,algorithms:\&quot;03 \\xB7 Practical CS &amp; Algorithms\&quot;,bio_ai:\&quot;04 \\xB7 Bio \\xD7 AI\&quot;,papers:\&quot;05 \\xB7 Papers &amp; Studio R&amp;D\&quot;,troubleshooting:\&quot;06 \\xB7 Troubleshooting\&quot;};folderNames[node.slugSegment]&amp;&amp;(node.displayName=folderNames[node.slugSegment])}}&quot;}"><button type="button" class="explorer-toggle mobile-explorer hide-until-loaded" data-mobile="true" aria-controls="explorer-34"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button><button type="button" class="title-button explorer-toggle desktop-explorer" data-mobile="false" aria-expanded="true"><h2>INDEX</h2><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><div id="explorer-34" class="explorer-content" aria-expanded="false" role="group"><ul class="explorer-ul overflow" id="list-0"><li class="overflow-end"></li></ul></div><template id="template-file"><li><a href="#"></a></li></template><template id="template-folder"><li><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div><button class="folder-button"><span class="folder-title"></span></button></div></div><div class="folder-outer"><ul class="content"></ul></div></li></template></div></div><div class="center"><div class="page-header"><div class="popover-hint"><div class="monograph-header"><div class="monograph-topbar"><a href="../papers" class="monograph-track-crumb internal">05 · Papers &amp; Studio R&amp;D</a><div class="monograph-actions"><button type="button" class="inst-ghost-btn global-graph-icon">Knowledge Graph</button><a href=".." class="inst-ghost-btn internal">← All Publications</a></div></div><h1 class="article-title monograph-title">[평가·UI] Design2Code · 시각 프론트엔드 코드 생성 벤치마크 (2025)</h1><div class="monograph-meta-ledger"><div class="monograph-meta-item"><span class="monograph-meta-label">INSTITUTE</span><span class="monograph-meta-value">BioForge Intelligence</span></div><div class="monograph-meta-item"><span class="monograph-meta-label">UPDATED</span><span class="monograph-meta-value is-mono">2026.12.08</span></div><div class="monograph-meta-item"><span class="monograph-meta-label">READING</span><span class="monograph-meta-value is-mono">11 min</span></div><div class="monograph-meta-item"><span class="monograph-meta-label">STATUS</span><span class="inst-status is-verified">verified</span></div></div><details class="monograph-toc"><summary>Contents (6)</summary><ol class="monograph-toc-grid"><li class="d-1"><a href="#1-핵심-약어--벤치마크-설계--인간-눈-vs-자동-지표-회귀-분석">1. 핵심 약어 · 벤치마크 설계 &amp; 인간 눈 vs 자동 지표 회귀 분석</a></li><li class="d-2"><a href="#인간-평가자435-쌍-승패-예측-로지스틱-회귀-table-2">인간 평가자(435 쌍) 승패 예측 로지스틱 회귀 (Table 2)</a></li><li class="d-1"><a href="#2-정량-결과--무제약-self-revision-역행-함정-tables-1--3">2. 정량 결과 &amp; 무제약 Self-Revision 역행 함정 (Tables 1 &amp; 3)</a></li><li class="d-2"><a href="#21-고난도-design2code-hard-80-건-table-3--상용-프론티어-모델-비교">2.1 고난도 Design2Code-HARD (80 건, Table 3) — 상용 프론티어 모델 비교</a></li><li class="d-2"><a href="#22-전체-484-건-table-1--오픈소스-vlm-의-자기수정-붕괴">2.2 전체 484 건 (Table 1) — 오픈소스 VLM 의 자기수정 붕괴</a></li><li class="d-1"><a href="#3-bioforge-아키텍처-직결--무제약-자기수정-vs-결정론-시각-비평가-게이트">3. BioForge 아키텍처 직결 — 무제약 자기수정 vs 결정론 시각 비평가 게이트</a></li></ol></details></div></div></div><article class="popover-hint"><h1 id="si-zhang-li-yang-liu--yang-naacl-2025--design2code-benchmarking-multimodal-code-generation-for-automated-front-end-engineering">Si, Zhang, Li, Yang, Liu &amp; Yang (NAACL 2025) — Design2Code: Benchmarking Multimodal Code Generation for Automated Front-End Engineering<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#si-zhang-li-yang-liu--yang-naacl-2025--design2code-benchmarking-multimodal-code-generation-for-automated-front-end-engineering" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h1>
+<blockquote class="callout tip" data-callout="tip">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>IMPORTANT</p></div>
+                  
+                </div>
+<div class="callout-content">
+<p><strong>핵심 발견:</strong> 스탠퍼드 SALT Lab 연구진은 <code>127.9k</code> 개 실제 웹페이지(<code>C4</code> 검증셋)에서 정제한 <strong>실세계 프론트엔드 벤치마크 <code>Design2Code</code> (<code>484</code> 건 + 고난도 <code>Design2Code-HARD</code> <code>80</code> 건)</strong> 와 <strong>5축 자동 시각 평가 지표(<code>Block-Match</code> · <code>Text</code> · <code>Position</code> · <code>Color</code> · <code>CLIP</code>)</strong> 를 제안했다. 인간 평가자(<code>100</code> 페이지 × <code>5</code> 인, <code>435</code> 쌍)의 승패 판단을 로지스틱 회귀로 분석한 결과, <strong>배치 위치(<code>Position</code>, 계수 <code>+0.7605, p &lt; 0.001</code>)</strong> 와 <strong>요소 누락·환각 방지(<code>Block-Match</code>, <code>+0.7429, p &lt; 0.001</code>)</strong>, <strong><code>CLIP</code> (<code>+0.4929</code>)</strong>, <strong>색상 조화(<code>Color</code>, <code>+0.3461, p = 0.001</code>)</strong> 가 사람 눈의 품질을 결정한 반면, <strong>단순 텍스트 일치도(<code>Text</code>)는 오히려 음의 계수(<code>-0.3541, p = 0.021</code>)</strong> 를 보였다. 또한 고난도 UI(<code>Design2Code-HARD</code>)에서 <strong>무제약 시각 자기수정(<code>Self-Revision</code>)</strong> 을 돌리자 <code>GPT-4o</code> 는 올랐지만 <code>Claude 3.5 Sonnet</code> (<code>Block 75.1 → 71.9</code>, <code>Color 84.9 → 83.0</code>)과 <code>Gemini 1.5 Pro</code> (<code>73.7 → 71.2</code>)·오픈소스 VLM 은 오히려 <strong>성능이 역행·붕괴</strong>했다.</p>
+</div>
+</blockquote>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th style="text-align:left;">항목</th><th style="text-align:left;">실측 메타데이터 (<code>2026-12-08</code> 검증)</th></tr></thead><tbody><tr><td style="text-align:left;"><strong>저자 / 학회</strong></td><td style="text-align:left;">Chenglei Si, Yanzhe Zhang, Ryan Li, Zhengyuan Yang, Ruibo Liu, Diyi Yang (Stanford · Georgia Tech · Microsoft · Google DeepMind) — <strong><em>NAACL-HLT</em> (2025)</strong> (<code>arXiv:2403.03163v3</code>)</td></tr><tr><td style="text-align:left;"><strong>실측 모델 (<code>tested_models</code>)</strong></td><td style="text-align:left;"><code>GPT-4o</code> · <code>GPT-4o Mini</code> · <code>GPT-4V</code> · <code>Claude 3.5 Sonnet</code> · <code>Claude 3 Opus</code> · <code>Gemini 1.5 Pro / Flash</code> · <code>Gemini 1.0 Pro Vision</code> · <code>LLaVA 1.6-7B</code> · <code>DeepSeek-VL-7B</code> · <code>Idefics2-8B</code> · <code>WebSight VLM-8B</code> · <code>Design2Code-18B</code></td></tr><tr><td style="text-align:left;"><strong>현재 유효성 (<code>validity</code>)</strong></td><td style="text-align:left;"><strong><code>current</code></strong> — UI/프론트엔드 자동 생성·결정론 시각 비평가(<code>ui_slop_critic</code>) 설계의 핵심 실증 기준점</td></tr><tr><td style="text-align:left;"><strong>OpenAlex 피인용수</strong></td><td style="text-align:left;"><strong>390회</strong> (<code>as of 2026-12-08</code>, <a href="https://openalex.org/W4411120254" class="external">OpenAlex W4411120254<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a>)</td></tr></tbody></table></div>
+<hr/>
+<h2 id="1-핵심-약어--벤치마크-설계--인간-눈-vs-자동-지표-회귀-분석">1. 핵심 약어 · 벤치마크 설계 &amp; 인간 눈 vs 자동 지표 회귀 분석<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#1-핵심-약어--벤치마크-설계--인간-눈-vs-자동-지표-회귀-분석" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li><strong><code>MLLM</code> (<code>Multimodal Large Language Model</code>):</strong> 이미지(스크린샷)와 텍스트(코드·지시)를 함께 입력받아 코드를 생성하는 멀티모달 거대 언어 모델이다. 기존 합성 데이터셋(<code>WebSight v0.1</code>)은 평균 고유 HTML 태그가 <code>10 ± 3</code> 개에 불과한 단순 카드 수준이었으나, <code>Design2Code</code> <code>484</code> 건은 실제 기업·개인·정보 웹페이지에서 추출해 평균 <strong><code>22 ± 6</code> 개 고유 태그</strong>로 복잡도와 편차가 2배 이상 높다.</li>
+<li><strong><code>CLIP</code> (<code>Contrastive Language–Image Pretraining</code>):</strong> 이미지와 문장을 같은 벡터 공간에 대조 학습시켜 두 렌더링 화면의 <strong>거시적 인상 유사도</strong>를 수치화하는 지표다. <code>왜 이렇게 부를까?</code> — 서로 짝이 맞는 이미지–텍스트는 가깝게, 틀린 짝은 멀게 밀어내는 <strong>대조(<code>Contrastive</code>) 학습</strong> 구조에서 유래했다.</li>
+<li><strong><code>Block-Match</code> (시각 블록 일치율):</strong> <code>왜 이렇게 부를까?</code> — 원본 UI의 모든 시각 요소(버튼·표·이미지 블록)를 빠뜨리지 않고 재현했는지(재현율)와 존재하지 않는 가짜 요소를 지어내지 않았는지(환각 방지)를 <strong>일치한 블록 면적 합 / 전체 블록 면적 합</strong>으로 측정하기 때문이다.</li>
+</ul>
+<h3 id="인간-평가자435-쌍-승패-예측-로지스틱-회귀-table-2">인간 평가자(<code>435</code> 쌍) 승패 예측 로지스틱 회귀 (Table 2)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#인간-평가자435-쌍-승패-예측-로지스틱-회귀-table-2" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th style="text-align:left;">5축 자동 시각 지표</th><th style="text-align:center;">회귀 계수 (<code>coef</code>)</th><th style="text-align:center;">표준오차 (<code>std err</code>)</th><th style="text-align:center;">통계 유의성 (<code>p</code>)</th><th style="text-align:left;">인간 눈(<code>Top-Down</code>) 시각 인지 해석</th></tr></thead><tbody><tr><td style="text-align:left;"><strong><code>Position</code> (레이아웃 좌표)</strong></td><td style="text-align:center;"><strong><code>+0.7605</code></strong></td><td style="text-align:center;"><code>0.139</code></td><td style="text-align:center;"><strong><code>&lt; 0.001</code></strong></td><td style="text-align:left;"><strong>압도적 1순위:</strong> 버튼·헤더·패널 정렬이 어긋나면 즉시 “깨진 UI” 로 감점</td></tr><tr><td style="text-align:left;"><strong><code>Block-Match</code> (요소 완전성)</strong></td><td style="text-align:center;"><strong><code>+0.7429</code></strong></td><td style="text-align:center;"><code>0.142</code></td><td style="text-align:center;"><strong><code>&lt; 0.001</code></strong></td><td style="text-align:left;"><strong>공동 1순위:</strong> 요소 누락이나 LLM 임의 블록 추가(환각)를 즉각 불량 판정</td></tr><tr><td style="text-align:left;"><strong><code>CLIP</code> (거시적 인상)</strong></td><td style="text-align:center;"><strong><code>+0.4929</code></strong></td><td style="text-align:center;"><code>0.134</code></td><td style="text-align:center;"><strong><code>&lt; 0.001</code></strong></td><td style="text-align:left;">전체 화면 구도·밀도·분위기(상용 완성도)의 직관적 일치도</td></tr><tr><td style="text-align:left;"><strong><code>Color</code> (색상 팔레트)</strong></td><td style="text-align:center;"><strong><code>+0.3461</code></strong></td><td style="text-align:center;"><code>0.107</code></td><td style="text-align:center;"><strong><code>0.001</code></strong></td><td style="text-align:left;">강조색·배경 명도·대비 일관성 (과포화·색상 혼탁 시 즉각 감점)</td></tr><tr><td style="text-align:left;"><strong><code>Text</code> (세부 문자열 일치)</strong></td><td style="text-align:center;"><strong><code>-0.3541</code></strong></td><td style="text-align:center;"><code>0.153</code></td><td style="text-align:center;"><code>0.021</code></td><td style="text-align:left;"><strong>역설적 발견:</strong> 글자만 빼곡히 채워도 구도·배치·색이 무너지면 인간은 패배 판정</td></tr></tbody></table></div>
+<blockquote class="callout note" data-callout="note">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>직접 평가( <code>Direct Assessment</code>, <code>GPT-4V Self-Revision</code> 기준)</p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>5인 인간 평가자 다수결 결과, 생성 페이지의 <strong><code>49%</code></strong> 가 원본과 즉시 교체 가능(<code>Exchangeable</code>) 판정을 받았고, 블라인드 미감 선호도에서는 오히려 <strong><code>64%</code></strong> 가 낡은 원본 웹페이지보다 현대적 레이아웃 규칙을 적용한 AI 생성안을 선호했다. 단, 이는 텍스트·구도가 비교적 단순한 일반 웹 기준이며, 복잡한 <strong><code>Design2Code-HARD</code> (<code>80</code> 건)</strong> 에서는 무제약 자기수정의 한계가 정면으로 드러났다.</p>
+</div>
+</blockquote>
+<hr/>
+<h2 id="2-정량-결과--무제약-self-revision-역행-함정-tables-1--3">2. 정량 결과 &amp; 무제약 <code>Self-Revision</code> 역행 함정 (Tables 1 &amp; 3)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#2-정량-결과--무제약-self-revision-역행-함정-tables-1--3" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="21-고난도-design2code-hard-80-건-table-3--상용-프론티어-모델-비교">2.1 고난도 <code>Design2Code-HARD</code> (<code>80</code> 건, Table 3) — 상용 프론티어 모델 비교<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#21-고난도-design2code-hard-80-건-table-3--상용-프론티어-모델-비교" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th style="text-align:left;">모델 × 프롬프팅 (<code>HARD 80</code>)</th><th style="text-align:center;"><code>Block</code></th><th style="text-align:center;"><code>Text</code></th><th style="text-align:center;"><code>Position</code></th><th style="text-align:center;"><code>Color</code></th><th style="text-align:center;"><code>CLIP</code></th><th style="text-align:left;"><code>Self-Revision</code> 효과 진단</th></tr></thead><tbody><tr><td style="text-align:left;"><strong><code>GPT-4o</code></strong> (<code>Direct → Text-Aug → Self-Rev</code>)</td><td style="text-align:center;"><code>56.6 → 67.7 →</code> <strong><code>72.1</code></strong></td><td style="text-align:center;"><code>89.8 → 95.2 → 96.4</code></td><td style="text-align:center;"><code>78.6 → 77.5 →</code> <strong><code>81.1</code></strong></td><td style="text-align:center;"><code>81.9 → 81.5 → 82.4</code></td><td style="text-align:center;"><code>87.1 → 87.5 → 88.2</code></td><td style="text-align:left;">유일하게 시각 대조 자기수정으로 전 지표 상승</td></tr><tr><td style="text-align:left;"><strong><code>Claude 3.5 Sonnet</code></strong> (<code>Direct → Text-Aug → Self-Rev</code>)</td><td style="text-align:center;"><code>61.7 →</code> <strong><code>75.1</code></strong> <code>→ 71.9</code></td><td style="text-align:center;"><code>91.1 →</code> <strong><code>97.6</code></strong> <code>→ 96.5</code></td><td style="text-align:center;"><code>83.0 →</code> <strong><code>83.4</code></strong> <code>→ 82.6</code></td><td style="text-align:center;"><code>84.4 →</code> <strong><code>84.9</code></strong> <code>→ 83.0</code></td><td style="text-align:center;"><strong><code>89.5</code></strong> <code>→ 89.0 → 88.8</code></td><td style="text-align:left;"><strong>⚠️ 자기수정 시 오히려 5개 지표 전부 하락 (<code>-3.2p</code>)</strong></td></tr><tr><td style="text-align:left;"><strong><code>Gemini 1.5 Pro</code></strong> (<code>Direct → Text-Aug → Self-Rev</code>)</td><td style="text-align:center;"><code>72.3 →</code> <strong><code>73.7</code></strong> <code>→ 71.2</code></td><td style="text-align:center;"><code>95.4 → 95.9 → 96.6</code></td><td style="text-align:center;"><code>80.9 → 79.8 → 80.9</code></td><td style="text-align:center;"><code>80.5 → 79.1 → 78.4</code></td><td style="text-align:center;"><code>87.5 → 88.2 → 87.9</code></td><td style="text-align:left;"><strong>⚠️ 자기수정 시 <code>Block</code> <code>-2.5p</code> · <code>Color</code> <code>-0.7p</code> 퇴보</strong></td></tr><tr><td style="text-align:left;"><strong><code>Gemini 1.5 Flash</code></strong> (<code>Direct → Text-Aug → Self-Rev</code>)</td><td style="text-align:center;"><code>69.2 → 72.7 → 72.2</code></td><td style="text-align:center;"><code>96.6 → 97.4 → 97.5</code></td><td style="text-align:center;"><code>78.0 → 79.4 → 79.4</code></td><td style="text-align:center;"><code>80.2 → 78.2 → 77.9</code></td><td style="text-align:center;"><code>87.3 → 87.6 → 87.6</code></td><td style="text-align:left;"><code>Text-Aug</code> 효과 뚜렷, <code>Self-Rev</code> 추가 이득 <code>0</code></td></tr></tbody></table></div>
+<h3 id="22-전체-484-건-table-1--오픈소스-vlm-의-자기수정-붕괴">2.2 전체 <code>484</code> 건 (Table 1) — 오픈소스 <code>VLM</code> 의 자기수정 붕괴<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#22-전체-484-건-table-1--오픈소스-vlm-의-자기수정-붕괴" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><code>GPT-4o Direct</code> 가 <code>Block 93.0 · Position 85.5 · Color 84.1 · CLIP 90.4</code> 로 전체 1위를 기록한 반면, <code>DeepSeek-VL-7B</code> 는 <code>Text-Augmented</code> 에서 <code>Block 66.1</code> 까지 올라갔다가 <strong><code>Self-Revision</code> 을 켜자 <code>Block 30.1 · Text 38.9 · Position 28.9</code> 로 반토막 이하로 붕괴</strong>했고, <code>Idefics2-8B</code> 역시 <code>Block 46.7 → 12.3</code> 으로 무너졌다.</li>
+<li><strong>원인:</strong> 두 장의 스크린샷(원본 vs 내 렌더) 차이를 눈으로 비교해 코드 수정으로 번역하는 <code>Self-Revision</code> 은 단일 패스 생성보다 훨씬 높은 공간 추론을 요구하므로, <strong>명시적 수치·규칙 비평가 없이 VLM 혼자 “다시 고쳐 봐” 루프를 돌리면 멀쩡한 배치와 색상을 망가뜨리는 드리프트</strong>가 발생한다.</li>
+</ul>
+<hr/>
+<h2 id="3-bioforge-아키텍처-직결--무제약-자기수정-vs-결정론-시각-비평가-게이트">3. BioForge 아키텍처 직결 — 무제약 자기수정 vs 결정론 시각 비평가 게이트<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#3-bioforge-아키텍처-직결--무제약-자기수정-vs-결정론-시각-비평가-게이트" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p><code>Design2Code</code> 의 Table 2–3 실증은 <strong>HeroCraft UI/UX(<code>v1.3.3</code> 로비·공방 리디자인)와 BioForge 3대 감사관 설계</strong>에 정확히 세 가지 공학 법칙을 제공한다.</p>
+<pre><button class="expand-button" aria-label="Expand mermaid diagram" data-view-component="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path fill-rule="evenodd" d="M3.72 3.72a.75.75 0 011.06 1.06L2.56 7h10.88l-2.22-2.22a.75.75 0 011.06-1.06l3.5 3.5a.75.75 0 010 1.06l-3.5 3.5a.75.75 0 11-1.06-1.06l2.22-2.22H2.56l2.22 2.22a.75.75 0 11-1.06 1.06l-3.5-3.5a.75.75 0 010-1.06l3.5-3.5z"></path></svg></button><code class="mermaid" data-clipboard="&quot;flowchart LR\n    N1[\&quot;무제약 VLM 자기수정&lt;br/>(스샷만 보고 자유 재작성)\&quot;] --> N2[\&quot;배치·색상 드리프트&lt;br/>(Claude -3.2p · 오픈 VLM 붕괴)\&quot;]\n    B1[\&quot;1단계 0토큰 결정론 비평가&lt;br/>(ui_slop_critic: 화이트아웃·색상·잘림)\&quot;] --> B2[\&quot;정량 위반 좌표만 출력&lt;br/>(FAIL=0 전까지 1차 차단)\&quot;]\n    B2 --> B3[\&quot;2단계 독립 시각 감사관&lt;br/>(3D-ART / WEB-UX AUDITOR)\&quot;]\n    B3 -->|\&quot;최대 1회 표적 수정\&quot;| B1&quot;">flowchart LR
+    N1[&quot;무제약 VLM 자기수정&lt;br/>(스샷만 보고 자유 재작성)&quot;] --> N2[&quot;배치·색상 드리프트&lt;br/>(Claude -3.2p · 오픈 VLM 붕괴)&quot;]
+    B1[&quot;1단계 0토큰 결정론 비평가&lt;br/>(ui_slop_critic: 화이트아웃·색상·잘림)&quot;] --> B2[&quot;정량 위반 좌표만 출력&lt;br/>(FAIL=0 전까지 1차 차단)&quot;]
+    B2 --> B3[&quot;2단계 독립 시각 감사관&lt;br/>(3D-ART / WEB-UX AUDITOR)&quot;]
+    B3 -->|&quot;최대 1회 표적 수정&quot;| B1
+</code><div id="mermaid-container" role="dialog"><div id="mermaid-space"><div class="mermaid-content"></div></div></div></pre>
+<p><em>도식 P-D2C1. 무제약 자기수정 루프(상단)와 BioForge 2단 결정론 시각 검증 루프(하단) 비교 — 인간의 최우선 기준인 <code>Position</code> · <code>Block-Match</code> · <code>Color</code> 를 0토큰 코드·픽셀 계측기로 먼저 고정한 뒤 독립 감사관에 넘겨 퇴보를 원천 차단한다.</em></p>
+<ol>
+<li><strong>인간은 텍스트가 아니라 <code>Position</code> · <code>Block-Match</code> · <code>Color</code> 를 본다:</strong> Table 2 에서 <code>Position (+0.76)</code> 과 <code>Block-Match (+0.74)</code> 가 지배적이고 <code>Text (-0.35)</code> 는 음수였다. 게임 로비·웹 포털에서 빈 텍스트 벽(<code>StyleBoxFlat</code> 관리자 폼·임시 이모지·빈 채팅창)을 도려내고 <strong>3구역 시선 흐름 + 단일 강조색(<code>hue_sectors = 1</code>) + 말줄임표(<code>...</code>) 0건</strong>을 강제해야 3초 내 상용 품질이 나온다.</li>
+<li><strong>무제약 <code>Self-Revision</code> 금지 → 결정론 픽셀/정적 계측기 선행:</strong> <code>Claude 3.5 Sonnet</code> 조차 자유 자기수정에서 <code>Block 75.1 → 71.9</code> 로 퇴보했다. 그래서 BioForge 는 <code>ui_slop_critic.py</code> 로 <strong>노출 과포화 화이트아웃 비율(<code>RGB >= 248 ≤ 0.50%</code>) · 금지 <code>SubViewport</code> 박스 0건 · 강조색 분산 1축</strong>을 0토큰 숫자로 먼저 판정한 뒤, 실제 <code>1080p</code> / <code>390px</code> 캡처를 독립 감사관에 전달한다.</li>
+<li><strong>수정 루프 1회 상한 &amp; 독립 감사관 분리:</strong> 생성 에이전트가 자기 결과물을 스스로 “잘 고쳤다” 고 채점하는 구조(<a href="../reviews/ch8_critics_debate_and_physical_verifiers" class="internal alias" data-slug="reviews/ch8_critics_debate_and_physical_verifiers">Ch.08</a>)를 끊고, 쓰기 권한 <code>0%</code> 인 <code>[3D-ART-AUDITOR]</code> · <code>[WEB-UX-AUDITOR]</code> 가 좌표 체크리스트로 판정하며 자동 재수정은 최대 1회로 제한한다.</li>
+</ol>
+<ul>
+<li><strong>연결 교과서 &amp; 논문:</strong> <a href="../papers/2025_yang_swebench_multimodal" class="internal alias" data-slug="papers/2025_yang_swebench_multimodal">SWE-bench Multimodal (ICLR 2025)</a> · <a href="../reviews/ch8_critics_debate_and_physical_verifiers" class="internal alias" data-slug="reviews/ch8_critics_debate_and_physical_verifiers">Ch.08 · 비판자 · 토론 · 물리 검증기</a> · <a href="../reviews/ch9_eval_observability_and_token_economics" class="internal alias" data-slug="reviews/ch9_eval_observability_and_token_economics">Ch.09 · 평가 · 관측성 · 토큰 경제학</a> · <a href="../rfc_003_herocraft_verified_godot_skills" class="internal alias" data-slug="rfc_003_herocraft_verified_godot_skills">도입 · 검증된 Godot 4 오픈 스킬</a> · <a href="../skills/rfc_007_skill_3_godot_move_showcase_ci" class="internal alias" data-slug="skills/rfc_007_skill_3_godot_move_showcase_ci">Skill 3호 · Move Showcase CI</a></li>
+</ul></article><hr/><div class="page-footer"><div class="graph"><div class="graph-header-row"><div class="graph-header-text"><h3>Knowledge Graph</h3><span class="graph-hint">7 Core Hubs labeled · Hover or zoom to reveal neighbors · Click to navigate</span></div><button type="button" class="global-graph-icon graph-expand-btn" aria-label="Open full-screen knowledge graph">Expand Full View ↗</button></div><div class="graph-legend" aria-label="Knowledge graph taxonomy legend"><span class="graph-legend-item"><span class="graph-legend-dot" style="background-color: var(--graph-hub);"></span>Index Hub</span><span class="graph-legend-item"><span class="graph-legend-dot" style="background-color: var(--graph-skills);"></span>01 · Skills</span><span class="graph-legend-item"><span class="graph-legend-dot" style="background-color: var(--graph-agents);"></span>02 · Agents</span><span class="graph-legend-item"><span class="graph-legend-dot" style="background-color: var(--graph-algos);"></span>03 · Algorithms</span><span class="graph-legend-item"><span class="graph-legend-dot" style="background-color: var(--graph-bio);"></span>04 · Bio × AI</span><span class="graph-legend-item"><span class="graph-legend-dot" style="background-color: var(--graph-papers);"></span>05 · Papers &amp; R&amp;D</span><span class="graph-legend-item"><span class="graph-legend-dot" style="background-color: var(--graph-trouble);"></span>06 · Troubleshooting</span></div><div class="graph-outer"><div class="graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:1,&quot;scale&quot;:0.85,&quot;repelForce&quot;:2.4,&quot;centerForce&quot;:0.1,&quot;linkDistance&quot;:105,&quot;fontSize&quot;:0.52,&quot;opacityScale&quot;:1.2,&quot;showTags&quot;:false,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:true,&quot;enableRadial&quot;:false}"></div></div><div class="global-graph-outer"><div class="global-graph-modal-bar"><div class="global-graph-modal-hint"><strong>BioForge Intelligence — Knowledge Graph</strong> · Hover/Zoom for neighbors · Click to open · <code>ESC</code> to close</div><div class="graph-legend is-modal"><span class="graph-legend-item"><span class="graph-legend-dot" style="background-color: var(--graph-hub);"></span>Index Hub</span><span class="graph-legend-item"><span class="graph-legend-dot" style="background-color: var(--graph-skills);"></span>01 · Skills</span><span class="graph-legend-item"><span class="graph-legend-dot" style="background-color: var(--graph-agents);"></span>02 · Agents</span><span class="graph-legend-item"><span class="graph-legend-dot" style="background-color: var(--graph-algos);"></span>03 · Algorithms</span><span class="graph-legend-item"><span class="graph-legend-dot" style="background-color: var(--graph-bio);"></span>04 · Bio × AI</span><span class="graph-legend-item"><span class="graph-legend-dot" style="background-color: var(--graph-papers);"></span>05 · Papers &amp; R&amp;D</span><span class="graph-legend-item"><span class="graph-legend-dot" style="background-color: var(--graph-trouble);"></span>06 · Troubleshooting</span></div></div><div class="global-graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:-1,&quot;scale&quot;:0.85,&quot;repelForce&quot;:2.4,&quot;centerForce&quot;:0.1,&quot;linkDistance&quot;:105,&quot;fontSize&quot;:0.52,&quot;opacityScale&quot;:1.2,&quot;showTags&quot;:false,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:true,&quot;enableRadial&quot;:false}"></div></div></div><section class="monograph-connections" aria-label="Connected Monographs"><div class="monograph-conn-head"><div class="monograph-conn-title-group"><h3>Referenced &amp; Connected Monographs</h3><span class="monograph-conn-count">4</span></div><div class="monograph-actions"><button type="button" class="inst-ghost-btn global-graph-icon">Open Knowledge Graph</button><a href=".." class="inst-ghost-btn internal">← Index</a></div></div><ul class="monograph-conn-list"><li><span class="monograph-conn-code">01 · Skills</span><a href="../skills/rfc_007_skill_3_godot_move_showcase_ci" class="internal monograph-conn-link">Skill #3 · Move Showcase CI (증분 촬영·검문)</a><span class="inst-status is-draft">draft</span></li><li><span class="monograph-conn-code">02 · Agents</span><a href="../reviews/ch8_critics_debate_and_physical_verifiers" class="internal monograph-conn-link">Ch.08 · 비판자 · 토론 · 물리 검증기</a><span class="inst-status is-verified">verified</span></li><li><span class="monograph-conn-code">02 · Agents</span><a href="../reviews/ch9_eval_observability_and_token_economics" class="internal monograph-conn-link">Ch.09 · 평가 · 관측성 · 토큰 경제학</a><span class="inst-status is-verified">verified</span></li><li><span class="monograph-conn-code">05 · Papers &amp; R&amp;D</span><a href="../papers/2025_yang_swebench_multimodal" class="internal monograph-conn-link">[평가] SWE-bench Multimodal · 시각 도메인 일반화 (2025)</a><span class="inst-status is-verified">verified</span></li></ul></section></div></div><div class="right sidebar"></div><footer class><p><strong>BioForge Intelligence</strong> · BioForge 산하 독립 지식·AI 연구소 · Powered by Quartz v4.5.2 © 2026</p><ul><li><a href="../">Index</a></li><li><a href="../skills/bioforge_signature_skills_showcase">01 · Signature Skills</a></li><li><a href="../reviews/ch0_ai_agent_empirical_review">02 · Agent Architecture</a></li><li><a href="../algorithms/algo00_practical_cs_roadmap">03 · Practical CS &amp; Algorithms</a></li><li><a href="../troubleshooting/case00_troubleshooting_compendium_hub">06 · Troubleshooting</a></li><li><a href="https://emped-team.github.io/emped/studio/review/">BioForge Studio ↗</a></li></ul></footer></div></div></body><script type="application/javascript" data-persist="true">function n(){let t=this.parentElement;t.classList.toggle("is-collapsed");let e=t.getElementsByClassName("callout-content")[0];if(!e)return;let l=t.classList.contains("is-collapsed");e.style.gridTemplateRows=l?"0fr":"1fr"}function c(){let t=document.getElementsByClassName("callout is-collapsible");for(let e of t){let l=e.getElementsByClassName("callout-title")[0],s=e.getElementsByClassName("callout-content")[0];if(!l||!s)continue;l.addEventListener("click",n),window.addCleanup(()=>l.removeEventListener("click",n));let o=e.classList.contains("is-collapsed");s.style.gridTemplateRows=o?"0fr":"1fr"}}document.addEventListener("nav",c);
+</script><script type="module" data-persist="true">function E(a,e){if(!a)return;function t(o){o.target===this&&(o.preventDefault(),o.stopPropagation(),e())}function n(o){o.key.startsWith("Esc")&&(o.preventDefault(),e())}a?.addEventListener("click",t),window.addCleanup(()=>a?.removeEventListener("click",t)),document.addEventListener("keydown",n),window.addCleanup(()=>document.removeEventListener("keydown",n))}function f(a){for(;a.firstChild;)a.removeChild(a.firstChild)}var m=class{constructor(e,t){this.container=e;this.content=t;this.setupEventListeners(),this.setupNavigationControls(),this.resetTransform()}isDragging=!1;startPan={x:0,y:0};currentPan={x:0,y:0};scale=1;MIN_SCALE=.5;MAX_SCALE=3;cleanups=[];setupEventListeners(){let e=this.onMouseDown.bind(this),t=this.onMouseMove.bind(this),n=this.onMouseUp.bind(this),o=this.onTouchStart.bind(this),r=this.onTouchMove.bind(this),i=this.onTouchEnd.bind(this),s=this.resetTransform.bind(this);this.container.addEventListener("mousedown",e),document.addEventListener("mousemove",t),document.addEventListener("mouseup",n),this.container.addEventListener("touchstart",o,{passive:!1}),document.addEventListener("touchmove",r,{passive:!1}),document.addEventListener("touchend",i),window.addEventListener("resize",s),this.cleanups.push(()=>this.container.removeEventListener("mousedown",e),()=>document.removeEventListener("mousemove",t),()=>document.removeEventListener("mouseup",n),()=>this.container.removeEventListener("touchstart",o),()=>document.removeEventListener("touchmove",r),()=>document.removeEventListener("touchend",i),()=>window.removeEventListener("resize",s))}cleanup(){for(let e of this.cleanups)e()}setupNavigationControls(){let e=document.createElement("div");e.className="mermaid-controls";let t=this.createButton("+",()=>this.zoom(.1)),n=this.createButton("-",()=>this.zoom(-.1)),o=this.createButton("Reset",()=>this.resetTransform());e.appendChild(n),e.appendChild(o),e.appendChild(t),this.container.appendChild(e)}createButton(e,t){let n=document.createElement("button");return n.textContent=e,n.className="mermaid-control-button",n.addEventListener("click",t),window.addCleanup(()=>n.removeEventListener("click",t)),n}onMouseDown(e){e.button===0&&(this.isDragging=!0,this.startPan={x:e.clientX-this.currentPan.x,y:e.clientY-this.currentPan.y},this.container.style.cursor="grabbing")}onMouseMove(e){this.isDragging&&(e.preventDefault(),this.currentPan={x:e.clientX-this.startPan.x,y:e.clientY-this.startPan.y},this.updateTransform())}onMouseUp(){this.isDragging=!1,this.container.style.cursor="grab"}onTouchStart(e){if(e.touches.length!==1)return;this.isDragging=!0;let t=e.touches[0];this.startPan={x:t.clientX-this.currentPan.x,y:t.clientY-this.currentPan.y}}onTouchMove(e){if(!this.isDragging||e.touches.length!==1)return;e.preventDefault();let t=e.touches[0];this.currentPan={x:t.clientX-this.startPan.x,y:t.clientY-this.startPan.y},this.updateTransform()}onTouchEnd(){this.isDragging=!1}zoom(e){let t=Math.min(Math.max(this.scale+e,this.MIN_SCALE),this.MAX_SCALE),n=this.content.getBoundingClientRect(),o=n.width/2,r=n.height/2,i=t-this.scale;this.currentPan.x-=o*i,this.currentPan.y-=r*i,this.scale=t,this.updateTransform()}updateTransform(){this.content.style.transform=`translate(${this.currentPan.x}px, ${this.currentPan.y}px) scale(${this.scale})`}resetTransform(){let t=this.content.querySelector("svg").getBoundingClientRect(),n=t.width/this.scale,o=t.height/this.scale;this.scale=1,this.currentPan={x:(this.container.clientWidth-n)/2,y:(this.container.clientHeight-o)/2},this.updateTransform()}},T=["--secondary","--tertiary","--gray","--light","--lightgray","--highlight","--dark","--darkgray","--codeFont"],y;document.addEventListener("nav",async()=>{let e=document.querySelector(".center").querySelectorAll("code.mermaid");if(e.length===0)return;y||=await import("https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.4.0/mermaid.esm.min.mjs");let t=y.default,n=new WeakMap;for(let r of e)n.set(r,r.innerText);async function o(){for(let s of e){s.removeAttribute("data-processed");let c=n.get(s);c&&(s.innerHTML=c)}let r=T.reduce((s,c)=>(s[c]=window.getComputedStyle(document.documentElement).getPropertyValue(c),s),{}),i=document.documentElement.getAttribute("saved-theme")==="dark";t.initialize({startOnLoad:!1,securityLevel:"loose",theme:i?"dark":"base",themeVariables:{fontFamily:r["--codeFont"],primaryColor:r["--light"],primaryTextColor:r["--darkgray"],primaryBorderColor:r["--tertiary"],lineColor:r["--darkgray"],secondaryColor:r["--secondary"],tertiaryColor:r["--tertiary"],clusterBkg:r["--light"],edgeLabelBackground:r["--highlight"]}}),await t.run({nodes:e})}await o(),document.addEventListener("themechange",o),window.addCleanup(()=>document.removeEventListener("themechange",o));for(let r=0;r<e.length;r++){let v=function(){let g=l.querySelector("#mermaid-space"),h=l.querySelector(".mermaid-content");if(!h)return;f(h);let w=i.querySelector("svg").cloneNode(!0);h.appendChild(w),l.classList.add("active"),g.style.cursor="grab",u=new m(g,h)},M=function(){l.classList.remove("active"),u?.cleanup(),u=null},i=e[r],s=i.parentElement,c=s.querySelector(".clipboard-button"),d=s.querySelector(".expand-button"),p=window.getComputedStyle(c),L=c.offsetWidth+parseFloat(p.marginLeft||"0")+parseFloat(p.marginRight||"0");d.style.right=`calc(${L}px + 0.3rem)`,s.prepend(d);let l=s.querySelector("#mermaid-container");if(!l)return;let u=null;d.addEventListener("click",v),E(l,M),window.addCleanup(()=>{u?.cleanup(),d.removeEventListener("click",v)})}});
+</script><script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/copy-tex.min.js" type="application/javascript" data-persist="true"></script><script src="../postscript.js" type="module" data-persist="true"></script></html>
