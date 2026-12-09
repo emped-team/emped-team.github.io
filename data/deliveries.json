@@ -1,11 +1,27 @@
 {
   "version": 1,
-  "updated": "2026-12-08T07:56:00+09:00",
+  "updated": "2026-12-09T14:32:00+09:00",
   "slots": [
     "07:30",
     "19:30"
   ],
   "deliveries": [
+    {
+      "id": "2026-12-09-1400",
+      "date": "2026-12-09",
+      "slot": "14:00",
+      "status": "pass",
+      "title": "HeroCraft v1.4.0 PC Native (공동창업자 정식 통합) · PR #10 정원 6체형 × 92모션 + 3×4 배타적 특성 + PR #9 4대 FSM · Dual Audit APPROVE",
+      "summary": "HeroCraft v1.4.0(b8ffe24) 공식 통합 릴리즈! PR #10 6체형×92모션(godot_test/ 0 diff) · 3체형 배타적 특성(슬렌더=공중추격 / 보통=대시캔슬·바운드 / 헤비=다운 OTG) · PR #9 4대 전투 FSM(KEY_F STARTUP 잠금·GeneralSkeleton 무릎 소켓 정밀 추적) · X-Ray R3 99/99(198 PNG, 0 에러) · 34/34 병렬 QA(421s | FAILED=0) · ui_slop_critic FAIL=0 · [3D-ART-AUDITOR] & [COMBAT-PHYSICS-AUDITOR] 동반 APPROVE · 82.0초 Hyunsu 3분할 릴스(28.52 MB).",
+      "report": "./reports/2026-12-09-1400/",
+      "windows_download_url": "https://github.com/emped-team/emped-team.github.io/releases/latest/download/HeroCraft-win64.zip",
+      "clip_url": "https://emped-team.github.io/emped/assets/clips/v140_jungwon_92motions_3s.mp4",
+      "reels_url": "https://emped-team.github.io/emped/assets/reels/patchnote_2026-12-09_v140.mp4",
+      "reels_local_path": "site/assets/reels/patchnote_2026-12-09_v140.mp4",
+      "reels_title": "📦 HeroCraft v1.4.0 정식 통합 패치노트 3분할 릴스 (82.0초 자연 호흡 Hyunsu · 정원 6체형·92모션 + 3×4 특성 + 4대 FSM)",
+      "commit": "b8ffe24",
+      "auditor": "[3D-ART-AUDITOR & COMBAT-PHYSICS-AUDITOR] DUAL APPROVE (P0=0 · P1=0 · b8ffe24 · 34/34 병렬 QA 421s EXIT=0 · X-Ray R3 99/99 198PNG errors=0 · 실GPU 13종 PASS · 82.0s 릴스 28.52MB PASS)."
+    },
     {
       "id": "2026-12-08-0730",
       "date": "2026-12-08",

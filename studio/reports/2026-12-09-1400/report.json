@@ -1,0 +1,97 @@
+{
+  "id": "2026-12-09-1400",
+  "date": "2026-12-09",
+  "slot": "14:00",
+  "status": "pass",
+  "title": "HeroCraft v1.4.0 PC Native (공동창업자 정식 통합 릴리즈) · PR #10 정원 6체형(남·여) × 92모션 + 3체형 배타적 특성 매트릭스 + 4대 전투 FSM + Dual Audit APPROVE",
+  "summary": "2026-12-09 v1.4.0 공식 공동창업자 통합 릴리즈(b8ffe24)! (1) 우정원 공동창업자 PR #10 6체형(남·여 SL/AV/HV) × 92모션 파이프라인(`godot_test/` `0 diff` 보존 · `assets/jungwon_mount/` 단방향 미러 · `AnimationTree HandOverride` + `Heavy open` / `Slender·Average walk=open, idle/attack=fist` 포즈 정합), (2) 3체형 × 4특성 배타적 전투 개편(슬렌더=공중추격[V] 전용 · 보통=대시캔슬+지면바운드 전용 · 헤비=다운 DOWNED OTG 땅찍/땅긁 전용 · 교차 발동 0건), (3) PR #9 4대 전투 FSM 리팩토링(Active 이후 Cancel Window + 0.20s 버퍼 · 비순환 DAG · 60Hz SSOT 분리 · Dual 기상 · `KEY_F` STARTUP 잠금 보완 · `rig_leg_ik_solver` `GeneralSkeleton LeftLowerLeg/RightLowerLeg` 무릎 소켓 정밀 추적), (4) Combat X-Ray R3(`99/99` · `198` PNG `errors=0`), `34/34` 병렬 QA(`421s | FAILED=0`), 실Vulkan `Forward+` 13종 시각 검증(`ui_slop_critic FAIL=0`) 및 `[3D-ART-AUDITOR]`·`[COMBAT-PHYSICS-AUDITOR]` 동반 `APPROVE` 달성!",
+  "commit": "b8ffe24",
+  "generated_at": "2026-12-09 14:32 KST",
+  "windows_download_url": "https://github.com/emped-team/emped-team.github.io/releases/latest/download/HeroCraft-win64.zip",
+  "play_url": "https://emped-team.github.io/emped/studio/review/",
+  "changes": [
+    {
+      "title": "[패치 #1] PR #10 정원 6체형(남·여) × 92종 모션 파이프라인 정식 통합 & 0 diff 경계",
+      "tag": "6 BODY · 92 MOTIONS · v1.4.0",
+      "before_media": "",
+      "after_media": "v140_jungwon_92motions_3s",
+      "before_note": "임시 Mixamo/v8.4 혼재 · 3체형 공방/로비 손가락 기형(Heavy 거미발톱) · 구형 의상 덧입힘 잔재",
+      "caption": "우정원 공동창업자의 godot_test/(`0 diff`)와 4대 소유권 락을 100% 보존한 채 assets/jungwon_mount/ 단방향 미러와 ModularAvatarAssembler `AnimationTree HandOverride`를 정식 연동했습니다. Heavy 전 구간(로비·공방·실전투)을 자연스러운 `open` 손바닥으로 일원화하고 Slender/Average 대기·공격 `fist` / 이동 `open` 포즈를 분리해 `verify_rig_and_basics` 및 `[3D-ART-AUDITOR]` R6 실GPU 13종 전수 검증(`ui_slop_critic FAIL=0`, 화이트아웃 `0.009%~0.061%`)을 통과했습니다."
+    },
+    {
+      "title": "[패치 #2] 3체형 × 4특성 배타적 전투 개편 (`슬렌더 / 보통 / 헤비` 명칭 단일화)",
+      "tag": "3x4 MATRIX · EXCLUSIVE",
+      "before_media": "",
+      "after_media": "v140_lobby_workshop_3s",
+      "before_note": "구형 명칭(날렵이/평범이/뚱이) · 공용 대시/점프/OTG 특성 중복 발동 · 아바타 공방 요약 불일치",
+      "caption": "공방·로비·HUD·전투 데이터를 `슬렌더(Slender) / 보통(Average) / 헤비(Heavy)`로 100% 통일하고 4대 전투 특성을 배타적으로 격리했습니다: 슬렌더=공중 추격(점프 캔슬 [V]) 전용, 보통=대시 캔슬+지면 바운드 전용, 헤비=쓰러진 상대(DOWNED) OTG 땅찍·땅긁 전용. 또한 기술표 말줄임 제거, 공방 헤드/헤어 정직 표기, `is_down_hit` 타격 스파크 지면 클램프를 적용해 `verify_jungwon_92motions_integration` 교차 발동 `0건`을 증명했습니다."
+    },
+    {
+      "title": "[패치 #3] PR #9 4대 전투 FSM 리팩토링 · `KEY_F` STARTUP 잠금 · 무릎 소켓 X-Ray R3",
+      "tag": "4-PILLAR FSM · X-RAY · 34/34 QA",
+      "before_media": "",
+      "after_media": "v140_3x4_combat_3s",
+      "before_note": "STARTUP 0.08s 구간 `KEY_F` 가드 캔슬 및 중도 X 전환 누수 · GeneralSkeleton 무릎 소켓 피벗 고정",
+      "caption": "4대 전투 FSM(Active 후 Cancel Window + 0.20s 단일 선입력 버퍼 · 비순환 4연타 DAG `X-/->C` · 60Hz SSOT 타이밍 · Dual 제자리/구르기 기상 + Host/Guest 예측 단일화)에 더해 `[COMBAT-PHYSICS-AUDITOR]`가 지적한 `KEY_F` 1키 가드의 공격 중 STARTUP 캔슬/X 변환을 차단하고 `rig_leg_ik_solver.gd`에 `LeftLowerLeg/RightLowerLeg` 무릎 소켓 해석을 추가했습니다(`emit(left_knee) fwd=0.42m h=1.12m dt=-33ms`)."
+    }
+  ],
+  "showcase": [
+    {
+      "body": "v1.4.0 3체형 × 92모션 실전투 3초 하이라이트 (1280×720 · Vulkan Forward+)",
+      "move": "보통 C→C→X 바운드 · 슬렌더 [V] 공중 추격 · 헤비 DOWNED OTG 왼무릎 강타",
+      "media": "v140_jungwon_92motions_3s",
+      "caption": "실GPU Vulkan Forward+ 환경에서 캡처한 3체형 배타적 전투 시그니처 하이라이트입니다."
+    },
+    {
+      "body": "로비 · 아바타 공방 6체형 라인업 (슬렌더 · 보통 · 헤비 남/여)",
+      "move": "HandOverride open/fist 정합 · 화이트아웃 0.009%~0.061% · ui_slop_critic FAIL=0",
+      "media": "v140_lobby_workshop_3s",
+      "caption": "정원 6베이스 바디를 로비·공방에서 실시간 전환하며 손 포즈·요약 문구·조명을 검증한 3초 루프입니다."
+    },
+    {
+      "body": "4대 전투 인과 & 기상 구르기 실렌더 (R6 Visual QA 10~13)",
+      "move": "지면 바운드 반동 · [V] 공중 추격 · 바닥 OTG 스파크 밀착 · 구르기 기상 이원화",
+      "media": "v140_3x4_combat_3s",
+      "caption": "`[3D-ART-AUDITOR]` R6 최종 검수에서 PASS 받은 실전투 피격 인과·VFX 정합 스틸 시퀀스입니다."
+    }
+  ],
+  "gates": [
+    {
+      "name": "최종 수정 후 34/34 병렬 QA + Combat X-Ray R3 (`99/99` · 198 PNGs)",
+      "status": "pass",
+      "note": "run_qa_parallel.ps1 -SuiteTimeoutSec 420: 34/34 SUITES in 421s | FAILED=0 MISSING=0 | EXIT=0 (verify_jungwon_92motions_integration 5/0 · verify_combat_refactor_4pillars 4/4 + KEY_F 회귀 PASS · verify_jungwon_combo_profile 6/0 · verify_signature_combo_trials PASS · verify_combat 69/0 · verify_3body_real_input_qa 12/0 · verify_rig_and_basics PASS). Combat X-Ray R3 (v140_gate_r3): total=99 stage2_pngs=198 errors=0, Heavy x1 emit(left_knee) fwd=0.42m h=1.12m dt=-33ms."
+    },
+    {
+      "name": "Dual Independent Carbon Auditors (3D-ART & COMBAT-PHYSICS) 동반 APPROVE",
+      "status": "pass",
+      "note": "[3D-ART-AUDITOR] (7fbaab4c) Round 3 R6 실GPU Vulkan Forward+ 13종 APPROVE (ui_slop_critic PASS FAIL=0 WARN=0, 화이트아웃 0.009%~0.061%, 거미발톱/이마리본/허공OTG/잘림 0건) · [COMBAT-PHYSICS-AUDITOR] (f42bb052) Round 2 APPROVE (P0=0 · P1=0 · P2=2 · KEY_F STARTUP 잠금 + 무릎 소켓 정합 PASS)."
+    },
+    {
+      "name": "Remotion v2 9:16 3분할 패치노트 릴스 (`patchnote_2026-12-09_v140.mp4`, auto_upload=false)",
+      "status": "pass",
+      "note": "1080x1920 · 82.00s (2460f@30fps) · 28.52 MB (<50MB) · ko-KR-HyunsuMultilingualNeural (+1%, 0.52s 호흡) + 3트랙 오디오 믹스 · 6/6 키프레임(01_title~06_cta_end) 구형 호칭·잘림·겹침 0건 육안 PASS."
+    },
+    {
+      "name": "공동창업자 소유권 락(0 diff) · 문서·브리지 무결성 & 토큰 원장",
+      "status": "pass",
+      "note": "godot_test/ diff=0 · avatar_v4_manifest.json diff=0 · outfit_manifest.json diff=0 · assets/models/** 무수정(0건) · doc_guardian PASS · studio_command_bridge --self-test 7/7 PASS · override.cfg 미존재."
+    }
+  ],
+  "auditor": {
+    "model_label": "DUAL INDEPENDENT CARBON AUDITORS ([3D-ART-AUDITOR] + [COMBAT-PHYSICS-AUDITOR] · P0=0 P1=0)",
+    "verdict": "APPROVE",
+    "one_line": "[3D-ART-AUDITOR & COMBAT-PHYSICS-AUDITOR] DUAL APPROVE (P0=0 · P1=0 · b8ffe24 · 34/34 병렬 QA 421s EXIT=0 · Combat X-Ray R3 99/99 198PNG errors=0 · 실GPU Vulkan Forward+ 13종 ui_slop_critic PASS · 82.0s Hyunsu 3분할 릴스 28.52MB 6/6 키프레임 PASS · godot_test/assets/models 0 diff)."
+  },
+  "mobile_pad_note": "[Windows PC v1.4.0 실행 안내] HeroCraft-win64.zip 압축 해제 후 HeroCraft_자동업데이트_실행.bat 실행 시 최신 HeroCraft.pck 해시 비교 후 변경분만 자동 핫패치됩니다(공동창업자 로컬 동기화: 실행_최신동기화.bat / 1PC 2인 멀티 테스트: 실행_1PC_2인멀티_테스트.bat).",
+  "remaining": [
+    "후속 과제 1 (Co-Founder GLB 에셋, 비차단 P2): godot_test/assets/models/ 내 F_HV 브라컵 좌측 피부 삼각형 관통(06) 및 남성 사각팬티 내측 심 찢김(01~03, 07, 09)은 정원님 차기 GLB 스키닝 라운드에서 보수.",
+    "후속 과제 2 (X-Ray 텔레메트리 P2): v140_gate_r3 all_moves.tsv `modular_v3` `u_at_check=-1.000` 클립 정규화 시간 매핑 보강 및 외곽 구체 히트박스 슬림화 튜닝.",
+    "후속 과제 3 (신규 6체형 파츠·의상 Wave 4): 현재 기본 헤드/베이스 프리셋에 신규 6체형 호환 헤어·의상·무기 카드 순차 연결 예정."
+  ],
+  "next_preview": "정원님 차기 6체형 호환 파츠/의상 에셋 & X-Ray 외곽 구체 슬림화 튜닝",
+  "learning_links": {
+    "hanjum_latest": "https://emped-team.github.io/emped/learning/wiki/",
+    "paper_latest": "https://emped-team.github.io/emped/learning/wiki/",
+    "hub": "https://emped-team.github.io/emped/learning/wiki/"
+  }
+}

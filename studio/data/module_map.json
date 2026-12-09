@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-08T07:34:30+09:00",
+  "generated_at": "2026-12-08T04:41:53+09:00",
   "repo": "emped-team/emped",
   "split_threshold_lines": 3500,
   "summary": {
@@ -375,11 +375,11 @@
         }
       ],
       "last_commit": {
-        "sha": "ab90d19",
-        "date": "2026-12-08T04:42:00+09:00",
+        "sha": "56445d9",
+        "date": "2026-12-08T03:09:58+09:00",
         "author": "임정혁",
-        "subject": "feat(ui,studio): v1.3.3 commercial 3D full-screen lobby & anti-whiteout workshop overhaul (0135_P1)",
-        "url": "https://github.com/emped-team/emped/commit/ab90d19"
+        "subject": "refactor(core): v1.3.1 3s launchers, .pck hot-patcher, 6.6k legacy purge, FighterBase/UI modular split & Fast Lane",
+        "url": "https://github.com/emped-team/emped/commit/56445d9"
       }
     },
     {
@@ -451,11 +451,11 @@
       ],
       "extracted_files": [],
       "last_commit": {
-        "sha": "ab90d19",
-        "date": "2026-12-08T04:42:00+09:00",
+        "sha": "56445d9",
+        "date": "2026-12-08T03:09:58+09:00",
         "author": "임정혁",
-        "subject": "feat(ui,studio): v1.3.3 commercial 3D full-screen lobby & anti-whiteout workshop overhaul (0135_P1)",
-        "url": "https://github.com/emped-team/emped/commit/ab90d19"
+        "subject": "refactor(core): v1.3.1 3s launchers, .pck hot-patcher, 6.6k legacy purge, FighterBase/UI modular split & Fast Lane",
+        "url": "https://github.com/emped-team/emped/commit/56445d9"
       }
     },
     {
@@ -583,11 +583,11 @@
       ],
       "extracted_files": [],
       "last_commit": {
-        "sha": "ab90d19",
-        "date": "2026-12-08T04:42:00+09:00",
+        "sha": "185f7ba",
+        "date": "2026-12-08T01:55:34+09:00",
         "author": "임정혁",
-        "subject": "feat(ui,studio): v1.3.3 commercial 3D full-screen lobby & anti-whiteout workshop overhaul (0135_P1)",
-        "url": "https://github.com/emped-team/emped/commit/ab90d19"
+        "subject": "feat(motion): Frank Pack 21 Wave 1 overhaul (121 clips, bound/air-screw/3-body/charge/parry/grab) — v1.3.0",
+        "url": "https://github.com/emped-team/emped/commit/185f7ba"
       }
     }
   ]

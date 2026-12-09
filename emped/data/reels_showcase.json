@@ -1,31 +1,31 @@
 {
   "schema_version": 3,
-  "generated_at": "2026-12-08T07:45:00+09:00",
+  "generated_at": "2026-12-09T14:32:00+09:00",
   "engine": "Remotion 4.0.242 (PatchNoteReel3Split + CombatXRayReelV2)",
   "auto_upload": false,
   "policy": "로컬 Remotion v2 렌더링 · 스튜디오 시사실 게시 · 07:30/19:30 정기 납품 이메일 및 공동창업자 폰 텔레그램 시사 전용 (외부 SNS 자동 업로드 영구 OFF)",
   "items": [
     {
-      "id": "patchnote_2026-12-08_v133",
+      "id": "patchnote_2026-12-09_v140",
       "kind": "delivery_patchnote",
       "template": "PatchNoteReel3Split",
-      "release_label": "2026-12-08 · v1.3.3",
-      "series_badge": "CO-FOUNDERS DELIVERY REEL · v1.3.3 · 3-SPLIT",
-      "title": "📦 12/08 아침 정기 납품 패치노트 3분할 릴스 (v1.3.3 · 자연 호흡 Hyunsu · 풀스크린 3D 로비 + Frank 121클립 + .pck 핫패치·모바일 결재)",
-      "subtitle": "상용 풀스크린 3D 로비·안티-화이트아웃 공방 · Frank Pack 21 실모캡 121클립 · 0.5초 .pck 핫패치·1PC 2인 런처 & 모바일 결재 인박스",
-      "spec": "81.567초 · 1080×1920 · PatchNoteReel3Split + Hyunsu(+1%, 0.52s 호흡) + 3트랙 SFX · auto_upload=false",
+      "release_label": "2026-12-09 · v1.4.0",
+      "series_badge": "CO-FOUNDERS RELEASE REEL · v1.4.0 · 3-SPLIT",
+      "title": "📦 HeroCraft v1.4.0 공동창업자 정식 통합 릴리즈 3분할 릴스 (82.0초 자연 호흡 Hyunsu · 정원 6체형·92모션 + 3×4 특성 + 4대 FSM)",
+      "subtitle": "정원 PR #10 6체형×92모션 정식 통합 · 슬렌더/보통/헤비 3×4 배타적 특성 · 4대 전투 FSM + KEY_F/무릎 소켓 보완 · Dual Audit APPROVE",
+      "spec": "82.00초 · 1080×1920 · PatchNoteReel3Split + Hyunsu(+1%, 0.52s 호흡) + 3트랙 SFX · auto_upload=false",
       "status": "screening_ready",
       "auto_upload": false,
-      "video_path": "assets/reels/patchnote_2026-12-08_v133.mp4",
-      "thumb_path": "assets/reels/patchnote_2026-12-08_v133.jpg",
-      "video": "../assets/reels/patchnote_2026-12-08_v133.mp4",
-      "poster": "../assets/reels/patchnote_2026-12-08_v133.jpg",
-      "repo_video_path": "site/assets/reels/patchnote_2026-12-08_v133.mp4",
-      "repo_poster_path": "site/assets/reels/patchnote_2026-12-08_v133.jpg",
+      "video_path": "assets/reels/patchnote_2026-12-09_v140.mp4",
+      "thumb_path": "assets/reels/patchnote_2026-12-09_v140.jpg",
+      "video": "../assets/reels/patchnote_2026-12-09_v140.mp4",
+      "poster": "../assets/reels/patchnote_2026-12-09_v140.jpg",
+      "repo_video_path": "site/assets/reels/patchnote_2026-12-09_v140.mp4",
+      "repo_poster_path": "site/assets/reels/patchnote_2026-12-09_v140.jpg",
       "width": 1080,
       "height": 1920,
       "fps": 30.0,
-      "duration_sec": 81.567,
+      "duration_sec": 82.0,
       "voice": "ko-KR-HyunsuMultilingualNeural",
       "voice_rate": "+1%",
       "breathing_gap_sec": 0.52,
@@ -35,50 +35,50 @@
           "index": 1,
           "id": "title_card",
           "label": "01 / 05 · TITLE CARD",
-          "headline": "이번 납품 핵심 패치 3가지",
-          "subtitle": "2026-12-08 · v1.3.3 · 풀스크린 3D 로비 + Frank 121클립 + .pck 핫패치 & 모바일 결재",
-          "duration_sec": 7.0
+          "headline": "HeroCraft v1.4.0 정식 통합",
+          "subtitle": "2026-12-09 · 정원 6체형 · 92모션 · 3×4 특성 · 4대 FSM",
+          "duration_sec": 9.2
         },
         {
           "index": 2,
           "id": "patch_01",
           "label": "02 / 05 · PATCH #1",
-          "headline": "풀스크린 3D 로비 & 안티-화이트아웃 공방",
-          "subtitle": "네이티브 1080p Layer-20 3D 도장 · 스타터 의상 자동 착용 · 화이트아웃 0.34% · ui_slop_critic PASS",
-          "duration_sec": 17.0
+          "headline": "정원 6체형 & 92모션 정식 통합",
+          "subtitle": "SL/AV/HV 남·여 6베이스 · HandOverride Open/Fist 포즈 · 0 diff 경계 준수",
+          "duration_sec": 18.5
         },
         {
           "index": 3,
           "id": "patch_02",
           "label": "03 / 05 · PATCH #2",
-          "headline": "Frank Pack 21 실모캡 121클립 대개편",
-          "subtitle": "2단 바운드 · 에어스크류 · 3단 차지 · 1:1 패링 & 뚱이 커맨드 잡기 · 50:50:50 밸런스 보존",
-          "duration_sec": 17.0
+          "headline": "3체형 × 4특성 배타적 전투 개편",
+          "subtitle": "슬렌더=공중추격(V) · 보통=대시캔슬+바운드 · 헤비=다운(OTG) 땅찍 전용",
+          "duration_sec": 17.9
         },
         {
           "index": 4,
           "id": "patch_03",
           "label": "04 / 05 · PATCH #3",
-          "headline": "0.5초 .pck 핫패치 · 2인 런처 & 모바일 결재",
-          "subtitle": "HeroCraft.exe+pck 분리 자동업데이트 · 1PC 2인 멀티 런처 · 모바일 /studio/review/ 인박스",
-          "duration_sec": 17.0
+          "headline": "4대 전투 FSM & Dual 감사관 APPROVE",
+          "subtitle": "KEY_F STARTUP 잠금 · 무릎 소켓 X-Ray 99/99 · 34/34 QA & 실GPU PASS",
+          "duration_sec": 19.5
         },
         {
           "index": 5,
           "id": "three_split_summary",
           "label": "05 / 05 · 3-SPLIT VERTICAL STACK",
-          "headline": "한눈에 보는 v1.3.3 핵심 패치 3종",
-          "subtitle": "상단(3D 로비·공방)·중단(Frank 패링·잡기)·하단(3체형 차지 전투) 3분할 동시 재생",
-          "duration_sec": 14.0
+          "headline": "한눈에 보는 v1.4.0 핵심 패치 3종",
+          "subtitle": "6체형 실전투 · 슬렌더/보통/헤비 공방 · 3×4 배타적 액션 3분할 동시 재생",
+          "duration_sec": 17.0
         }
       ],
-      "copyable_caption": "📦 HeroCraft 2026-12-08 · v1.3.3 아침 정기 납품 패치노트 3분할 릴스 (자연 호흡 Hyunsu)\n\n• PATCH #1: 상용 풀스크린 3D 도장 로비 & 안티-화이트아웃 아바타 공방 (스타터 의상 자동 착용 · 화이트아웃 0.34% · ui_slop_critic PASS)\n• PATCH #2: Frank Pack 21 실모캡 121클립 대개편 (2단 바운드·에어스크류·3단 차지·1:1 패링·커맨드 잡기 · 72/72 매트릭스 재촬영 PASS)\n• PATCH #3: 분리형 .pck 0.5초 핫패치 + 3초 동기화/1PC 2인 멀티 런처 + 모바일 출퇴근 /studio/review/ 결재 인박스\n\n공동창업자 내부 시사용 (auto_upload=false) · /studio/review/ 및 GitHub v1.3.3 릴리즈에서 확인하세요.",
-      "file_bytes": 35692529,
-      "file_mb": 34.039,
-      "poster_bytes": 214977,
+      "copyable_caption": "📦 HeroCraft 2026-12-09 · v1.4.0 공동창업자 정식 통합 릴리즈 패치노트 3분할 릴스 (자연 호흡 Hyunsu)\n\n• PATCH #1: PR #10 정원 6체형(남·여 SL/AV/HV) × 92종 모션 파이프라인 정식 통합 (godot_test 0 diff · Heavy open/Slender·Average fist 포즈 정합)\n• PATCH #2: 3체형 × 4특성 배타적 전투 개편 (슬렌더=공중추격 V · 보통=대시캔슬+바운드 · 헤비=DOWNED OTG 땅찍 전용 · 교차 발동 0건)\n• PATCH #3: 4대 전투 FSM + KEY_F STARTUP 잠금 + 무릎 소켓 X-Ray R3 99/99 + 34/34 병렬 QA & Dual 감사관 APPROVE\n\n공동창업자 내부 시사용 (auto_upload=false) · /studio/review/ 및 GitHub v1.4.0 Latest 릴리즈에서 확인하세요.",
+      "file_bytes": 29907589,
+      "file_mb": 28.522,
+      "poster_bytes": 257801,
       "video_codec": "h264",
       "audio_codec": "aac",
-      "keyframe_audit": "6/6 EXTRACTED (C:\\dev\\emped_videos\\patchnote_reel_audit_v133)"
+      "keyframe_audit": "6/6 EXTRACTED (C:\\dev\\emped_videos\\patchnote_v140_audit)"
     },
     {
       "id": "patchnote_2026-12-07_v126",
