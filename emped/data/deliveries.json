@@ -1,11 +1,31 @@
 {
   "version": 1,
-  "updated": "2026-12-10T01:55:00+09:00",
+  "updated": "2026-12-10T08:05:00+09:00",
   "slots": [
     "07:30",
     "19:30"
   ],
   "deliveries": [
+    {
+      "id": "2026-12-10-0730",
+      "date": "2026-12-10",
+      "slot": "07:30",
+      "status": "pass",
+      "title": "HeroCraft v1.6.0 · 07:30 정기 납품 · LS 4단계 수직 바운드·3D 전투 제작 스튜디오 · 86.0초 Hyunsu 3분할 릴스 & 아침 EDU (Algo.06 · OSWorld)",
+      "summary": "HeroCraft v1.6.0(34609a0 → 아침 EDU a26c9c1, 게임 코드 0-diff) 07:30 KST 정기 납품! (1) 로스트사가식 4단계 수직 고바운드·무광 현무암 크레이터·전방 0.2m 히트박스 + 올인원 3패널 3D 전투 제작 스튜디오(2,000종 한글 카탈로그 · Blender 5.3 온디맨드 리타겟 · 0.44/0.76s FK 자동 배속 · 8 VFX/6 SFX 본게임 즉시 저장) 3초 실플레이 클립 3종 완성, (2) 85.97초 자연 호흡 Hyunsu(+1%, 0.52s) 9:16 3분할 릴스(33.46MB, auto_upload=false, 6/6 키프레임 말줄임 0건), (3) 38/38 병렬 QA(375s EXIT=0) · 99기술 Combat X-Ray(198 PNG errors=0) · 5종 ui_slop_critic(백화 0.0% · 네온 0.0%) · Dual Carbon Auditors 동반 APPROVE, (4) 06:30 아침 EDU Algo.06 + OSWorld(NeurIPS 2024) 동봉. [토큰 원장] 8.66M / 15.0M OK (총괄 4.75M · 병렬/감사 3.88M · 비서 27.0K · 활성 178.2m).",
+      "report": "./reports/2026-12-10-0730/",
+      "windows_download_url": "https://github.com/emped-team/emped-team.github.io/releases/download/v1.6.0/HeroCraft-win64.zip",
+      "clip_url": "https://emped-team.github.io/emped/assets/clips/v160_ls_bounce_3s.mp4",
+      "reels_url": "https://emped-team.github.io/emped/assets/reels/patchnote_2026-12-10_v160.mp4",
+      "reels_local_path": "site/assets/reels/patchnote_2026-12-10_v160.mp4",
+      "reels_title": "📦 12/10 아침 정기 납품 패치노트 3분할 릴스 (v1.6.0 · 86.0초 자연 호흡 Hyunsu · LS 4단계 고바운드 + 2천종 카탈로그 3D 스튜디오 + FK·VFX)",
+      "morning_hanjum_title": "Algo.06 · FSM · 행동 트리 · 비동기 이벤트 루프",
+      "morning_hanjum_url": "https://emped-team.github.io/emped/learning/wiki/algorithms/algo06_fsm_behavior_trees_async_loops",
+      "morning_paper_title": "OSWorld · 실세계 OS 멀티모달 에이전트 벤치마크 (NeurIPS 2024, arXiv:2404.07972)",
+      "morning_paper_url": "https://emped-team.github.io/emped/learning/wiki/papers/2024_xie_osworld_computer_agents",
+      "commit": "a26c9c1",
+      "auditor": "[3D-ART-AUDITOR & COMBAT-PHYSICS-AUDITOR] DUAL APPROVE (P0=0 · P1=0 · a26c9c1/34609a0 0-drift · 38/38 병렬 QA 375s EXIT=0 · 99/99 X-Ray 198 PNG errors=0 · 5/5 ui_slop_critic whiteout=0.0% neon=0.0% · 85.97s 3분할 릴스 6/6 키프레임 PASS)."
+    },
     {
       "id": "2026-12-10-0151",
       "date": "2026-12-10",

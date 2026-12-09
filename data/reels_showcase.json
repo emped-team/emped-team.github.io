@@ -1,31 +1,31 @@
 {
   "schema_version": 3,
-  "generated_at": "2026-12-09T14:32:00+09:00",
+  "generated_at": "2026-12-10T07:48:00+09:00",
   "engine": "Remotion 4.0.242 (PatchNoteReel3Split + CombatXRayReelV2)",
   "auto_upload": false,
   "policy": "로컬 Remotion v2 렌더링 · 스튜디오 시사실 게시 · 07:30/19:30 정기 납품 이메일 및 공동창업자 폰 텔레그램 시사 전용 (외부 SNS 자동 업로드 영구 OFF)",
   "items": [
     {
-      "id": "patchnote_2026-12-09_v142",
+      "id": "patchnote_2026-12-10_v160",
       "kind": "delivery_patchnote",
       "template": "PatchNoteReel3Split",
-      "release_label": "2026-12-09 · v1.4.0",
-      "series_badge": "CO-FOUNDERS RELEASE REEL · v1.4.0 · 3-SPLIT",
-      "title": "📦 HeroCraft v1.4.0 공동창업자 정식 통합 릴리즈 3분할 릴스 (82.0초 자연 호흡 Hyunsu · 정원 6체형·92모션 + 3×4 특성 + 4대 FSM)",
-      "subtitle": "정원 PR #10 6체형×92모션 정식 통합 · 슬렌더/보통/헤비 3×4 배타적 특성 · 4대 전투 FSM + KEY_F/무릎 소켓 보완 · Dual Audit APPROVE",
-      "spec": "82.6초 · 1080×1920 · PatchNoteReel3Split + Hyunsu(+1%, 0.52s 호흡) + 3트랙 SFX · auto_upload=false",
+      "release_label": "2026-12-10 · v1.6.0",
+      "series_badge": "CO-FOUNDERS RELEASE REEL · v1.6.0 · 3-SPLIT",
+      "title": "📦 HeroCraft v1.6.0 바운드 & 전투 제작 스튜디오 3분할 릴스 (86.0초 자연 호흡 Hyunsu · LS 4단계 수직 고바운드 + 2천종 카탈로그 3D 스튜디오)",
+      "subtitle": "LS 4단계 수직 고바운드·현무암 크레이터 · 6체형×3무기×24슬롯 2,000종 카탈로그 3D 스튜디오 · 0.44/0.76s FK 자동 배속 & 비형광 VFX 8종",
+      "spec": "85.967초 · 1080×1920 · PatchNoteReel3Split + Hyunsu(+1%, 0.52s 호흡) + 3트랙 SFX · auto_upload=false",
       "status": "screening_ready",
       "auto_upload": false,
-      "video_path": "assets/reels/patchnote_2026-12-09_v142.mp4",
-      "thumb_path": "assets/reels/patchnote_2026-12-09_v142.jpg",
-      "video": "../assets/reels/patchnote_2026-12-09_v142.mp4",
-      "poster": "../assets/reels/patchnote_2026-12-09_v142.jpg",
-      "repo_video_path": "site/assets/reels/patchnote_2026-12-09_v142.mp4",
-      "repo_poster_path": "site/assets/reels/patchnote_2026-12-09_v142.jpg",
+      "video_path": "assets/reels/patchnote_2026-12-10_v160.mp4",
+      "thumb_path": "assets/reels/patchnote_2026-12-10_v160.jpg",
+      "video": "../assets/reels/patchnote_2026-12-10_v160.mp4",
+      "poster": "../assets/reels/patchnote_2026-12-10_v160.jpg",
+      "repo_video_path": "site/assets/reels/patchnote_2026-12-10_v160.mp4",
+      "repo_poster_path": "site/assets/reels/patchnote_2026-12-10_v160.jpg",
       "width": 1080,
       "height": 1920,
       "fps": 30.0,
-      "duration_sec": 82.6,
+      "duration_sec": 85.967,
       "voice": "ko-KR-HyunsuMultilingualNeural",
       "voice_rate": "+1%",
       "breathing_gap_sec": 0.52,
@@ -35,50 +35,50 @@
           "index": 1,
           "id": "title_card",
           "label": "01 / 05 · TITLE CARD",
-          "headline": "HeroCraft v1.4.0 정식 통합",
-          "subtitle": "2026-12-09 · 정원 6체형 · 92모션 · 3×4 특성 · 4대 FSM",
-          "duration_sec": 9.2
+          "headline": "HeroCraft v1.6.0 바운드 & 스튜디오",
+          "subtitle": "2026-12-10 07:30 · LS 4단계 수직 바운드 · 2천종 카탈로그 3D FK 스튜디오",
+          "duration_sec": 10.1
         },
         {
           "index": 2,
           "id": "patch_01",
           "label": "02 / 05 · PATCH #1",
-          "headline": "정원 6체형 & 92모션 정식 통합",
-          "subtitle": "SL/AV/HV 남·여 6베이스 · HandOverride Open/Fist 포즈 · 0 diff 경계 준수",
-          "duration_sec": 18.5
+          "headline": "LS 4단계 수직 고바운드 & 크레이터",
+          "subtitle": "전방 0.2m 여유 · 0.08s 압축 · 무광 #C8BCA8 흙먼지 · 1.5~1.7m 수직 리바운드",
+          "duration_sec": 20.6
         },
         {
           "index": 3,
           "id": "patch_02",
           "label": "03 / 05 · PATCH #2",
-          "headline": "3체형 × 4특성 배타적 전투 개편",
-          "subtitle": "슬렌더=공중추격(V) · 보통=대시캔슬+바운드 · 헤비=다운(OTG) 땅찍 전용",
-          "duration_sec": 17.9
+          "headline": "3D 전투제작 스튜디오 & 2천종 카탈로그",
+          "subtitle": "6체형×3무기×24슬롯 · 즉시대모 371종 · Blender 5.3 온디맨드 단일 리타겟",
+          "duration_sec": 19.0
         },
         {
           "index": 4,
           "id": "patch_03",
           "label": "04 / 05 · PATCH #3",
-          "headline": "4대 전투 FSM & Dual 감사관 APPROVE",
-          "subtitle": "KEY_F STARTUP 잠금 · 무릎 소켓 X-Ray 99/99 · 34/34 QA & 실GPU PASS",
-          "duration_sec": 19.5
+          "headline": "0.44/0.76s FK 배속 · 본게임 즉시 저장",
+          "subtitle": "비형광 VFX 8종 · CC0 SFX 6종 · combat_studio_overrides.json SSOT 반영",
+          "duration_sec": 20.5
         },
         {
           "index": 5,
           "id": "three_split_summary",
           "label": "05 / 05 · 3-SPLIT VERTICAL STACK",
-          "headline": "한눈에 보는 v1.4.0 핵심 패치 3종",
-          "subtitle": "6체형 실전투 · 슬렌더/보통/헤비 공방 · 3×4 배타적 액션 3분할 동시 재생",
-          "duration_sec": 17.0
+          "headline": "한눈에 보는 v1.6.0 핵심 패치 3종",
+          "subtitle": "4단계 크레이터 바운드 · 3D 스튜디오 카탈로그 · FK 배속·VFX 3분할 동시 재생 + 아침 EDU",
+          "duration_sec": 15.7
         }
       ],
-      "copyable_caption": "📦 HeroCraft 2026-12-09 · v1.4.0 공동창업자 정식 통합 릴리즈 패치노트 3분할 릴스 (자연 호흡 Hyunsu)\n\n• PATCH #1: PR #10 정원 6체형(남·여 SL/AV/HV) × 92종 모션 파이프라인 정식 통합 (godot_test 0 diff · Heavy open/Slender·Average fist 포즈 정합)\n• PATCH #2: 3체형 × 4특성 배타적 전투 개편 (슬렌더=공중추격 V · 보통=대시캔슬+바운드 · 헤비=DOWNED OTG 땅찍 전용 · 교차 발동 0건)\n• PATCH #3: 4대 전투 FSM + KEY_F STARTUP 잠금 + 무릎 소켓 X-Ray R3 99/99 + 34/34 병렬 QA & Dual 감사관 APPROVE\n\n공동창업자 내부 시사용 (auto_upload=false) · /studio/review/ 및 GitHub v1.4.0 Latest 릴리즈에서 확인하세요.",
-      "file_bytes": 25896668,
-      "file_mb": 24.697,
-      "poster_bytes": 225236,
+      "copyable_caption": "📦 HeroCraft 2026-12-10 07:30 · v1.6.0 로스트사가 바운드 & 3D 전투 제작 스튜디오 3분할 릴스 (자연 호흡 Hyunsu)\n\n• PATCH #1: 전방 0.2m 판정 여유 & 로스트사가식 4단계 수직 고바운드 (0.08s 바닥 압축 · 무광 현무암 크레이터 · #C8BCA8 흙먼지 · 1.5~1.7m 리바운드 후 대시 캔슬)\n• PATCH #2: 원클릭 3패널 3D 전투 제작 스튜디오 (6체형×3무기×24슬롯 · 2,000종 한글 카탈로그 · 즉시대모 371종 · Blender 5.3 온디맨드 단일 리타겟)\n• PATCH #3: 3D 골격 FK 자동 배속(C 0.44s / X 0.76s) & 비형광 VFX 8종·CC0 SFX 6종 → combat_studio_overrides.json 본게임 즉시 저장\n• 아침 EDU 동봉: 오늘의 한줌 Algo.06 (FSM·행동 트리·비동기 루프) + AX 논문 브리핑 OSWorld (NeurIPS 2024)\n\n공동창업자 내부 시사용 (auto_upload=false) · /studio/review/ 및 GitHub v1.6.0 Latest 릴리즈에서 확인하세요.",
+      "file_bytes": 35083532,
+      "file_mb": 33.458,
+      "poster_bytes": 231786,
       "video_codec": "h264",
       "audio_codec": "aac",
-      "keyframe_audit": "6/6 EXTRACTED (C:\\dev\\emped_videos\\patchnote_v142_audit)"
+      "keyframe_audit": "6/6 EXTRACTED (reels_v160_audit)"
     },
     {
       "id": "patchnote_2026-12-07_v126",
