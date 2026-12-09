@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "generated_at": "2026-12-10T07:48:00+09:00",
+  "generated_at": "2026-12-10T08:43:00+09:00",
   "engine": "Remotion 4.0.242 (PatchNoteReel3Split + CombatXRayReelV2)",
   "auto_upload": false,
   "policy": "로컬 Remotion v2 렌더링 · 스튜디오 시사실 게시 · 07:30/19:30 정기 납품 이메일 및 공동창업자 폰 텔레그램 시사 전용 (외부 SNS 자동 업로드 영구 OFF)",
@@ -11,9 +11,9 @@
       "template": "PatchNoteReel3Split",
       "release_label": "2026-12-10 · v1.6.0",
       "series_badge": "CO-FOUNDERS RELEASE REEL · v1.6.0 · 3-SPLIT",
-      "title": "📦 HeroCraft v1.6.0 바운드 & 전투 제작 스튜디오 3분할 릴스 (86.0초 자연 호흡 Hyunsu · LS 4단계 수직 고바운드 + 2천종 카탈로그 3D 스튜디오)",
+      "title": "📦 HeroCraft v1.6.0 바운드 & 전투 제작 스튜디오 3분할 릴스 (86.8초 1.00× 정속 Hyunsu +0% · 5.8초 정속 클립 3종)",
       "subtitle": "LS 4단계 수직 고바운드·현무암 크레이터 · 6체형×3무기×24슬롯 2,000종 카탈로그 3D 스튜디오 · 0.44/0.76s FK 자동 배속 & 비형광 VFX 8종",
-      "spec": "85.967초 · 1080×1920 · PatchNoteReel3Split + Hyunsu(+1%, 0.52s 호흡) + 3트랙 SFX · auto_upload=false",
+      "spec": "86.8초 · 1080×1920 · PatchNoteReel3Split + Hyunsu(+0%, 0.52s 호흡) + 3트랙 SFX · auto_upload=false",
       "status": "screening_ready",
       "auto_upload": false,
       "video_path": "assets/reels/patchnote_2026-12-10_v160.mp4",
@@ -25,9 +25,9 @@
       "width": 1080,
       "height": 1920,
       "fps": 30.0,
-      "duration_sec": 85.967,
+      "duration_sec": 86.8,
       "voice": "ko-KR-HyunsuMultilingualNeural",
-      "voice_rate": "+1%",
+      "voice_rate": "+0%",
       "breathing_gap_sec": 0.52,
       "audio_mix": "3-track (edge-tts WordBoundary 0dB + CC0 Arena BGM -19dB + CC0 transition SFX -9dB)",
       "beats": [
@@ -37,7 +37,7 @@
           "label": "01 / 05 · TITLE CARD",
           "headline": "HeroCraft v1.6.0 바운드 & 스튜디오",
           "subtitle": "2026-12-10 07:30 · LS 4단계 수직 바운드 · 2천종 카탈로그 3D FK 스튜디오",
-          "duration_sec": 10.1
+          "duration_sec": 10.2
         },
         {
           "index": 2,
@@ -45,7 +45,7 @@
           "label": "02 / 05 · PATCH #1",
           "headline": "LS 4단계 수직 고바운드 & 크레이터",
           "subtitle": "전방 0.2m 여유 · 0.08s 압축 · 무광 #C8BCA8 흙먼지 · 1.5~1.7m 수직 리바운드",
-          "duration_sec": 20.6
+          "duration_sec": 20.8
         },
         {
           "index": 3,
@@ -53,7 +53,7 @@
           "label": "03 / 05 · PATCH #2",
           "headline": "3D 전투제작 스튜디오 & 2천종 카탈로그",
           "subtitle": "6체형×3무기×24슬롯 · 즉시대모 371종 · Blender 5.3 온디맨드 단일 리타겟",
-          "duration_sec": 19.0
+          "duration_sec": 19.2
         },
         {
           "index": 4,
@@ -61,7 +61,7 @@
           "label": "04 / 05 · PATCH #3",
           "headline": "0.44/0.76s FK 배속 · 본게임 즉시 저장",
           "subtitle": "비형광 VFX 8종 · CC0 SFX 6종 · combat_studio_overrides.json SSOT 반영",
-          "duration_sec": 20.5
+          "duration_sec": 20.7
         },
         {
           "index": 5,
@@ -69,16 +69,16 @@
           "label": "05 / 05 · 3-SPLIT VERTICAL STACK",
           "headline": "한눈에 보는 v1.6.0 핵심 패치 3종",
           "subtitle": "4단계 크레이터 바운드 · 3D 스튜디오 카탈로그 · FK 배속·VFX 3분할 동시 재생 + 아침 EDU",
-          "duration_sec": 15.7
+          "duration_sec": 15.8
         }
       ],
-      "copyable_caption": "📦 HeroCraft 2026-12-10 07:30 · v1.6.0 로스트사가 바운드 & 3D 전투 제작 스튜디오 3분할 릴스 (자연 호흡 Hyunsu)\n\n• PATCH #1: 전방 0.2m 판정 여유 & 로스트사가식 4단계 수직 고바운드 (0.08s 바닥 압축 · 무광 현무암 크레이터 · #C8BCA8 흙먼지 · 1.5~1.7m 리바운드 후 대시 캔슬)\n• PATCH #2: 원클릭 3패널 3D 전투 제작 스튜디오 (6체형×3무기×24슬롯 · 2,000종 한글 카탈로그 · 즉시대모 371종 · Blender 5.3 온디맨드 단일 리타겟)\n• PATCH #3: 3D 골격 FK 자동 배속(C 0.44s / X 0.76s) & 비형광 VFX 8종·CC0 SFX 6종 → combat_studio_overrides.json 본게임 즉시 저장\n• 아침 EDU 동봉: 오늘의 한줌 Algo.06 (FSM·행동 트리·비동기 루프) + AX 논문 브리핑 OSWorld (NeurIPS 2024)\n\n공동창업자 내부 시사용 (auto_upload=false) · /studio/review/ 및 GitHub v1.6.0 Latest 릴리즈에서 확인하세요.",
-      "file_bytes": 35083532,
-      "file_mb": 33.458,
-      "poster_bytes": 231786,
+      "copyable_caption": "📦 HeroCraft 2026-12-10 · v1.6.0 1.00× 리얼타임 정속 패치노트 3분할 릴스 (Hyunsu +0%)\n\n• PATCH #1: 전방 0.2m 판정 여유 & 로스트사가식 4단계 수직 고바운드 (5.80s 1.00× 정속 · 무광 현무암 크레이터 · #C8BCA8 흙먼지 · 1.5~1.7m 리바운드 & C·C·C 캐치)\n• PATCH #2: 원클릭 3패널 3D 전투 제작 스튜디오 (6체형×3무기×24슬롯 · 2,000종 한글 카탈로그 · Blender 5.3 온디맨드 리타겟 · 5.80s 1.00× 정속)\n• PATCH #3: 3D 골격 FK 자동 배속(C 0.44s / X 0.76s) & 비형광 VFX 8종·CC0 SFX 6종 → combat_studio_overrides.json 본게임 즉시 저장\n• 아침 EDU 동봉: 오늘의 한줌 Algo.06 (FSM·행동 트리·비동기 루프) + AX 논문 브리핑 OSWorld (NeurIPS 2024)\n\n공동창업자 내부 시사용 (auto_upload=false) · /studio/review/ 및 GitHub v1.6.0 Latest 릴리즈에서 확인하세요.",
+      "file_bytes": 29781893,
+      "file_mb": 28.402,
+      "poster_bytes": 225784,
       "video_codec": "h264",
       "audio_codec": "aac",
-      "keyframe_audit": "6/6 EXTRACTED (reels_v160_audit)"
+      "keyframe_audit": "6/6 EXTRACTED (reels_v160_1x_audit)"
     },
     {
       "id": "patchnote_2026-12-07_v126",
