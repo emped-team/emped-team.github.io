@@ -1,11 +1,27 @@
 {
   "version": 1,
-  "updated": "2026-12-09T15:25:00+09:00",
+  "updated": "2026-12-09T18:15:00+09:00",
   "slots": [
     "07:30",
     "19:30"
   ],
   "deliveries": [
+    {
+      "id": "2026-12-09-1800",
+      "date": "2026-12-09",
+      "slot": "18:00",
+      "status": "pass",
+      "title": "HeroCraft v1.4.2 PC Native · 공동창업자 9대 전투 손맛 패치(차지 제거 · 2슬롯 FIFO · 1.25배속 · 슬렌더 10-HIT · 28° 줌인 & 0.0014 아웃라인)",
+      "summary": "HeroCraft v1.4.2(952f68d) 공동창업자 플레이테스트 9대 피드백 전면 반영! (1) X꾹 차지 전면 제거 & X 즉발 강타 + 2슬롯 FIFO(0.42s, CXCC 가드 오작동 0) + 전 모션 1.25배속 + C 제자리 경직 vs X 넉백/OTG 분리, (2) 콤보 보정(1.00~0.52)·IPS 16타 완화 + MP 스킬 보정/스턴 리셋 + 피니시 6 MP JC(SL)/DC(AV)로 슬렌더 10연타(XX→JC→VCCC→XC→JC→VCCCX) 10/10 통과, (3) 카메라 28° 줌인 · 극세 0.0014 아웃라인 · 바디 알베도 0.78x 톤다운(백화 0.0%) + 35/35 병렬 QA(407s) + 99/99 X-Ray + Dual Carbon Auditors 동반 APPROVE + 82.6초 Hyunsu 3분할 릴스(24.70 MB).",
+      "report": "./reports/2026-12-09-1800/",
+      "windows_download_url": "https://github.com/emped-team/emped-team.github.io/releases/latest/download/HeroCraft-win64.zip",
+      "clip_url": "https://emped-team.github.io/emped/assets/clips/v142_zoom_combat_3s.mp4",
+      "reels_url": "https://emped-team.github.io/emped/assets/reels/patchnote_2026-12-09_v142.mp4",
+      "reels_local_path": "site/assets/reels/patchnote_2026-12-09_v142.mp4",
+      "reels_title": "📦 HeroCraft v1.4.2 전투 손맛(차지 제거·2슬롯·1.25배속·슬렌더 10연타) & 28° 줌인 패치노트 3분할 릴스 (82.6초 Hyunsu)",
+      "commit": "952f68d",
+      "auditor": "[3D-ART-AUDITOR & COMBAT-PHYSICS-AUDITOR] DUAL APPROVE (P0=0 · P1=0 · 952f68d · 35/35 병렬 QA 407s EXIT=0 · 99/99 X-Ray PASS · 7/7 ui_slop_critic whiteout=0.0% · 82.6s 릴스 24.70MB PASS)."
+    },
     {
       "id": "2026-12-09-1510",
       "date": "2026-12-09",
