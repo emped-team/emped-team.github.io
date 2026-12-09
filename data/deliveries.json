@@ -1,11 +1,26 @@
 {
   "version": 1,
-  "updated": "2026-12-09T18:15:00+09:00",
+  "updated": "2026-12-09T23:55:00+09:00",
   "slots": [
     "07:30",
     "19:30"
   ],
   "deliveries": [
+    {
+      "id": "2026-12-09-2355",
+      "date": "2026-12-09",
+      "slot": "23:55",
+      "status": "pass",
+      "title": "HeroCraft v1.5.0 PC Native · 3D FK 히트박스 · 13대 전투/손맛 패치 · 멀티 포즈프리즈 해결 & 1인 실전 멀티 스파링 벤치",
+      "summary": "EMPED (HeroCraft) v1.5.0(da80354) 긴급 P0 패치! (1) 66클립 3D 스켈레톤 FK 정밀 정합(kick_x1_heavy→left_knee, air_x_heavy/dash_x_heavy/zx_slender 에이펙스 정합, 전방 콘 dot>=0.25 · 뻥범위 제거, FK Critic 66/66 FAIL=0 · X-Ray 99/99 PASS), (2) 6체형 멀티 wig_id=='' 리빌드 0건 & gnd 동기화(GM-08 & GM-07 66ms RTT 100% 패리티) + 무클릭 실행_1인_실전멀티_스파링.bat(960×540 · F8/F9/F10), (3) 1슬롯 선입력·0.60s+이동 초기화·JC 전용 다단공중공격·0.38x 부력·CCC 비다운 스탠딩 넉백(6.4/6.8/7.4)·1회 바운드·헤비 X1 비OTG·14Hz 백색 무적 점멸 + 37/37 병렬 QA(407s FAILED=0) & Dual Audit APPROVE.",
+      "report": "./reports/2026-12-09-2355/",
+      "windows_download_url": "https://github.com/emped-team/emped-team.github.io/releases/download/v1.5.0/HeroCraft-win64.zip",
+      "clip_url": "https://emped-team.github.io/emped/assets/clips/v150_kinematics_3s.mp4",
+      "reels_url": "https://emped-team.github.io/emped/studio/review/#board-reels",
+      "reels_title": "시사실 v2 아카이브 (금일 v1.5.0 긴급 패스트트랙: 신규 릴스 렌더 생략 · 3초 클립 & 1인 멀티 벤치 직행)",
+      "commit": "da80354",
+      "auditor": "[3D-ART-AUDITOR & COMBAT-PHYSICS-AUDITOR] DUAL APPROVE (P0=0 · P1=0 · da80354 · 37/37 병렬 QA 407s EXIT=0 · 66/66 FK Critic FAIL=0 · 99/99 X-Ray 198PNG PASS · 5/5 ui_slop_critic whiteout=0.0% · 1인 멀티 벤치 smoke EXIT=0)."
+    },
     {
       "id": "2026-12-09-1800",
       "date": "2026-12-09",

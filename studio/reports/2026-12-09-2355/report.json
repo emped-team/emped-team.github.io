@@ -1,0 +1,84 @@
+{
+  "id": "2026-12-09-2355",
+  "date": "2026-12-09",
+  "slot": "23:55",
+  "status": "pass",
+  "title": "HeroCraft v1.5.0 PC Native · 3D 스켈레톤 FK 히트박스 · 13대 실전 플레이 버그 수정 · 멀티 포즈프리즈 박멸 & 1인 실전 멀티 스파링 벤치",
+  "summary": "BioForge × HeroCraft v1.5.0(da80354) 긴급 P0 통합 패치! (1) 66클립 3D 스켈레톤 FK 키네마틱스 정밀 정합(`kick_x1_heavy` 무릎 소켓 `left_knee`, `air_x_heavy`/`dash_x_heavy`/`zx_slender` 타격 프레임 이펙스 정렬, 전방 콘 `dot>=0.25` 뻥범위 제거, `verify_kinematics_critic` 66/66 FAIL=0 WARN=0 · X-Ray 99/99 198 PNG 통과), (2) 멀티플레이 게스트 포즈 프리즈·슬라이딩 완전 해결(`online_loadout_sync` 6체형 `wig_id==''` 리빌드 0건 · `fighter_net_snapshot` `gnd` 동기화 · `GM-07` 66ms RTT 100% 패리티 & `GM-08` 8/8 통과), (3) 13대 전투 손맛 패치(1슬롯 Last-Input-Wins 0.42s · 0.60s+이동 즉시 콤보 초기화 · 단독 V 1타 vs JC 공중연계 & 0.38x 부력 · CCC 피니시 6.4/6.8/7.4 비다운 스탠딩 넉백 · 바운드 1회 제한 · 헤비 X1 OTG 분리 · 점프 1.00/0.965/0.93 · 14Hz 백색 무적 점멸), (4) 무클릭 `실행_1인_실전멀티_스파링.bat`(AWS 릴레이 960×540 듀얼 스파링 · F8/F9/F10 HUD)까지 37/37 병렬 QA(407s FAILED=0) & Dual Carbon Auditors 동반 APPROVE 완료.",
+  "commit": "da80354",
+  "generated_at": "2026-12-09 23:55 KST",
+  "windows_download_url": "https://github.com/emped-team/emped-team.github.io/releases/download/v1.5.0/HeroCraft-win64.zip",
+  "play_url": "https://emped-team.github.io/emped/studio/review/",
+  "changes": [
+    {
+      "title": "[패치 #1] 66클립 3D 스켈레톤 FK 정밀 정합 · 정직한 전방 히트박스 & 99기술 X-Ray PASS",
+      "tag": "3D FK KINEMATICS · LEFT KNEE · NO PHANTOM CONE",
+      "before_media": "",
+      "after_media": "v150_kinematics_3s",
+      "before_note": "일부 무릎 타격(kick_x1_heavy) 오른발/손 소켓 오차, 예비동작 조기 판정(air_x_heavy/dash_x_heavy), 등뒤/측면 뻥범위 피격 발생",
+      "caption": "combat_move_schema.gd에 66클립 3D FK 진실 데이터를 임베드해 godot_test/ 0 diff 상태로 kick_x1_heavy->left_knee, air_x_heavy(>=29f), air_xc_heavy(>=20f), dash_x_heavy(34f) 타격/캔슬 프레임을 실동작 에이펙스에 정렬했습니다. fighter_base.gd 메일 체크 전방 콘(dot>=0.25, capsule pad 0.0~0.06m)을 조여 등뒤 피격(x-0.35m)을 0으로 차단했으며, Python FK Critic(66/66 PASS)과 99기술 X-Ray(198 PNG, errors=0)를 통과했습니다."
+    },
+    {
+      "title": "[패치 #2] 6체형 멀티플레이 포즈프리즈 박멸 & 1인 AWS 릴레이 스파링 벤치 신설",
+      "tag": "6-BODY NET SYNC · GM-07/08 · SOLO SPARRING BENCH",
+      "before_media": "",
+      "after_media": "v150_kinematics_3s",
+      "before_note": "6체형 가발/헤드 빈 값('') 스냅샷 시 30Hz 무한 리그 재생성 및 고지대/공중 gnd 불일치로 게스트 T포즈/슬라이딩 유발",
+      "caption": "online_loadout_sync.gd가 정원 6체형 기본 외형(wig_id=='')과 안구 프로젝션을 불필요하게 덮어쓰지 않도록 보호해 60회 스냅샷 리빌드 0건(GM-08)을 달성하고, fighter_net_snapshot.gd에 gnd/wakeup 무적 필드를 동기화했습니다. 또한 무클릭 960×540 듀얼창 AWS 실전 스파링 런처(실행_1인_실전멀티_스파링.bat)와 F8(AI모드)·F9(0/+80/+140ms 망지연)·F10(하단 무광 슬레이트 HUD & net_blackbox.jsonl)을 탑재했습니다."
+    },
+    {
+      "title": "[패치 #3] 13대 전투 손맛 패치 (1슬롯 선입력·0.60s 초기화·바운드 1회·14Hz 무적 점멸)",
+      "tag": "1-SLOT BUFFER · 1X BOUNCE · 14HZ INVULN STROBE",
+      "before_media": "",
+      "after_media": "v150_kinematics_3s",
+      "before_note": "2슬롯 잔여 입력 및 이동 후 X2 제자리 슬라이딩, 단독 V 다단 공중공격, 바운드 무한/OTG 혼선, 3.5Hz 은빛 림 가시성 부족",
+      "caption": "1슬롯 Last-Input-Wins(0.42s) 및 State.ATTACK 중 타이머 정지를 적용한 0.60s/이동/방향전환 콤보 리셋, 점프캔슬(_entered_air_via_jump_cancel) 전용 다단 공중공격 + 0.38x 부력, 대시공격 후 WALK 복귀(재대시 방지), CCC(kb_horiz 6.4/6.8/7.4 비다운 스탠딩 넉백), 1회 바운드 고정, 헤비 X1 비OTG vs X2/DX/ZX OTG 분리, 체형별 점프·데미지 밸런스(SL -18% / HV +30%) 및 14Hz 백색 무적 점멸을 적용했습니다."
+    }
+  ],
+  "showcase": [
+    {
+      "body": "보통 C→C→X 1회 지면 바운드 → D+C → D+CX 3초 실전 콤보 & 14Hz 무적 점멸",
+      "move": "Vulkan Forward+ 1920×1080 캡처 · 백화 0.0% · 네온 0.0%~0.045%",
+      "media": "v150_kinematics_3s",
+      "caption": "v1.5.0 실GPU Forward+ 환경에서 촬영한 보통(Balanced) 1회 지면 바운드 → 대시 추격타 3초 실플레이 클립(faststart 0.97 MB)입니다."
+    }
+  ],
+  "gates": [
+    {
+      "name": "37/37 전체 병렬 QA (최종 코드 수정 직후 완주)",
+      "status": "pass",
+      "note": "tools/run_qa_parallel.ps1 -SuiteTimeoutSec 420: 37/37 SUITES in 407s | FAILED=0 MISSING=0 | EXIT=0 (신규 verify_v150_kinematics_and_playtest_fixes 13/0 · verify_solo_sparring_bench 9/0 · verify_guest_motion_and_net_sync GM-01~08 8/0 · verify_multiplayer 27/0 · verify_netcode_latency 12/0 · verify_combat 69/0 · verify_signature_combo_trials 29/0 · verify_combo_extension 15/0 · verify_jungwon_92motions_integration 5/0 · verify_awakening_skills 7/0 · test_ui_layout 88화면 0위반)."
+    },
+    {
+      "name": "66클립 FK Kinematics Critic & 99기술 Combat X-Ray 전수 파이프라인",
+      "status": "pass",
+      "note": "verify_kinematics_critic.py vs v150_runtime_fd.json: PASS (audited=66, FAIL=0, WARN=0). tools/combat_xray/run_combat_xray.ps1: XRAY_PIPELINE_PASS (total=99 exceeding=99 stage2_pngs=198, errors=0, kick_x1_heavy->left_knee dt=-33ms, air_x_heavy windup 483ms)."
+    },
+    {
+      "name": "Vulkan Forward+ 1920×1080/1280×720/960×540 실렌더 & Dual Carbon Auditors APPROVE",
+      "status": "pass",
+      "note": "ui_slop_critic.py 5/5 HD+ PASS (whiteout=0.0%, neon=0.0%~0.045%) & 960x540 HUD 하단 0.85 배치 비겹침 확인. [3D-ART-AUDITOR] & [COMBAT-PHYSICS-AUDITOR] 동반 APPROVE (P0=0, P1=0, 2026-12-09-2355)."
+    },
+    {
+      "name": "잠금 경로 무결점 & 문서/브리지 가드레일",
+      "status": "pass",
+      "note": "godot_test/ · avatar_v4_manifest.json · outfit_manifest.json · assets/models/** diff=0, override.cfg 미포함, doc_guardian PASS (public_files=224), studio_command_bridge --self-test 7/7 EXIT=0."
+    }
+  ],
+  "auditor": {
+    "model_label": "DUAL INDEPENDENT CARBON AUDITORS ([3D-ART-AUDITOR] + [COMBAT-PHYSICS-AUDITOR] · P0=0 P1=0)",
+    "verdict": "APPROVE",
+    "one_line": "[3D-ART-AUDITOR & COMBAT-PHYSICS-AUDITOR] DUAL APPROVE (P0=0 · P1=0 · da80354 · 37/37 병렬 QA 407s EXIT=0 · 66/66 FK Critic FAIL=0 · 99/99 X-Ray 198 PNG PASS · 5/5 ui_slop_critic whiteout=0.0% · 1인 실전멀티 벤치 smoke EXIT=0)."
+  },
+  "mobile_pad_note": "[Windows PC v1.5.0 긴급 패치 안내] 금일 밤 공동창업자 즉각 테스트를 위해 9:16 릴스 렌더를 생략한 Fast-First 모드로 반영했습니다. Private 저장소 루트에서 실행_1인_실전멀티_스파링.bat 또는 실행_최신동기화.bat 를 바로 실행하실 수 있으며, 외부 테스터는 HeroCraft_자동업데이트_실행.bat 또는 Public Release(v1.5.0) ZIP으로 실행 가능합니다.",
+  "remaining": [
+    "비차단 P2 [3D-ART-AUDITOR 관찰]: 1P 보통 초상화 손끝 스침 프레임 미세 조정 및 HUD 무기 라벨 vs 베이스 바디 프리뷰 표기 정합(차기 스프린트 반영).",
+    "비차단 P2 [공동창업자 정원님 병합 대기]: modular_avatar_assembler.gd / outfit_manifest.json / assets/models/** 소유권 락 100% 보존 중 (합의 병합 시 반영)."
+  ],
+  "next_preview": "공동창업자 1인 실전 멀티 스파링(960×540 · F8/F9/F10) 실서버 피드백 수집 및 P2 초상화/프리뷰 라벨 미세 다듬기",
+  "learning_links": {
+    "hanjum_latest": "https://emped-team.github.io/emped/learning/wiki/",
+    "paper_latest": "https://emped-team.github.io/emped/learning/wiki/",
+    "hub": "https://emped-team.github.io/emped/learning/wiki/"
+  }
+}
