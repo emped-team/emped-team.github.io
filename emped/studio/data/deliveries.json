@@ -1,11 +1,27 @@
 {
   "version": 1,
-  "updated": "2026-12-09T14:32:00+09:00",
+  "updated": "2026-12-09T15:25:00+09:00",
   "slots": [
     "07:30",
     "19:30"
   ],
   "deliveries": [
+    {
+      "id": "2026-12-09-1510",
+      "date": "2026-12-09",
+      "slot": "15:10",
+      "status": "pass",
+      "title": "HeroCraft v1.4.1 PC Native · 1920×1080 네이티브 기본 · 5종 해상도 프리셋(1440×1080 4:3 · F11) & 전 구간 탈형광(0% 네온) · 3점 셀 초상화",
+      "summary": "HeroCraft v1.4.1(c963cfb) 긴급 P0 패치! (1) Windows 기본 창 1920×1080 FHD + 자유 리사이징(canvas_items+expand) & 설정/F11/Alt+Enter 5종 해상도 프리셋(1920×1080 · 1440×1080 4:3 · 1600×900 · 1280×720 · 테두리 없는 전체화면 · test_ui_layout 88화면 무결점), (2) AGENTS.md 탈형광 헌법 제정 및 인게임 전투 HUD(#14171F 무광 슬레이트 · #F5F3EE 웜아이보리 · 세이지/버밀리온/슬레이트 바 · 모노크롬 키캡), 록온/루프탑/히트스파크/플로팅 텍스트까지 형광 0.0% 전면 교정, (3) ACES 3점 셀 초상화 백화 해결(화이트아웃 0.003%~0.349%) + 34/34 병렬 QA(421s | FAILED=0) + Dual Carbon Auditors 동반 APPROVE + 84.2초 Hyunsu 3분할 릴스(30.84 MB).",
+      "report": "./reports/2026-12-09-1510/",
+      "windows_download_url": "https://github.com/emped-team/emped-team.github.io/releases/latest/download/HeroCraft-win64.zip",
+      "clip_url": "https://emped-team.github.io/emped/assets/clips/v141_1080p_antineon_3s.mp4",
+      "reels_url": "https://emped-team.github.io/emped/assets/reels/patchnote_2026-12-09_v141.mp4",
+      "reels_local_path": "site/assets/reels/patchnote_2026-12-09_v141.mp4",
+      "reels_title": "📦 HeroCraft v1.4.1 네이티브 1080p · 5종 해상도(1440×1080) & 전 구간 탈형광 패치노트 3분할 릴스 (84.2초 Hyunsu)",
+      "commit": "c963cfb",
+      "auditor": "[3D-ART-AUDITOR & COMBAT-PHYSICS-AUDITOR] DUAL APPROVE (P0=0 · P1=0 · c963cfb · 34/34 병렬 QA 421s EXIT=0 · 1920×1080+1440×1080 7/7 ui_slop_critic PASS neon=0.0% · 84.2s 릴스 30.84MB PASS)."
+    },
     {
       "id": "2026-12-09-1400",
       "date": "2026-12-09",
