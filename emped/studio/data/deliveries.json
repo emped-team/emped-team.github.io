@@ -1,11 +1,26 @@
 {
   "version": 1,
-  "updated": "2026-12-09T23:55:00+09:00",
+  "updated": "2026-12-10T01:55:00+09:00",
   "slots": [
     "07:30",
     "19:30"
   ],
   "deliveries": [
+    {
+      "id": "2026-12-10-0151",
+      "date": "2026-12-10",
+      "slot": "01:51",
+      "status": "pass",
+      "title": "HeroCraft v1.6.0 PC Native · 로스트사가식 4단계 수직 바운드·암석 크레이터 & 올인원 3D 전투 제작 스튜디오",
+      "summary": "EMPED (HeroCraft) v1.6.0(34609a0) 통합 릴리즈! (1) 전방 reach_pad=0.20m + 로스트사가식 4단계 수직 바운드(1.05~1.25m 찍기→0.080s 압축·현무암 크레이터·#C8BCA8 흙먼지/파편→1.5~1.7m 수직 리바운드 & C·C·C/DC→X 포획→1회 후 즉시 DOWNED), (2) 원클릭 실행_전투제작_스튜디오.bat 3패널 1080p 스튜디오(한글 2,000종 카탈로그·즉시 371종·Blender 5.3 온디맨드 리타겟터·0.44/0.56/0.76s 자동 배속·3D FK 판정·8 VFX/6 SFX & combat_studio_overrides.json 라운드트립), (3) 38/38 병렬 QA(407s FAILED=0) · Combat X-Ray 99/99(198 PNG) · ui_slop_critic 5/5 PASS(whiteout 0.0%/neon 0.0%) · Dual Audit APPROVE. [토큰 원장] 6.31M / 15.0M OK.",
+      "report": "./reports/2026-12-10-0151/",
+      "windows_download_url": "https://github.com/emped-team/emped-team.github.io/releases/download/v1.6.0/HeroCraft-win64.zip",
+      "clip_url": "https://emped-team.github.io/emped/assets/clips/v160_ls_bounce_3s.mp4",
+      "reels_url": "https://emped-team.github.io/emped/studio/review/#board-reels",
+      "reels_title": "시사실 v2 아카이브 (금일 v1.6.0 야간 패스트트랙: 신규 릴스 렌더 생략 · 3초 바운드 클립 & 전투 제작 스튜디오 직행)",
+      "commit": "34609a0",
+      "auditor": "[3D-ART-AUDITOR & COMBAT-PHYSICS-AUDITOR] DUAL APPROVE (P0=0 · P1=0 · 34609a0 · 38/38 병렬 QA 407s EXIT=0 · 99/99 X-Ray 198 PNG PASS · 5/5 ui_slop_critic whiteout=0.0% neon=0.0% · 토큰 6.31M OK)."
+    },
     {
       "id": "2026-12-09-2355",
       "date": "2026-12-09",
