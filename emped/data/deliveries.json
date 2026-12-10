@@ -1,11 +1,31 @@
 {
   "version": 1,
-  "updated": "2026-12-10T08:45:00+09:00",
+  "updated": "2026-12-10T09:18:00+09:00",
   "slots": [
     "07:30",
     "19:30"
   ],
   "deliveries": [
+    {
+      "id": "2026-12-10-0915",
+      "date": "2026-12-10",
+      "slot": "09:15",
+      "status": "pass",
+      "title": "HeroCraft v1.6.1 · 단일 명칭 통일 · .pck 77.6% 다이어트(229MB) & support/ ZIP · 루트 2종 런처 · HeroCraft Studio 대청소",
+      "summary": "HeroCraft v1.6.1(40403fd) P0 대청소! (1) 공식 게임명 HeroCraft 단일 통일(project.godot · 창제목 · 로비 좌상단 ▌ HEROCRAFT · AGENTS.md), (2) HeroCraft.pck 1,020.63→229.01 MB(-77.56%) / ZIP 250.93 MB(-75.42%, 루트 2파일+support/ 격리, --main-pack 8/8 & 핫패처 5/5 PASS, 구형 build 2.97 GB 삭제), (3) 루트 2종 .bat(HeroCraft_실행.bat · HeroCraft_스튜디오.bat, 7/7 스모크), (4) HeroCraft Studio 대청소(단일 [초기화] · 스마트 필터 C1 58/CCX 77/VC 27 + [전체 모션 보기] · 한국어 본명 · [즉시] 제거), (5) 38/38 병렬 QA(374s EXIT=0) · ui_slop_critic 0.0% · Dual Carbon Auditors APPROVE. [토큰 원장] 13.01M / 15.0M OK (총괄 6.43M · 병렬/감사 5.80M · 비서 776.9K).",
+      "report": "./reports/2026-12-10-0915/",
+      "windows_download_url": "https://github.com/emped-team/emped-team.github.io/releases/download/v1.6.1/HeroCraft-win64.zip",
+      "clip_url": "https://emped-team.github.io/emped/assets/clips/v160_ls_bounce_3s.mp4",
+      "reels_url": "https://emped-team.github.io/emped/assets/reels/patchnote_2026-12-10_v160.mp4",
+      "reels_local_path": "site/assets/reels/patchnote_2026-12-10_v160.mp4",
+      "reels_title": "📦 12/10 1.00× 리얼타임 정속 패치노트 3분할 릴스 (v1.6.0 · 86.8초 Hyunsu +0% · v1.6.1 경량 패키지 호환)",
+      "morning_hanjum_title": "Algo.06 · FSM · 행동 트리 · 비동기 이벤트 루프",
+      "morning_hanjum_url": "https://emped-team.github.io/emped/learning/wiki/algorithms/algo06_fsm_behavior_trees_async_loops",
+      "morning_paper_title": "OSWorld · 실세계 OS 멀티모달 에이전트 벤치마크 (NeurIPS 2024, arXiv:2404.07972)",
+      "morning_paper_url": "https://emped-team.github.io/emped/learning/wiki/papers/2024_xie_osworld_computer_agents",
+      "commit": "40403fd",
+      "auditor": "[3D-ART-AUDITOR & COMBAT-PHYSICS-AUDITOR] DUAL APPROVE (P0=0 · P1=0 · 40403fd · 38/38 병렬 QA 374s EXIT=0 · 229.01MB PCK(-77.6%) / 250.93MB ZIP support/ · ui_slop_critic whiteout=0.0% neon=0.0%)."
+    },
     {
       "id": "2026-12-10-0730",
       "date": "2026-12-10",
