@@ -4,6 +4,7 @@
 {
   // Plain-language notes per version. Delivery titles are written for engineers, so they are never shown raw.
   const NOTES = {
+    '2.0.1': '서울 전용 서버 대전과 게스트 끊김·미끄러짐 보정을 적용했어요. 온라인 로비에서 Dedicated 1v1(코드 SEUL) 방으로 바로 1:1 대전을 시작할 수 있어요.',
     '2.0.0': '안 쓰던 옛 시험용 기능을 전부 걷어낸 대청소 버전이에요. 6바디 전투만 남겨 가벼워졌고, 기술 99개 판정 검사도 다시 전부 통과했어요.',
     '1.6.2': '허공을 쳤는데 맞던 판정을 없앴어요. 이제 주먹과 발이 실제로 닿아야 맞고, 바운드된 상대는 가슴 높이에서 받아칠 수 있어요.',
     '1.6.1': '게임 이름을 HeroCraft 하나로 통일하고, 내려받는 용량을 1GB대에서 약 251MB로 줄였어요.',
@@ -17,6 +18,25 @@
   const DOWNLOAD_HOST = 'https://github.com/'; // only release links from here are ever put on the button
   const REPORT_PATH = /^\.\/reports\/[\w-]+\/$/;
 
+  // Verified standalone hotfix releases published directly to GitHub Releases ahead of the next scheduled delivery slot.
+  const PINNED_RELEASES = [
+    {
+      version: '2.0.1',
+      date: '2026-12-10',
+      url: 'https://github.com/emped-team/emped-team.github.io/releases/download/v2.0.1/HeroCraft-win64.zip',
+      report: '',
+    },
+  ];
+
+  function compareVer(a, b) {
+    const pa = a.split('.').map(Number);
+    const pb = b.split('.').map(Number);
+    for (let i = 0; i < 3; i++) {
+      if ((pa[i] || 0) !== (pb[i] || 0)) return (pb[i] || 0) - (pa[i] || 0);
+    }
+    return 0;
+  }
+
   // deliveries.json -> newest-first list of { version, date, url, report }, one row per version.
   function parseBuilds(json) {
     const seen = new Set();
@@ -27,6 +47,15 @@
       if (!m || seen.has(m[1]) || !url.startsWith(DOWNLOAD_HOST) || !/^\d{4}-\d{2}-\d{2}$/.test(d.date)) continue;
       seen.add(m[1]);
       builds.push({ version: m[1], date: d.date, url, report: REPORT_PATH.test(d.report) ? '.' + d.report : '' });
+    }
+    if (builds.length) {
+      for (const p of PINNED_RELEASES) {
+        if (!seen.has(p.version)) {
+          seen.add(p.version);
+          builds.push(p);
+        }
+      }
+      builds.sort((a, b) => compareVer(a.version, b.version));
     }
     return builds;
   }
