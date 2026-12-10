@@ -4,6 +4,7 @@
 {
   // Plain-language notes per version. Delivery titles are written for engineers, so they are never shown raw.
   const NOTES = {
+    '2.1.1': '정원님 신규 6바디 모델링(목·허벅지 틈 수정, 얼굴 2-레이어, 경량화)과 남녀 피팅 헤어 2종, 네이티브 윤곽선만 깔끔하게 반영했어요. 기존 실행기를 켜면 자동으로 업데이트돼요.',
     '2.1.0': '게임과 HeroCraft Studio를 압축 없는 단일 EXE 자동 업데이트 실행기로 분리했어요. 41종 피격 인과 모션을 본게임에 적용하고, Studio에서 출처 팩 배지와 1:1 공격·피격 짝맞춤을 바로 테스트할 수 있어요.',
     '2.0.1': '서울 전용 서버 대전과 게스트 끊김·미끄러짐 보정을 적용했어요. 온라인 로비에서 Dedicated 1v1(코드 SEUL) 방으로 바로 1:1 대전을 시작할 수 있어요.',
     '2.0.0': '안 쓰던 옛 시험용 기능을 전부 걷어낸 대청소 버전이에요. 6바디 전투만 남겨 가벼워졌고, 기술 99개 판정 검사도 다시 전부 통과했어요.',
@@ -21,6 +22,13 @@
 
   // Verified standalone hotfix releases published directly to GitHub Releases ahead of the next scheduled delivery slot.
   const PINNED_RELEASES = [
+    {
+      version: '2.1.1',
+      date: '2026-12-10',
+      url: 'https://github.com/emped-team/emped-team.github.io/releases/download/v2.1.1/HeroCraft.exe',
+      studioUrl: 'https://github.com/emped-team/emped-team.github.io/releases/download/v2.1.1/HeroCraft_Studio.exe',
+      report: '',
+    },
     {
       version: '2.1.0',
       date: '2026-12-10',
