@@ -4,6 +4,7 @@
 {
   // Plain-language notes per version. Delivery titles are written for engineers, so they are never shown raw.
   const NOTES = {
+    '2.1.3': '의미 없는 2차 바운드·착지 일어남 모션을 완전히 제거(1회 바운드 고정)하고, 온라인 로비를 서울 전용 서버(SEUL) 원클릭 입장으로 단일화했어요. 게스트 공격 런지 예측·위치 보정을 고쳐 2클라 실전 테스트에서 유령 오차를 70% 이상 줄였어요.',
     '2.1.2': 'CCC·CXCC·XCC 등 C계열 막타와 슬렌더 공중 X 막타까지 모든 막타가 깔끔하게 넘어지도록(멀리 날리지 않는 약넉백 다운) 바로잡고 서울 전용 서버도 동기화했어요.',
     '2.1.1': '정원님 신규 6바디 모델링(목·허벅지 틈 수정, 얼굴 2-레이어, 경량화)과 남녀 피팅 헤어 2종, 네이티브 윤곽선만 깔끔하게 반영했어요. 기존 실행기를 켜면 자동으로 업데이트돼요.',
     '2.1.0': '게임과 HeroCraft Studio를 압축 없는 단일 EXE 자동 업데이트 실행기로 분리했어요. 41종 피격 인과 모션을 본게임에 적용하고, Studio에서 출처 팩 배지와 1:1 공격·피격 짝맞춤을 바로 테스트할 수 있어요.',
@@ -23,6 +24,13 @@
 
   // Verified standalone hotfix releases published directly to GitHub Releases ahead of the next scheduled delivery slot.
   const PINNED_RELEASES = [
+    {
+      version: '2.1.3',
+      date: '2026-12-10',
+      url: 'https://github.com/emped-team/emped-team.github.io/releases/download/v2.1.3/HeroCraft.exe',
+      studioUrl: 'https://github.com/emped-team/emped-team.github.io/releases/download/v2.1.3/HeroCraft_Studio.exe',
+      report: '',
+    },
     {
       version: '2.1.2',
       date: '2026-12-10',
