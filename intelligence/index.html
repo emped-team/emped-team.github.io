@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BioForge Intelligence · 독자 AI 스킬관</title>
+  <meta name="description" content="BioForge가 직접 만든 게임 검증 스킬 6종. 원래 문제, 30초 원리, 해결 결과를 9:16 시연과 실측 숫자로 보여 줍니다.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0C0D10">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script defer src="../assets/js/site.js"></script>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav__in">
+      <a class="wordmark" href="../index.html">
+        <svg class="wordmark__glyph" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 1h9l6 6v9l-3 3H4l-3-3V4z" fill="none" stroke="currentColor" stroke-width="1.5"/><path class="wordmark__slash" d="M6 14l8-8" stroke-width="2"/></svg>
+        BioForge
+      </a>
+      <nav class="nav__doors" aria-label="주요 메뉴">
+        <a href="./index.html" aria-current="page">Intelligence</a>
+        <a href="../herocraft/index.html">HeroCraft</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <div class="container">
+        <p class="label">BioForge Intelligence</p>
+        <h1>눈대중 대신 실측으로. 직접 만든 검증 스킬 6종.</h1>
+        <p class="page-head__lead">“잘 된 것 같다”는 통과 기준이 아닙니다. BioForge는 게임의 판정, 메모리, 화면, 동기화, 모션을 숫자로 재는 도구를 직접 만들고, 그 숫자가 기준을 넘어야 빌드를 내보냅니다.</p>
+        <dl class="ledger">
+          <div><dt>99/99</dt><dd>전투 기술 판정 통과 (v2.0.0)</dd></div>
+          <div><dt>34/34 · 47/47</dt><dd>검증기 두 종의 자체 테스트</dd></div>
+          <div><dt>0.0%</dt><dd>납품 화면의 형광 픽셀</dd></div>
+          <div><dt>−75.42%</dt><dd>내려받기 용량 (ZIP 250.93MB)</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="gallery-title">
+      <div class="container">
+        <div class="section__head">
+          <h2 id="gallery-title">스킬관 <span class="label">BioForge Proprietary Skills</span></h2>
+          <p>카드마다 세 단계가 있습니다. 원래 문제, 30초 원리, 해결 결과. 숫자는 전부 납품 기록과 감사 문서에서 가져왔습니다.</p>
+        </div>
+
+        <div class="exhibits">
+          <!-- Skill #1 -->
+          <article class="exhibit" id="skill-1" data-tab="before">
+            <figure class="short" data-video data-controls>
+              <div class="short__stage">
+                <video class="short__video" src="../assets/media/pilot_01_combat_xray_30s.mp4" poster="../assets/media/pilot_01_combat_xray_30s.jpg" preload="none" playsinline></video>
+                <p class="plate" data-for="before"><b>2.24 m</b><span>허공에서 난 판정</span></p>
+                <p class="plate" data-for="how"><b>99 기술</b><span>화면 없이 자동 스윕</span></p>
+                <p class="plate" data-for="after"><b>99/99</b><span>허공 판정 0.30m 이하</span></p>
+                <button class="short__play" type="button" aria-label="Combat X-Ray 시연 쇼츠 재생"><span><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2l12 7-12 7z"/></svg></span></button>
+                <p class="short__error">영상을 불러오지 못했습니다. 새로고침 후 다시 눌러 주세요.</p>
+              </div>
+              <figcaption class="short__meta mono"><b>9:16 쇼츠 · 25.9초 · 소리 있음</b>1080×1920 · 30FPS</figcaption>
+            </figure>
+            <header class="exhibit__head">
+              <p class="exhibit__no mono">Skill #1</p>
+              <h3 class="exhibit__name">Combat X-Ray</h3>
+              <p class="exhibit__tag">전투 판정 투시경</p>
+            </header>
+            <div class="exhibit__body">
+              <div class="tabs" role="tablist" aria-label="Combat X-Ray 설명 단계">
+                <button class="tab" type="button" role="tab" id="s1-t-before" aria-controls="s1-before" data-tab="before" aria-selected="true"><span class="tab__k">Before</span><span class="tab__v">원래 문제</span></button>
+                <button class="tab" type="button" role="tab" id="s1-t-how" aria-controls="s1-how" data-tab="how" aria-selected="false"><span class="tab__k">원리</span><span class="tab__v">30초 설명</span></button>
+                <button class="tab" type="button" role="tab" id="s1-t-after" aria-controls="s1-after" data-tab="after" aria-selected="false"><span class="tab__k">After</span><span class="tab__v">해결 결과</span></button>
+              </div>
+              <div class="panel" role="tabpanel" id="s1-before" aria-labelledby="s1-t-before"><h4>Before · 원래 문제</h4><p>발이 닿지도 않았는데 상대가 맞는 “유령 타격”. 60프레임으로 지나가면 눈으로는 안 보이지만, 재 보니 판정이 실제 타격점에서 2.24m 떨어진 허공에 있었습니다.</p></div>
+              <div class="panel" role="tabpanel" id="s1-how" aria-labelledby="s1-t-how"><h4>원리 · 30초 설명</h4><p>게임을 화면 없이 돌려 99개 기술을 전부 자동으로 휘둘러 봅니다. 실제 관절 위치와 판정 위치의 거리를 재고, 0.30m를 넘는 기술만 골라 직각 X-Ray 이미지로 투시합니다. 이 1단계는 AI 비용 0원으로 돕니다.</p></div>
+              <div class="panel" role="tabpanel" id="s1-after" aria-labelledby="s1-t-after"><h4>After · 해결 결과</h4><p>99/99 전 기술이 허공 판정 0.30m 이하로 정렬됐고, v2.0.0 납품에서도 캡처 198장에 오류 0건. 다음 단계인 3D XYZ 치트 차단기는 자체 검증 34/34 PASS이고, 게임 검사 라인 연결이 다음 순서입니다.</p></div>
+              <p class="evidence mono">측정 근거 · v2.0.0 납품 기록, 차단기 self-test 34/34</p>
+            </div>
+          </article>
+
+          <!-- Skill #2 -->
+          <article class="exhibit" id="skill-2" data-tab="before">
+            <figure class="short">
+              <div class="short__stage">
+                <svg class="sch" viewBox="0 0 90 160" aria-hidden="true">
+                  <defs><pattern id="vram-tiles" width="18" height="18" patternUnits="userSpaceOnUse"><rect class="tile" x="1" y="1" width="16" height="16"/></pattern></defs>
+                  <rect class="sch__tiles" x="10" y="22" width="54" height="72" fill="url(#vram-tiles)" stroke="none"/>
+                  <rect x="70" y="22" width="8" height="72"/>
+                  <rect class="sch__bar-fill" x="70" y="22" width="8" height="72"/>
+                  <path class="sch__scan" d="M8 22h58"/>
+                </svg>
+                <p class="plate" data-for="before"><b>1,184 MB</b><span>그림 79장이 차지한 그래픽 메모리</span></p>
+                <p class="plate" data-for="how"><b>BC7 · BC5</b><span>GPU 전용 압축 + Vulkan</span></p>
+                <p class="plate" data-for="after"><b>493 MB</b><span>그래픽 메모리 −58.5%</span></p>
+              </div>
+              <figcaption class="short__meta mono"><b>원리 도식</b>Media 팀 9:16 쇼츠 제작 예정</figcaption>
+            </figure>
+            <header class="exhibit__head">
+              <p class="exhibit__no mono">Skill #2</p>
+              <h3 class="exhibit__name">VRAM Diet</h3>
+              <p class="exhibit__tag">3D 에셋·GPU 다이어트</p>
+            </header>
+            <div class="exhibit__body">
+              <div class="tabs" role="tablist" aria-label="VRAM Diet 설명 단계">
+                <button class="tab" type="button" role="tab" id="s2-t-before" aria-controls="s2-before" data-tab="before" aria-selected="true"><span class="tab__k">Before</span><span class="tab__v">원래 문제</span></button>
+                <button class="tab" type="button" role="tab" id="s2-t-how" aria-controls="s2-how" data-tab="how" aria-selected="false"><span class="tab__k">원리</span><span class="tab__v">30초 설명</span></button>
+                <button class="tab" type="button" role="tab" id="s2-t-after" aria-controls="s2-after" data-tab="after" aria-selected="false"><span class="tab__k">After</span><span class="tab__v">해결 결과</span></button>
+              </div>
+              <div class="panel" role="tabpanel" id="s2-before" aria-labelledby="s2-t-before"><h4>Before · 원래 문제</h4><p>내장 그래픽 노트북(Intel Arc 140V)에서 게임이 켜지자마자 0x887a0005 오류로 꺼졌습니다. 압축 안 된 4K 그림 79장이 그래픽 메모리 1,184MB를 한꺼번에 차지했고, 첫 캐릭터가 나올 때 2.18초씩 멈췄습니다.</p></div>
+              <div class="panel" role="tabpanel" id="s2-how" aria-labelledby="s2-t-how"><h4>원리 · 30초 설명</h4><p>디스크의 파일 크기가 아니라 그래픽 메모리에 올라가는 실제 크기를 잽니다. 큰 그림만 골라 GPU 전용 압축(BC7/BC5)으로 바꾸고, 드라이버가 2초 안에 응답하도록 그리는 방식을 Vulkan으로 전환합니다.</p></div>
+              <div class="panel" role="tabpanel" id="s2-after" aria-labelledby="s2-t-after"><h4>After · 해결 결과</h4><p>그래픽 메모리 1,184 → 493MB(−58.5%), 크래시 제거. 같은 원칙을 빌드에 적용해 게임 팩은 1,020.63 → 229.01MB(−77.56%), 내려받는 ZIP은 250.93MB(−75.42%)가 됐습니다.</p></div>
+              <p class="evidence mono">측정 근거 · 위키 Case #03, v1.6.1 납품 기록</p>
+            </div>
+          </article>
+
+          <!-- Skill #4 -->
+          <article class="exhibit" id="skill-4" data-tab="before">
+            <figure class="short" data-video>
+              <div class="short__stage">
+                <video class="short__video" src="../assets/media/v141_1080p_antineon_3s.mp4" poster="../assets/media/v141_1080p_antineon_3s.jpg" preload="none" muted loop playsinline></video>
+                <p class="plate" data-for="before"><b>GAME ≠ 형광</b><span>형광과 백화가 덮은 화면</span></p>
+                <p class="plate" data-for="how"><b>≤ 0.35%</b><span>형광 픽셀 허용 한도</span></p>
+                <p class="plate" data-for="after"><b>0.0%</b><span>v2.0.0 형광 픽셀</span></p>
+                <button class="short__play" type="button" aria-label="Action UI Craft 실제 화면 재생"><span><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2l12 7-12 7z"/></svg></span></button>
+                <p class="short__error">영상을 불러오지 못했습니다. 새로고침 후 다시 눌러 주세요.</p>
+              </div>
+              <figcaption class="short__meta mono"><b>실플레이 9:16 크롭 · 3.0초</b>Media 팀 9:16 쇼츠 제작 예정</figcaption>
+            </figure>
+            <header class="exhibit__head">
+              <p class="exhibit__no mono">Skill #4</p>
+              <h3 class="exhibit__name">Action UI Craft</h3>
+              <p class="exhibit__tag">탈형광 상용 게임 UI 감지기</p>
+            </header>
+            <div class="exhibit__body">
+              <div class="tabs" role="tablist" aria-label="Action UI Craft 설명 단계">
+                <button class="tab" type="button" role="tab" id="s4-t-before" aria-controls="s4-before" data-tab="before" aria-selected="true"><span class="tab__k">Before</span><span class="tab__v">원래 문제</span></button>
+                <button class="tab" type="button" role="tab" id="s4-t-how" aria-controls="s4-how" data-tab="how" aria-selected="false"><span class="tab__k">원리</span><span class="tab__v">30초 설명</span></button>
+                <button class="tab" type="button" role="tab" id="s4-t-after" aria-controls="s4-after" data-tab="after" aria-selected="false"><span class="tab__k">After</span><span class="tab__v">해결 결과</span></button>
+              </div>
+              <div class="panel" role="tabpanel" id="s4-before" aria-labelledby="s4-t-before"><h4>Before · 원래 문제</h4><p>“게임이니까 형광”이라는 습관. 형광 시안과 마젠타 UI, 조명에 하얗게 날아간 캐릭터 얼굴이 화면을 덮어 정작 전투가 안 보였습니다.</p></div>
+              <div class="panel" role="tabpanel" id="s4-how" aria-labelledby="s4-t-how"><h4>원리 · 30초 설명</h4><p><span class="file">ui_slop_critic.py</span>가 1080p 스크린샷의 픽셀을 하나씩 셉니다. 형광 픽셀이 0.35%를 넘거나 하얗게 날아간 픽셀이 0.85%를 넘으면 납품이 자동으로 막힙니다. 취향이 아니라 숫자가 판정합니다.</p></div>
+              <div class="panel" role="tabpanel" id="s4-after" aria-labelledby="s4-t-after"><h4>After · 해결 결과</h4><p>v2.0.0 납품 실측은 검사 화면 6장 모두 형광 0.0%, 백화 0.0%. 옆 영상이 형광을 걷어낸 실제 게임 화면입니다.</p></div>
+              <p class="evidence mono">측정 근거 · v2.0.0 납품 기록, ui_slop_critic 기본 한도</p>
+            </div>
+          </article>
+
+          <!-- Skill #5 -->
+          <article class="exhibit" id="skill-5" data-tab="before">
+            <figure class="short" data-video>
+              <div class="short__stage">
+                <video class="short__video" src="../assets/media/v150_kinematics_3s.mp4" poster="../assets/media/v150_kinematics_3s.jpg" preload="none" muted loop playsinline></video>
+                <p class="plate" data-for="before"><b>2.75 m</b><span>원기둥으로 계산하던 판정 높이</span></p>
+                <p class="plate" data-for="how"><b>Law 5</b><span>높이 구간이 겹쳐야 명중</span></p>
+                <p class="plate" data-for="after"><b>0 HIT</b><span>상공 1.65 · 2.20m 헛스윙</span></p>
+                <button class="short__play" type="button" aria-label="Combat Kinematics 실제 화면 재생"><span><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2l12 7-12 7z"/></svg></span></button>
+                <p class="short__error">영상을 불러오지 못했습니다. 새로고침 후 다시 눌러 주세요.</p>
+              </div>
+              <figcaption class="short__meta mono"><b>실플레이 9:16 크롭 · 3.0초</b>Media 팀 9:16 쇼츠 제작 예정</figcaption>
+            </figure>
+            <header class="exhibit__head">
+              <p class="exhibit__no mono">Skill #5</p>
+              <h3 class="exhibit__name">Combat Kinematics</h3>
+              <p class="exhibit__tag">3D 뼈대 역학 · 허공 주먹질 차단기</p>
+            </header>
+            <div class="exhibit__body">
+              <div class="tabs" role="tablist" aria-label="Combat Kinematics 설명 단계">
+                <button class="tab" type="button" role="tab" id="s5-t-before" aria-controls="s5-before" data-tab="before" aria-selected="true"><span class="tab__k">Before</span><span class="tab__v">원래 문제</span></button>
+                <button class="tab" type="button" role="tab" id="s5-t-how" aria-controls="s5-how" data-tab="how" aria-selected="false"><span class="tab__k">원리</span><span class="tab__v">30초 설명</span></button>
+                <button class="tab" type="button" role="tab" id="s5-t-after" aria-controls="s5-after" data-tab="after" aria-selected="false"><span class="tab__k">After</span><span class="tab__v">해결 결과</span></button>
+              </div>
+              <div class="panel" role="tabpanel" id="s5-before" aria-labelledby="s5-t-before"><h4>Before · 원래 문제</h4><p>판정을 높이 2.75m짜리 원기둥으로 계산하던 때에는, 땅에서 뻗은 주먹이 머리 위 허공에 떠 있는 상대를 때렸습니다.</p></div>
+              <div class="panel" role="tabpanel" id="s5-how" aria-labelledby="s5-t-how"><h4>원리 · 30초 설명</h4><p>애니메이션의 뼈대를 프레임마다 계산해서 관절 각도와 속도로 “어느 손발이, 몇 번째 프레임에, 어느 높이에서” 닿는지 구합니다. 그 높이 구간이 상대 몸통 구간과 0.16m 이상 실제로 겹칠 때만 맞습니다.</p></div>
+              <div class="panel" role="tabpanel" id="s5-after" aria-labelledby="s5-t-after"><h4>After · 해결 결과</h4><p>v1.6.2 실측에서 상공 1.65m와 2.20m에 띄운 상대에게 지상 펀치는 0 HIT. 머리 위 허공 펀치는 100% 헛스윙입니다. 바운드 정점은 가슴 높이(약 1.05~1.11m)로 맞춰 주먹과 몸통이 정면에서 만납니다.</p></div>
+              <p class="evidence mono">측정 근거 · v1.6.2 납품 기록, v1.5.0 뼈대 검사 66/66</p>
+            </div>
+          </article>
+
+          <!-- Skill #6 -->
+          <article class="exhibit" id="skill-6" data-tab="before">
+            <figure class="short">
+              <div class="short__stage">
+                <svg class="sch" viewBox="0 0 90 160" aria-hidden="true">
+                  <defs><symbol id="rig" viewBox="0 0 40 60" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="8" r="4"/><path d="M20 12v20M20 16l8 4 8-3M20 16l-6 6 3 6M20 32l6 11-1 13M20 32l-7 12-4 12"/></symbol></defs>
+                  <path d="M8 96h74"/>
+                  <circle class="sch__gate" cx="45" cy="66" r="27"/>
+                  <use class="sch__host" href="#rig" x="25" y="36" width="40" height="60"/>
+                  <use class="sch__guest" href="#rig" x="25" y="36" width="40" height="60"/>
+                  <path d="M10 112h70M10 120h70M10 128h70"/>
+                  <circle class="pk" cx="10" cy="112" r="1.8"/><circle class="pk pk--80" cx="10" cy="120" r="1.8"/><circle class="pk pk--140" cx="10" cy="128" r="1.8"/>
+                </svg>
+                <p class="plate" data-for="before"><b>20건</b><span>코드 감사로 찾은 원인</span></p>
+                <p class="plate" data-for="how"><b>0·80·140 ms</b><span>지연 흔들림 세 단계</span></p>
+                <p class="plate" data-for="after"><b>0</b><span>스폰 후 리깅 재조립 허용치</span></p>
+              </div>
+              <figcaption class="short__meta mono"><b>원리 도식</b>Media 팀 9:16 쇼츠 제작 예정</figcaption>
+            </figure>
+            <header class="exhibit__head">
+              <p class="exhibit__no mono">Skill #6</p>
+              <h3 class="exhibit__name">Netcode X-Ray</h3>
+              <p class="exhibit__tag">멀티플레이 넷코드 투시경</p>
+            </header>
+            <div class="exhibit__body">
+              <div class="tabs" role="tablist" aria-label="Netcode X-Ray 설명 단계">
+                <button class="tab" type="button" role="tab" id="s6-t-before" aria-controls="s6-before" data-tab="before" aria-selected="true"><span class="tab__k">Before</span><span class="tab__v">원래 문제</span></button>
+                <button class="tab" type="button" role="tab" id="s6-t-how" aria-controls="s6-how" data-tab="how" aria-selected="false"><span class="tab__k">원리</span><span class="tab__v">30초 설명</span></button>
+                <button class="tab" type="button" role="tab" id="s6-t-after" aria-controls="s6-after" data-tab="after" aria-selected="false"><span class="tab__k">After</span><span class="tab__v">해결 결과</span></button>
+              </div>
+              <div class="panel" role="tabpanel" id="s6-before" aria-labelledby="s6-t-before"><h4>Before · 원래 문제</h4><p>“내 화면에선 맞았는데 상대 화면에선 빗나갔다.” 동기화 코드를 끝까지 읽어 원인 20건(긴급 2 · 중요 6 · 보통 12)을 찾았습니다. 그중 하나: 게스트는 매치 시작 신호를 두 번 받아, 등장 직후 캐릭터를 통째로 한 번 더 조립하고 있었습니다.</p></div>
+              <div class="panel" role="tabpanel" id="s6-how" aria-labelledby="s6-t-how"><h4>원리 · 30초 설명</h4><p>한 프로세스 안에서 Host의 실제 동기화 데이터를 0 · 80 · 140ms 지연 흔들림에 통과시켜 Guest 캐릭터에 먹입니다. 같은 시각의 두 화면을 겹쳐 위치 오차, 상태 불일치, 타격 불일치를 잽니다. 표본이 모자란 조용한 실행은 그것만으로 FAIL입니다.</p></div>
+              <div class="panel" role="tabpanel" id="s6-after" aria-labelledby="s6-t-after"><h4>After · 해결 결과</h4><p>합격선은 위치 오차 p95 0.30m 이하, 상태 불일치 5% 이하, 공격 타이밍 어긋남 100ms 이하(첫 실측 뒤 조정). 스폰 후 리깅 재조립과 타격 불일치는 예외 없이 0이어야 합니다. 도구와 수정안 20건은 준비됐고, 아직 게임에서 돌리기 전입니다. 첫 실측이 다음 순서입니다.</p></div>
+              <p class="evidence mono">측정 근거 · 넷코드 감사 N-01~N-20, 아직 게임에서 실행 전</p>
+            </div>
+          </article>
+
+          <!-- Skill #7 -->
+          <article class="exhibit" id="skill-7" data-tab="before">
+            <figure class="short" data-video>
+              <div class="short__stage">
+                <video class="short__video" src="../assets/media/v140_jungwon_92motions_3s.mp4" poster="../assets/media/v140_jungwon_92motions_3s.jpg" preload="none" muted loop playsinline></video>
+                <p class="plate" data-for="before"><b>17 → 5</b><span>피격 17종이 클립 5개로</span></p>
+                <p class="plate" data-for="how"><b>189 클립</b><span>뼈대를 직접 잰 시그니처</span></p>
+                <p class="plate" data-for="after"><b>47/47</b><span>자체 검증 PASS</span></p>
+                <button class="short__play" type="button" aria-label="Motion Choreography 실제 화면 재생"><span><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2l12 7-12 7z"/></svg></span></button>
+                <p class="short__error">영상을 불러오지 못했습니다. 새로고침 후 다시 눌러 주세요.</p>
+              </div>
+              <figcaption class="short__meta mono"><b>실플레이 9:16 크롭 · 3.0초</b>Media 팀 9:16 쇼츠 제작 예정</figcaption>
+            </figure>
+            <header class="exhibit__head">
+              <p class="exhibit__no mono">Skill #7</p>
+              <h3 class="exhibit__name">Motion Choreography</h3>
+              <p class="exhibit__tag">3D Motion Matching 콤보 큐레이터 · 피격 인과 매핑</p>
+            </header>
+            <div class="exhibit__body">
+              <div class="tabs" role="tablist" aria-label="Motion Choreography 설명 단계">
+                <button class="tab" type="button" role="tab" id="s7-t-before" aria-controls="s7-before" data-tab="before" aria-selected="true"><span class="tab__k">Before</span><span class="tab__v">원래 문제</span></button>
+                <button class="tab" type="button" role="tab" id="s7-t-how" aria-controls="s7-how" data-tab="how" aria-selected="false"><span class="tab__k">원리</span><span class="tab__v">30초 설명</span></button>
+                <button class="tab" type="button" role="tab" id="s7-t-after" aria-controls="s7-after" data-tab="after" aria-selected="false"><span class="tab__k">After</span><span class="tab__v">해결 결과</span></button>
+              </div>
+              <div class="panel" role="tabpanel" id="s7-before" aria-labelledby="s7-t-before"><h4>Before · 원래 문제</h4><p>모션을 파일 이름으로 고르면 생기는 일. 발차기 클립이 손 판정에 묶이고(19건), 배를 맞았는데 상체가 뒤로 0.54m 젖혀집니다. 피격 종류 17가지가 클립 5개로 뭉개져 있었습니다.</p></div>
+              <div class="panel" role="tabpanel" id="s7-how" aria-labelledby="s7-t-how"><h4>원리 · 30초 설명</h4><p>189개 클립의 뼈대를 직접 재서 타격 부위, 3D 속도, 높이 변화를 시그니처로 만듭니다. 내리찍으면 바운드, 올려치면 런처처럼 물리 법칙으로 C·X·바운드를 나누고, 앞 동작이 끝난 자세와 다음 동작이 시작하는 자세가 맞는 것끼리 잇습니다.</p></div>
+              <div class="panel" role="tabpanel" id="s7-after" aria-labelledby="s7-t-after"><h4>After · 해결 결과</h4><p>자체 검증 47/47 PASS, 두 가지 구현이 189클립 전부에서 일치합니다. 공격마다 높이, 좌우, 수직 충격을 계산해 실측한 피격 클립 41종과 1:1로 짝지었습니다. 오른손 훅은 상대 왼뺨에 닿고 머리는 오른쪽으로 갑니다. 게임 적용은 v2.0.1 패치 예정입니다.</p></div>
+              <p class="evidence mono">측정 근거 · 피격 인과 감사, 큐레이터 self-test 47/47</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="more-title">
+      <div class="container">
+        <div class="section__head"><h2 id="more-title">더 깊이 읽기</h2></div>
+        <div class="outlinks">
+          <a class="outlink" href="../learning/wiki/index.html"><strong>BioForge Wiki</strong><i aria-hidden="true">→</i><span>리서치 노트, 실전 오답노트, 논문 리뷰</span></a>
+          <a class="outlink" href="../blog/index.html"><strong>Tech Blog</strong><i aria-hidden="true">→</i><span>만드는 과정을 그대로 적는 개발 블로그</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__in">
+      <span class="wordmark">BioForge</span>
+      <span class="footer__names">임정혁 · 우정원 · Co-Founders, BioForge</span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BioForge HeroCraft · 최신 빌드 내려받기와 전투 가이드</title>
+  <meta name="description" content="HeroCraft 최신 PC 빌드를 한 번에 내려받고, 1.00× 정속 플레이 영상과 3체형 전투 가이드, 최신 패치 내용을 확인하세요.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0C0D10">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script defer src="../assets/js/herocraft.js"></script>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav__in">
+      <a class="wordmark" href="../index.html">
+        <svg class="wordmark__glyph" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 1h9l6 6v9l-3 3H4l-3-3V4z" fill="none" stroke="currentColor" stroke-width="1.5"/><path class="wordmark__slash" d="M6 14l8-8" stroke-width="2"/></svg>
+        BioForge
+      </a>
+      <nav class="nav__doors" aria-label="주요 메뉴">
+        <a href="../intelligence/index.html">Intelligence</a>
+        <a href="./index.html" aria-current="page">HeroCraft</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <div class="container">
+        <div class="page-head__row">
+          <div>
+            <p class="label">BioForge HeroCraft</p>
+            <h1>세 가지 체형이 맞붙는 3D 액션 대전, HeroCraft.</h1>
+          </div>
+          <a class="btn btn--ghost" href="../studio/review/index.html">검수 모드</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="container hc-hero">
+      <section class="build" aria-labelledby="build-title">
+        <h2 id="build-title">최신 빌드</h2>
+        <p class="build__ver"><strong data-build-version>v2.0.0</strong><span class="mono" data-build-date>2026-12-10 납품</span></p>
+        <a class="btn" data-build-download href="https://github.com/emped-team/emped-team.github.io/releases/download/v2.0.0/HeroCraft-win64.zip">Windows용 v2.0.0 내려받기</a>
+        <p class="build__note">ZIP 파일 하나. 설치 없이 압축만 풀면 됩니다.</p>
+        <ol class="steps">
+          <li>내려받은 ZIP의 압축을 풉니다.</li>
+          <li><span class="file">HeroCraft.exe</span>를 실행합니다.</li>
+          <li>게임 안에서 <kbd>Tab</kbd>을 누르면 기술표가 열립니다.</li>
+        </ol>
+      </section>
+
+      <section class="player" aria-labelledby="player-title">
+        <h2 id="player-title" class="label">1.00× 정속 실플레이</h2>
+        <div class="player__screen">
+          <video data-player src="../assets/media/v200_ls_bounce_5s.mp4" poster="../assets/media/v200_ls_bounce_5s.jpg" controls muted loop playsinline preload="metadata"></video>
+        </div>
+        <p class="player__bar mono"><b data-player-title>가슴 높이 바운드 콤보</b><span>1.00× 정속 · 30FPS · 5.80초</span></p>
+        <div class="playlist">
+          <button class="clip" type="button" aria-pressed="true" data-title="가슴 높이 바운드 콤보" data-src="../assets/media/v200_ls_bounce_5s.mp4" data-poster="../assets/media/v200_ls_bounce_5s.jpg"><img src="../assets/media/v200_ls_bounce_5s.jpg" alt="" width="64" height="36" loading="lazy">바운드 콤보</button>
+          <button class="clip" type="button" aria-pressed="false" data-title="HeroCraft Studio 모션 고르기" data-src="../assets/media/v200_studio_browser_5s.mp4" data-poster="../assets/media/v200_studio_browser_5s.jpg"><img src="../assets/media/v200_studio_browser_5s.jpg" alt="" width="64" height="36" loading="lazy">Studio 모션 고르기</button>
+          <button class="clip" type="button" aria-pressed="false" data-title="HeroCraft Studio 이펙트 입히기" data-src="../assets/media/v200_studio_vfx_5s.mp4" data-poster="../assets/media/v200_studio_vfx_5s.jpg"><img src="../assets/media/v200_studio_vfx_5s.jpg" alt="" width="64" height="36" loading="lazy">Studio 이펙트 입히기</button>
+        </div>
+      </section>
+    </div>
+
+    <section class="section" aria-labelledby="bodies-title">
+      <div class="container">
+        <div class="section__head">
+          <h2 id="bodies-title">3체형 6바디 전투 가이드</h2>
+          <p>체형 셋에 남·여, 모두 여섯 바디. 체형마다 혼자만 쓸 수 있는 기술이 하나씩 있고, 대신 못 하는 것도 분명합니다.</p>
+        </div>
+        <div class="bodies">
+          <article class="body-card">
+            <h3>슬렌더 <small>공중전</small></h3>
+            <dl>
+              <div><dt>혼자만 되는 것</dt><dd>공격 도중 <kbd>V</kbd>로 점프 캔슬, 그대로 공중 추격.</dd></div>
+              <div><dt>이렇게 이어요</dt><dd class="combo"><kbd>C</kbd><i>›</i><kbd>X</kbd><i>›</i><kbd>V</kbd><i>›</i><kbd>C</kbd><i>›</i><kbd>C</kbd><i>›</i><kbd>C</kbd><i>›</i><kbd>X</kbd></dd></div>
+              <div><dt>못 하는 것</dt><dd>대시 캔슬, 바운드, 다운 추가타</dd></div>
+            </dl>
+          </article>
+          <article class="body-card">
+            <h3>보통 <small>지상 콤보</small></h3>
+            <dl>
+              <div><dt>혼자만 되는 것</dt><dd>대시 캔슬과 바운드. 내려찍어 상대를 가슴 높이로 튕겨 올린 뒤 다시 받아칩니다. 로스트사가식 바운드입니다.</dd></div>
+              <div><dt>이렇게 이어요</dt><dd class="combo"><kbd>C</kbd><i>›</i><kbd>C</kbd><i>›</i><kbd>X</kbd><em>바운드</em><i>›</i><kbd>대시</kbd></dd></div>
+              <div><dt>못 하는 것</dt><dd>점프 캔슬, 다운 추가타</dd></div>
+            </dl>
+          </article>
+          <article class="body-card">
+            <h3>헤비 <small>다운 추격</small></h3>
+            <dl>
+              <div><dt>혼자만 되는 것</dt><dd>쓰러진 상대를 땅찍기와 땅긁기로 다시 때리는 다운 추가타(OTG).</dd></div>
+              <div><dt>이렇게 이어요</dt><dd class="combo"><kbd>X</kbd><i>›</i><kbd>C</kbd><i>›</i><kbd>X</kbd><em>다운</em><i>›</i><kbd>땅찍</kbd></dd></div>
+              <div><dt>못 하는 것</dt><dd>점프 캔슬, 대시 캔슬, 바운드</dd></div>
+            </dl>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="keys-title">
+      <div class="container">
+        <div class="section__head">
+          <h2 id="keys-title">조작 한눈에 보기</h2>
+          <p>이동은 방향키나 <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>. 나머지는 왼손 네 키로 끝납니다.</p>
+        </div>
+        <div class="controls">
+          <div class="keys">
+            <div class="keycap"><b>Z</b><span>스킬</span></div>
+            <div class="keycap"><b>X</b><span>강공격</span></div>
+            <div class="keycap"><b>C</b><span>약공격</span></div>
+            <div class="keycap"><b>V</b><span>점프</span></div>
+          </div>
+          <dl class="keylist">
+            <div><dt><kbd>X</kbd> + <kbd>C</kbd></dt><dd>가드. 앞쪽 180°를 막습니다. <kbd>F</kbd>도 됩니다.</dd></div>
+            <div><dt>방향키 두 번</dt><dd>대시. <kbd>Shift</kbd>도 됩니다.</dd></div>
+            <div><dt><kbd>Z</kbd> + <kbd>C</kbd> / <kbd>Z</kbd> + <kbd>X</kbd></dt><dd>특수기</dd></div>
+            <div><dt><kbd>Z</kbd> + <kbd>X</kbd> + <kbd>C</kbd></dt><dd>필살기</dd></div>
+            <div><dt><kbd>Space</kbd></dt><dd>점프. <kbd>V</kbd>와 같습니다.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="studio-title">
+      <div class="container studio">
+        <figure class="studio__shot"><img src="../assets/media/v200_studio_browser_5s.jpg" alt="HeroCraft Studio 화면. 모션 목록에서 동작을 고르고 가운데 3D 화면에서 바로 확인합니다." width="960" height="540" loading="lazy"></figure>
+        <div class="studio__copy">
+          <h2 id="studio-title">HeroCraft Studio</h2>
+          <p>콤보를 직접 짜 보는 제작 도구입니다. 게임과 같은 ZIP 안에 들어 있습니다.</p>
+          <ol class="steps">
+            <li>게임 로비 상단의 <span class="file">스튜디오</span> 버튼을 누릅니다.</li>
+            <li>한글 이름으로 정리된 모션 2,000종에서 동작을 고릅니다.</li>
+            <li>이펙트 8종과 타격음 6종을 붙여 봅니다.</li>
+            <li>저장하면 본게임에 바로 반영됩니다. 되돌릴 때는 <span class="file">초기화</span> 한 번.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="patch-title">
+      <div class="container">
+        <div class="section__head">
+          <h2 id="patch-title">최신 패치 타임라인</h2>
+        </div>
+        <ol class="timeline" data-timeline>
+          <li class="tl tl--latest"><span class="tl__date mono">2026-12-10</span><span class="tl__ver mono">v2.0.0</span><p class="tl__note">안 쓰던 옛 시험용 기능을 전부 걷어낸 대청소 버전이에요. 6바디 전투만 남겨 가벼워졌고, 기술 99개 판정 검사도 다시 전부 통과했어요.</p></li>
+          <li class="tl"><span class="tl__date mono">2026-12-10</span><span class="tl__ver mono">v1.6.2</span><p class="tl__note">허공을 쳤는데 맞던 판정을 없앴어요. 이제 주먹과 발이 실제로 닿아야 맞고, 바운드된 상대는 가슴 높이에서 받아칠 수 있어요.</p></li>
+          <li class="tl"><span class="tl__date mono">2026-12-10</span><span class="tl__ver mono">v1.6.1</span><p class="tl__note">게임 이름을 HeroCraft 하나로 통일하고, 내려받는 용량을 1GB대에서 약 251MB로 줄였어요.</p></li>
+          <li class="tl"><span class="tl__date mono">2026-12-10</span><span class="tl__ver mono">v1.6.0</span><p class="tl__note">내려찍으면 상대가 튀어 오르는 4단계 바운드와 바닥 크레이터, 그리고 모션과 이펙트를 직접 고르는 HeroCraft Studio가 들어왔어요.</p></li>
+          <li class="tl"><span class="tl__date mono">2026-12-09</span><span class="tl__ver mono">v1.5.0</span><p class="tl__note">전투 손맛 패치 13가지. 멀티플레이에서 캐릭터가 굳던 문제를 고치고, 혼자서 멀티 환경을 연습하는 스파링 모드를 넣었어요.</p></li>
+          <li class="tl"><span class="tl__date mono">2026-12-09</span><span class="tl__ver mono">v1.4.2</span><p class="tl__note">공동창업자 피드백 9가지 반영: 차지 공격 삭제, 전투 속도 1.25배, 슬렌더 10연타, 카메라 줌인.</p></li>
+          <li class="tl"><span class="tl__date mono">2026-12-09</span><span class="tl__ver mono">v1.4.1</span><p class="tl__note">기본 해상도 1920×1080과 해상도 프리셋 5종(F11 전체 화면). 화면 전체에서 형광색을 걷어냈어요.</p></li>
+          <li class="tl"><span class="tl__date mono">2026-12-09</span><span class="tl__ver mono">v1.4.0</span><p class="tl__note">체형 3가지 × 남·여, 6바디와 모션 92종이 정식으로 합쳐졌어요.</p></li>
+        </ol>
+        <template id="tl-row"><li class="tl"><span class="tl__date mono"></span><span class="tl__ver mono"></span><p class="tl__note"></p><a class="tl__link">보고서 보기</a></li></template>
+        <p class="sync-note mono" data-sync>2026-12-10 기준 기록 · 사이트에 연결되면 최신 납품을 자동으로 따라갑니다</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__in">
+      <span class="wordmark">BioForge</span>
+      <span class="footer__names">임정혁 · 우정원 · Co-Founders, BioForge</span>
+    </div>
+  </footer>
+</body>
+</html>
