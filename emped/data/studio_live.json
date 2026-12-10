@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-08T07:34:30+09:00",
+  "generated_at": "2026-12-10T13:20:37+09:00",
   "architecture_model": "모듈형 병렬 스튜디오 (12 Modules · Dynamic Parallel Swarm + 전문 감사관 2종)",
   "qa_summary": {
     "parallel_passed": 30,
@@ -11,62 +11,69 @@
     "bridge_self_test": "PASS"
   },
   "token_ledger_today": {
-    "date": "2026-12-08",
-    "total_tokens": 12113235,
-    "total_display": "12.11M",
+    "date": "2026-12-10",
+    "total_tokens": 25723660,
+    "total_display": "25.72M",
     "budget_cap_tokens": 15000000,
     "budget_cap_display": "15.0M",
-    "budget_status": "OK",
+    "budget_status": "OVER_SOFT_CAP_15M",
     "departments": [
       {
         "name": "총괄디렉터",
-        "total": "6.48M",
-        "total_tokens": 6478220,
-        "share": "53.5%",
-        "share_pct": 53.5,
-        "calls": 313,
-        "primary_model": "gemini-4-carbon-high"
+        "total": "15.26M",
+        "total_tokens": 15260185,
+        "share": "59.3%",
+        "share_pct": 59.3,
+        "calls": 1099,
+        "primary_model": "gemini-4-hydrogen-tiered-xhigh"
       },
       {
         "name": "기타/미분류",
-        "total": "4.61M",
-        "total_tokens": 4614953,
-        "share": "38.1%",
-        "share_pct": 38.1,
-        "calls": 312,
-        "primary_model": "gemini-4-neon-xhigh"
+        "total": "8.19M",
+        "total_tokens": 8189286,
+        "share": "31.8%",
+        "share_pct": 31.8,
+        "calls": 615,
+        "primary_model": "gemini-4-hydrogen-tiered-xhigh"
       },
       {
         "name": "스튜디오 비서",
-        "total": "1.02M",
-        "total_tokens": 1020062,
-        "share": "8.4%",
-        "share_pct": 8.4,
-        "calls": 92,
+        "total": "2.27M",
+        "total_tokens": 2274189,
+        "share": "8.8%",
+        "share_pct": 8.8,
+        "calls": 147,
         "primary_model": "gemini-4-neon-xhigh"
       }
     ],
     "models": [
       {
+        "model": "gemini-4-hydrogen-tiered-xhigh",
+        "total": "22.45M",
+        "total_tokens": 22450442,
+        "share": "87.3%",
+        "share_pct": 87.3
+      },
+      {
         "model": "gemini-4-neon-xhigh",
-        "total": "8.11M",
-        "total_tokens": 8108671,
-        "share": "66.9%",
-        "share_pct": 66.9
+        "total": "1.82M",
+        "total_tokens": 1821691,
+        "share": "7.1%",
+        "share_pct": 7.1
       },
       {
         "model": "gemini-4-carbon-high",
-        "total": "3.45M",
-        "total_tokens": 3454844,
-        "share": "28.5%",
-        "share_pct": 28.5
+        "total": "998.8K",
+        "total_tokens": 998770,
+        "share": "3.9%",
+        "share_pct": 3.9
       },
       {
         "model": "unknown",
-        "total": "549.7K",
-        "total_tokens": 549720,
-        "share": "4.5%",
-        "share_pct": 4.5
+        "total": "452.8K",
+        "total_tokens": 452757,
+        "share": "1.8%",
+        "share_pct": 1.8
       }
     ]
   },
@@ -189,140 +196,140 @@
     ]
   },
   "time_profiler": {
-    "label": "2026-12-08",
-    "active_conversations": 11,
-    "total_active_sec": 21028.0,
-    "total_active_min": 350.5,
-    "excluded_idle_sec": 7089.0,
-    "excluded_idle_min": 118.2,
-    "excluded_idle_events": 8,
+    "label": "2026-12-10",
+    "active_conversations": 20,
+    "total_active_sec": 33354.0,
+    "total_active_min": 555.9,
+    "excluded_idle_sec": 36470.0,
+    "excluded_idle_min": 607.8,
+    "excluded_idle_events": 13,
     "idle_exclusion_rule": "wait_for_event.ps1 · schedule · IsDaemon · >180s LLM gap · >1800s runaway excluded",
     "primary_bottleneck": {
       "overall_category": "LLM 추론",
-      "overall_share_pct": 60.1,
-      "overall_minutes": 210.7,
-      "tool_category": "QA 검증",
-      "tool_share_pct": 15.2,
-      "tool_minutes": 53.4
+      "overall_share_pct": 47.3,
+      "overall_minutes": 263.0,
+      "tool_category": "기타 툴",
+      "tool_share_pct": 28.0,
+      "tool_minutes": 155.4
     },
     "categories": [
       {
         "name": "LLM 추론",
-        "seconds": 12641.0,
-        "minutes": 210.7,
-        "share_pct": 60.1,
-        "calls": 602,
-        "avg_sec": 21.0
+        "seconds": 15780.0,
+        "minutes": 263.0,
+        "share_pct": 47.3,
+        "calls": 1622,
+        "avg_sec": 9.7
       },
       {
         "name": "QA 검증",
-        "seconds": 3206.0,
-        "minutes": 53.4,
-        "share_pct": 15.2,
-        "calls": 92,
-        "avg_sec": 34.8
+        "seconds": 5442.0,
+        "minutes": 90.7,
+        "share_pct": 16.3,
+        "calls": 193,
+        "avg_sec": 28.2
       },
       {
         "name": "3D 렌더·캡처",
-        "seconds": 672.0,
-        "minutes": 11.2,
-        "share_pct": 3.2,
-        "calls": 20,
-        "avg_sec": 33.6
+        "seconds": 636.0,
+        "minutes": 10.6,
+        "share_pct": 1.9,
+        "calls": 34,
+        "avg_sec": 18.7
       },
       {
         "name": "빌드·배포",
-        "seconds": 2663.0,
-        "minutes": 44.4,
-        "share_pct": 12.7,
-        "calls": 31,
-        "avg_sec": 85.9
+        "seconds": 2172.0,
+        "minutes": 36.2,
+        "share_pct": 6.5,
+        "calls": 46,
+        "avg_sec": 47.2
       },
       {
         "name": "기타 툴",
-        "seconds": 1846.0,
-        "minutes": 30.8,
-        "share_pct": 8.8,
-        "calls": 1183,
-        "avg_sec": 1.6
+        "seconds": 9324.0,
+        "minutes": 155.4,
+        "share_pct": 28.0,
+        "calls": 3938,
+        "avg_sec": 2.4
       }
     ],
     "by_department": [
       {
         "department": "총괄디렉터",
-        "seconds": 11191.0,
-        "minutes": 186.5,
-        "share_pct": 53.2
+        "seconds": 21450.0,
+        "minutes": 357.5,
+        "share_pct": 64.3
       },
       {
         "department": "기타/미분류",
-        "seconds": 7959.0,
-        "minutes": 132.7,
-        "share_pct": 37.8
+        "seconds": 7893.0,
+        "minutes": 131.6,
+        "share_pct": 23.7
       },
       {
         "department": "스튜디오 비서",
-        "seconds": 1878.0,
-        "minutes": 31.3,
-        "share_pct": 8.9
+        "seconds": 4011.0,
+        "minutes": 66.8,
+        "share_pct": 12.0
       }
     ],
     "top_bottlenecks": [
       {
-        "duration_sec": 611.0,
-        "category": "빌드·배포",
-        "department": "총괄디렉터",
-        "conversation_id": "ac7c0d8d",
-        "label": "Build exe+pck, publish v1.3.1 & preview-win64, smoke-boot, and test patc"
+        "duration_sec": 1350.0,
+        "category": "기타 툴",
+        "department": "스튜디오 비서",
+        "conversation_id": "710444c0",
+        "label": "Run Claude Fable 5.2 max-effort Netcode & Combat X-Ray v2.0 forensic mis"
       },
       {
-        "duration_sec": 351.0,
+        "duration_sec": 461.0,
+        "category": "기타 툴",
+        "department": "총괄디렉터",
+        "conversation_id": "eb249ecc",
+        "label": "Run Combat X-Ray Stage 1 and Stage 2 on v200_gate_v2"
+      },
+      {
+        "duration_sec": 417.0,
         "category": "QA 검증",
         "department": "총괄디렉터",
-        "conversation_id": "ac7c0d8d",
-        "label": "Run final 32/32 parallel QA pass for v1.3.1"
+        "conversation_id": "eb249ecc",
+        "label": "Run full 38/38 parallel QA in v1.6.0 worktree"
       },
       {
-        "duration_sec": 315.0,
-        "category": "빌드·배포",
-        "department": "총괄디렉터",
-        "conversation_id": "ac7c0d8d",
-        "label": "Build Windows exe, publish v1.3.0, and smoke-boot Forward+"
+        "duration_sec": 412.0,
+        "category": "QA 검증",
+        "department": "기타/미분류",
+        "conversation_id": "e490d750",
+        "label": "Parallel QA 38-suite run"
       },
       {
-        "duration_sec": 313.0,
+        "duration_sec": 410.0,
         "category": "QA 검증",
         "department": "총괄디렉터",
-        "conversation_id": "ac7c0d8d",
-        "label": "Run full 32-suite parallel QA, room rules, doc guardian, and bridge self"
+        "conversation_id": "eb249ecc",
+        "label": "Run full 38/38 Parallel QA suite"
       },
       {
-        "duration_sec": 312.0,
+        "duration_sec": 408.0,
+        "category": "기타 툴",
+        "department": "총괄디렉터",
+        "conversation_id": "eb249ecc",
+        "label": "Wait for gh-pages build and verify live EDU URLs"
+      },
+      {
+        "duration_sec": 383.0,
         "category": "QA 검증",
         "department": "총괄디렉터",
-        "conversation_id": "ac7c0d8d",
-        "label": "Run full 32-suite parallel QA for v1.3.1"
+        "conversation_id": "eb249ecc",
+        "label": "Run full 38/38 Parallel QA for 07:30 release gate"
       },
       {
-        "duration_sec": 312.0,
+        "duration_sec": 383.0,
         "category": "QA 검증",
         "department": "총괄디렉터",
-        "conversation_id": "ac7c0d8d",
-        "label": "Fix Before/After poster and run full 32/32 parallel QA + gates"
-      },
-      {
-        "duration_sec": 255.0,
-        "category": "3D 렌더·캡처",
-        "department": "총괄디렉터",
-        "conversation_id": "ac7c0d8d",
-        "label": "Run Combat X-Ray and Host-vs-Guest Forward+ capture"
-      },
-      {
-        "duration_sec": 252.0,
-        "category": "QA 검증",
-        "department": "총괄디렉터",
-        "conversation_id": "ac7c0d8d",
-        "label": "Run full 32-suite parallel QA"
+        "conversation_id": "eb249ecc",
+        "label": "Run 39/39 parallel QA suites and check Jungwon file lock"
       }
     ]
   },
@@ -336,17 +343,17 @@
       "branch": "main",
       "status": "active",
       "last_commit": {
-        "sha": "2e26f87",
-        "date": "2026-12-08T06:42:00+09:00",
+        "sha": "45b7cdb",
+        "date": "2026-12-10T13:19:14+09:00",
         "author": "임정혁",
-        "subject": "docs(wiki): sync 2026-12-08 morning EDU (Algo.05 + Design2Code NAACL 2025)"
+        "subject": "v2.0.0: Clean-Slate Prototype Excision & Single-Fighter 6-Body Pure Action"
       },
-      "token_today": "오늘 총합 12.11M (실측 원장)",
+      "token_today": "오늘 총합 25.72M (실측 원장)",
       "token_baseline_1204": "12.52M (구 3분 폴링)",
       "verified_gate": "Token-Diet v2 · wait_for_event.ps1 0토큰 대기 · 12-모듈 탄력 병렬 스웜",
       "actual_work": "고정 4트랙 폐기 → 12개 독립 모듈 탄력 병렬 스웜(W1~W4 동시 투입), 레거시 개인 미러 완전 정리, 0토큰 시간·병목 프로파일러 탑재",
       "owned_scope": [
-        ".agents/rules/emped_studio_director.md",
+        ".agents/rules/herocraft_studio_director.md",
         "docs/DOCS_REGISTRY.md",
         "HANDOFF.md"
       ]
@@ -359,10 +366,10 @@
       "branch": "main",
       "status": "verified",
       "last_commit": {
-        "sha": "56445d9",
-        "date": "2026-12-08T03:09:58+09:00",
+        "sha": "45b7cdb",
+        "date": "2026-12-10T13:19:14+09:00",
         "author": "임정혁",
-        "subject": "refactor(core): v1.3.1 3s launchers, .pck hot-patcher, 6.6k legacy purge, FighterBase/UI modular split & Fast Lane"
+        "subject": "v2.0.0: Clean-Slate Prototype Excision & Single-Fighter 6-Body Pure Action"
       },
       "token_today": "독립 모듈 워커 탄력 투입",
       "token_baseline_1204": "11.50M (1,022 calls)",
@@ -382,10 +389,10 @@
       "branch": "main",
       "status": "verified",
       "last_commit": {
-        "sha": "6234624",
-        "date": "2026-12-06T18:39:56+09:00",
-        "author": "JVNGW0N",
-        "subject": "feat(avatar-v3,shader,combat): [router-touch] 5대 헌법 클린 쿼드 6체형·6헤어·2K 얼굴 5종 전면 재구축 및 전용 셀 셰이더·클린룸 격리 적용"
+        "sha": "45b7cdb",
+        "date": "2026-12-10T13:19:14+09:00",
+        "author": "임정혁",
+        "subject": "v2.0.0: Clean-Slate Prototype Excision & Single-Fighter 6-Body Pure Action"
       },
       "token_today": "독립 모듈 워커 탄력 투입",
       "token_baseline_1204": "7.95M (657 calls)",
@@ -405,10 +412,10 @@
       "branch": "main",
       "status": "verified",
       "last_commit": {
-        "sha": "ab90d19",
-        "date": "2026-12-08T04:42:00+09:00",
+        "sha": "45b7cdb",
+        "date": "2026-12-10T13:19:14+09:00",
         "author": "임정혁",
-        "subject": "feat(ui,studio): v1.3.3 commercial 3D full-screen lobby & anti-whiteout workshop overhaul (0135_P1)"
+        "subject": "v2.0.0: Clean-Slate Prototype Excision & Single-Fighter 6-Body Pure Action"
       },
       "token_today": "독립 모듈 워커 탄력 투입",
       "token_baseline_1204": "6.57M (UI+Net+QA)",
@@ -429,10 +436,10 @@
       "branch": "main",
       "status": "active",
       "last_commit": {
-        "sha": "2e26f87",
-        "date": "2026-12-08T06:42:00+09:00",
+        "sha": "45b7cdb",
+        "date": "2026-12-10T13:19:14+09:00",
         "author": "임정혁",
-        "subject": "docs(wiki): sync 2026-12-08 morning EDU (Algo.05 + Design2Code NAACL 2025)"
+        "subject": "v2.0.0: Clean-Slate Prototype Excision & Single-Fighter 6-Body Pure Action"
       },
       "token_today": "0토큰 프로파일러 + /studio/ 라이브 보드",
       "token_baseline_1204": "3.89M (구 3× EDU)",
@@ -452,10 +459,10 @@
       "branch": "main",
       "status": "verified",
       "last_commit": {
-        "sha": "a7179da",
-        "date": "2026-12-07T23:08:00+09:00",
+        "sha": "45b7cdb",
+        "date": "2026-12-10T13:19:14+09:00",
         "author": "임정혁",
-        "subject": "feat(pve,ui): wire 3-Zone Gauntlet solo/2P co-op, freeze bg combat/SFX on menus, and link Skill Tome tab (v1.2.8)"
+        "subject": "v2.0.0: Clean-Slate Prototype Excision & Single-Fighter 6-Body Pure Action"
       },
       "token_today": "실GPU 5각도 + 접촉 프레임 독립 검수",
       "token_baseline_1204": "3.37M (245 calls)",
@@ -492,64 +499,64 @@
   ],
   "handoff_logs": [
     {
-      "time": "2026-12-08 06:43",
-      "context": "wiki `524a01f` · main `2e26f87` · `gh-pages` `e0f99b4`",
-      "summary": "총괄 v2: `06:30` 정기 아침 EDU/논문(`task-1849`) 완료 — ① **오늘의 한줌:** `Algo.05 · 동적 계획법(DP) · 편집 거리 · 서열 정렬`(`O(3^n)→O(nm)→2행 롤링 O(min(n,m))`, `Needleman-Wunsch`·`Smith-Waterman` `0` 클리핑, 게임 `Z·X·C·V` 콤보 버퍼/100줄 ACI `diff` × 바이오 `CDR` 정렬 코드·자가진단 3문항), ② **AX 논문 브리핑:** `Design2Code` (*NAACL-HLT 2025*, `arXiv:2403.03163v3`, OpenAlex `W4411120254` `390`인용 — `484`실웹+`HARD 80`건, 인간 UI 평가 `Position +0.76`/`Block-Match +0.74` 지배 vs `Text -0.35`, 무제약 `Self-Revision` 퇴보 `Claude 3.5` `75.1→71.9` · BioForge `ui_slop_critic` 1차 문헌 근거), ③ `WIKI_LINT_PASS` (`pages=63, errors=0, warnings=0`) · `QUARTZ4_BUILD_PASS` (`90 HTML`, 원시 `**`/`[[` `0`건) · `DOC_GUARDIAN_PASS` · 라이브 `gh-pages` `e0f99b4` 배포 및 `morning_edu_2026-12-08.json` (`07:30` 납품 동봉 링크) 기록. 당일 누적 토큰 `12.11M / 15.0M OK`."
+      "time": "2026-12-10 10:18",
+      "context": "main `2203beb` (code `227a773`) · `gh-pages` `db6bcfa` · Release **`v1.6.2`** Latest",
+      "summary": "총괄 v3: **긴급 P0 (`2026-12-10_0917` Law 5 3D Y축 정직 히트박스 & 가슴 높이 바운드·저글 캘리브레이션 `v1.6.2`) 완수** — ① `scripts/fighter_base.gd`: `2.75/3.25m` 2D Y원기둥·`eff_hit_origin.y` 상향 순간이동 치트 폐기 → `_get_victim_hurtbox_y_band()` + `_get_clamped_strike_limb_y()` 기반 `>= 0.16m` 실제 3D Y구간 교차 판정(상공 `1.65/2.20m` 헛방 0 HIT, `M_SL 10히트` 공중 콤보 100% 보존), ② `fighter_hit_reaction.gd`·`sd_character_rig.gd`: 바운드 반발 `7.55~7.85` 3단 중력(`~1.05~1.11m`) & `C1/C2/D+C` `+8.2` 로켓 제거 → `0.66m` 마이크로 팝·`0.26×` 호버 + `hit_air` 흉부 3D 정렬(`|fist_y-torso_y|<=0.42m`), ③ `test_v162_vertical_y_hitbox_honesty.gd`(3/3 PASS) 추가 → **`39/39` 병렬 QA(`377s FAILED=0 EXIT=0`)** · Combat X-Ray `99/99`(`198 PNG errors=0`) · `godot_test` `0-diff` · `1.00×` 정속 `v160_ls_bounce_3s.mp4`(`5.8000s 174f err=0.000%`, 실GPU 주먹-흉부 정면 충돌 & `ui_slop_critic` 네온 `0.0%`·백화 `<=0.002%`) · Dual Carbon Auditors 동반 **`APPROVE`**(`P0=0·P1=0`), ④ Windows **`v1.6.2`** 3종(`HeroCraft.pck 229.01MB`/`ZIP 250.94MB` `HTTP 200`) · `gh-pages db6bcfa`(`HTTP 200`) · 텔레그램 & `1.00×` 바운드 클립 발송 완료 (금일 토큰 `15.38M`)."
     },
     {
-      "time": "2026-12-08 04:51",
-      "context": "main `b51cbe8` · `gh-pages` `e646afd`",
-      "summary": "총괄 v2: `0135_P1` (`v1.3.3`) `Skill #4` 탑재 + 상용 3D 풀스크린 로비 & 안티-화이트아웃 아바타 공방 전면 리디자인 완료 — ① 4종 UI/손맛 스킬(`.agents/skills/{game-ui-ux,godot-ui-control,game-feel,godot-action-ui-craft}`) + `shaders/ui_chamfer_plate.gdshader` 동기화, ② `lobby_3d_stage_director.gd`(네이티브 1080p Layer-20 3D 도장 스테이지·노란 고리/SubViewport 감옥 폐지), `mypage_loadout_store.gd`(남/여 스타터 의상 풀세트 자동 착용), `avatar_preview_viewport.gd`/`my_page_panel.gd`(3점 셀 조명 화이트아웃 `0.338%`·단일 버밀리온 액센트), `ui_lobby_controller.gd`/`ui.gd`(5탭 슬림 상단바·좌하단 장착 스트립·우측 3모드 사선 데크+온라인 방코드 드로어·빈 채팅창/유니코드 64건/`\"★ 비틱 상점\"` 전수 제거), ③ `ui_slop_critic --max-whiteout-pct 0.50` **`PASS (FAIL=0, WARN=0)`**(로비 `0.007%`/공방 `0.338%`, 단일 섹터 `1`, 말줄임 `...` 0건 육안 확인), 전체 QA **`32/32 PASS`**, `COFOUNDER_LOCKED_TOUCHED=0`, ④ `deploy_web.ps1` blobless 델타 푸시 개선 후 `Before v1.2.8 vs After v1.3.3` 포스터 + 10.2초 Sound-ON 실조작 영상(`/studio/review/` 최상단 1번 카드) 라이브 배포(`e646afd`, `HTTP 200`, 금지파일 0건) & 텔레그램 완료 알림 발송. 당일 누적 토큰 `11.23M / 15.0M OK`. 0토큰 대기 진입."
+      "time": "2026-12-10 09:26",
+      "context": "main `7376177` (code `40403fd`) · `gh-pages` `a68ca23` · Release **`v1.6.1`** Latest",
+      "summary": "총괄 v3: **긴급 P0 대청소 (`2026-12-10_0838` `v1.6.1`) 완수** — ① **`HeroCraft` 단일 통일:** `project.godot` `config/name=\"HeroCraft\"`, 창 제목 `\"HeroCraft\"`, 로비 좌상단 `▌ HEROCRAFT`, `ui.gd`/`AGENTS.md` 정리(`doc_guardian PASS` `public_files=230`), ② **`.pck` 77.56% 다이어트 & `support/` ZIP:** `export_presets.cfg`에서 `godot_test/*`·`assets/models/outfits/*`·`assets/models/avatar_v4_direct/*` 제외(`godot_test` git `diff=0`) → `HeroCraft.pck` `1,020.63→229.01 MB`, `HeroCraft-win64.zip` `1,020.77→250.93 MB` (최상위 루트 `HeroCraft.exe`+`HeroCraft.pck` 2파일, `support/` 4파일 격리, `--main-pack` 8/8 누락 0, `herocraft_patch_launcher -SelfTest` 5/5 PASS, 구형 `build/` `2.97 GB` 삭제), ③ **루트 `.bat` 2종 & `HeroCraft Studio` UI 대청소:** `HeroCraft_실행.bat`·`HeroCraft_스튜디오.bat` 통합(`7/7 --smoke PASS`), 상단 `\"HeroCraft Studio\"` + 단일 `[초기화]`, 스마트 모션 필터(`C1` 58종/`CCX` 77종/`VC` 27종 + `[전체 모션 보기]` 토글), `[즉시]` 제거 & 한국어 본명(`왼손/오른손/오른발`) + 실GPU `1920×1080` `ui_slop_critic` `0.0%` PASS, ④ **최종 검증 & 배포:** `38/38` 병렬 QA(`374s EXIT=0`) · `bridge 7/7` · Dual Carbon Auditors(`P0=0·P1=0`) 동반 **`APPROVE`** · Public `v1.6.1` 3종(`HTTP=200`) & `gh-pages a68ca23`(`HTTP=200`) · 텔레그램 알림 완료 (`2026-12-10` 토큰 `13.01M / 15.0M OK`, `inbox` 0건 → `wait_for_event.ps1` `0`토큰 대기)."
     },
     {
-      "time": "2026-12-08 04:05",
-      "context": "main `b62dbf3` · `gh-pages` `4c0b191`",
-      "summary": "총괄 v2: `0100_P1` (`v1.3.2`) 모바일 출퇴근 `/studio/review/` 직통 결재 루프 + PIN SHA-256 서명 폴러 + 블로그·카페 당일 자동 재시도 완료 — ① 기본 탭 `⓪ 📱 미결재 인박스` 신설(`build_mobile_inbox_feed.py` `clips=6 wave2=4 blogs=2 cafes=6`, `#01/#05` 제외, true `390px` CDP `scrollWidth=390` 육안 PASS), ② Git 외부 `~/.emped_studio_pin.env` 부트스트랩(`PIN_LEAK_HITS=0`) + `poll_mobile_studio_directives.py` + `wait_for_event.ps1` 60초 무토큰 기상 연동(JS↔Python SHA-256 상호운용 PASS), ③ `publish_naver_blog_daily.py --retry-if-pending`(1일 1회 미연결 텔레그램 알림) & `comment_reply_loop`/`dc_stage0_daily_loop` 재시도·카페 원문 승인 큐 연동, ④ 전수 self-test·`doc_guardian`·`bridge` PASS, `gh-pages` `4c0b191` 라이브 4 URL `HTTP 200`(금지파일 0건), 텔레그램 브리핑 발송(`MSG_ID=32`), 당일 토큰 `8.61M / 15.0M OK`. 직후 `0135_P1` (`v1.3.3`) 연속 착수."
+      "time": "2026-12-10 08:48",
+      "context": "main `ef8c14a` · `gh-pages` `5b75eea` · `.exe/.pck` 무변경",
+      "summary": "총괄 v3: **긴급 P0 (`2026-12-10_0825` \"납품 영상에 배속 좀 빼줘\") `1.00×` 완전 정속 녹화 전면 적용 및 재발송 완료** — ① 비고정 `_step(2)`+`save_png()` I/O 델타 점프 배속 원인 제거 & `AGENTS.md` §3.3 「1.00× 리얼타임 정속 녹화 하드 룰」 박제 + `build_patchnote_reel.py` (`DEFAULT_VOICE_RATE=\"+0%\"` · `edge-tts` 3회 재시도) · `PatchNoteReel3Split.tsx` (`playbackRate={1.0}`) 고정, ② `tools/capture_v160_1x_realtime.gd` (`--write-movie --fixed-fps 30 --disable-vsync`)로 `ls_bounce`/`studio_browser`/`studio_vfx` 3종 클립 각 **`5.8000s (174f, phys_ticks=348, err_pct=0.000%)`** 재촬영 + `ui_slop_critic` 4종(`whiteout=0.0%, neon=0.0%`) 검증, ③ `patchnote_2026-12-10_v160.mp4` (`Hyunsu +0%`, `86.80s`, `28.40MB`, `mean=-20.8dB`, 6/6 키프레임 PASS) 재렌더링 후 `doc_guardian`/`bridge 7/7` · `gh-pages 5b75eea` `Content-Length` 일치 `HTTP=200` · 텔레그램 `sendVideo` 재발송 완료 (`inbox/processed/` 이동 · `wait_for_event.ps1` 대기 복귀)."
     },
     {
-      "time": "",
-      "context": "",
-      "summary": "**2026-12-08 03:28 KST (`private main d5f3839` · `public gh-pages 8fbdddf` · Release `v1.3.1` Latest):** **`0036_P0` 완결 — 새출발 대수술(구형 마케팅 크론 영구 종료 · 3초 동기화/1PC 2인 멀티 런처 · 분리형 `.pck` 핫패치 업데이터 · 레거시 6,595줄 숙청 · `fighter_base.gd`/`ui.gd` 8모듈 해체 · `AGENTS.md` Fast Lane 헌법) & `v1.3.1` 배포 완료** (`JUNGWON_TOUCHED=0`) — ① `task-1851`/`task-1852` 마케팅 크론 영구 종료, ② `실행_최신동기화.bat`(`--smoke` PASS) · `실행_1PC_2인멀티_테스트.bat`(`HEROCRAFT_PROFILE` `user://` 분리, `--smoke` PASS) · `export_presets.cfg` `embed_pck=false` + `herocraft_patch_launcher.ps1`(`-SelfTest` & 라이브 `-DryRun UP_TO_DATE`) + `build_windows.ps1` 3종(`zip`+`.pck`+`release_manifest.json`) HTTP/1.1 업로드, ③ `awakening_onepiece.gd`/`awakening_lol.gd` `6,595줄` 삭제 + `rig_dispatcher.gd` BioForge 오라 폴백(`verify_rig_and_basics` PASS), ④ `fighter_base.gd` `11,687→8,644줄(-26.0%)` 4모듈 + `ui.gd` `9,562→4,734줄(-50.5%)` 4모듈 분리(`static var` 0건), ⑤ `AGENTS.md` Fast Lane(`5~10분`) vs Release Lane + 4-A 헌법 제정(`DOC_GUARDIAN_PASS`), ⑥ **`32/32` 병렬 QA `EXIT=0`** · 룸 룰 `117/117 PASS` · 분리형 `HeroCraft.exe`(`104.21 MB`)+`HeroCraft.pck`(`828.46 MB`) Vulkan `Forward+` 스모크 부팅(`f00000094.png` 육안 PASS) · Public **`v1.3.1`** 3종 발행 · `gh-pages` 제로 유출(`1,686`파일 유출 `0`건) · 텔레그램 발송 완료(당일 토큰 `7.00M / 15.0M OK`). 직후 `inbox/` 대기 중인 `0100_P1`(`v1.3.2`) 즉시 연속 착수."
+      "time": "2026-12-10 08:20",
+      "context": "main `c413f3f` (code `34609a0` 0-drift) · `gh-pages` `ce0b108` · Release **`v1.6.0`**",
+      "summary": "총괄 v3: **`07:30 KST` 정기 아침 납품 데몬 (`task-1328`, `2026-12-10-0730`) 완료** — ① 실GPU `Vulkan Forward+` 스튜디오 3초 클립 2종(`v160_studio_browser_3s.mp4` `586KiB`, `v160_studio_vfx_3s.mp4` `503KiB` + `v160_ls_bounce_3s.mp4` `512KiB`) & **Remotion v2 9:16 3분할 릴스**(`patchnote_2026-12-10_v160.mp4`, `1080×1920`, `85.967s`, `33.46MB`, `Hyunsu +1% 0.52s`, `auto_upload=false`, 6/6 키프레임 말줄임 `0`건) 제작 및 `reels_showcase.json` 정합화, ② 정기 게이트 재검증: `38/38` 병렬 QA(`375s | FAILED=0 | MISSING=0 | EXIT=0`) · `run_combat_xray` 99기술 Stage 1+2(`198 PNG`, `errors=0`, `v160_gate 0-diff`) · 5종 `1080p ui_slop_critic PASS`(`whiteout=0.0%, neon=0.0%`) · `doc_guardian PASS`(`public_files=229`) · `bridge --self-test 7/7 EXIT=0` · 정원 소유권 락 `diff=0` · `[3D-ART-AUDITOR]` & `[COMBAT-PHYSICS-AUDITOR]` 동반 **`APPROVE`**(`P0=0·P1=0`), ③ Windows PC `HeroCraft.exe`(`104.21MB`)+`HeroCraft.pck`(`1020.63MB`, sha256 `2835054083e5...`)+`HeroCraft-win64.zip`(`1020.77MB`)+`release_manifest.json` **`v1.6.0`** 3종 업로드 & `gh-pages ce0b108` 8경로 `HTTP=200` 확인, ④ 공동창업자 Gmail 2인 + Telegram 9:16 `sendVideo`(`message_id=41`) + 토큰 원장(`8.66M / 15.0M OK`, 총괄 `4.75M` · 병렬/감사 `3.88M` · 비서 `27.0K`) + 아침 EDU 2편(`Algo.06` · `OSWorld`) 동봉 발송 완료. `inbox` `0`건 · `wait_for_event.ps1` `0`토큰 대기 유지."
     },
     {
-      "time": "",
-      "context": "",
-      "summary": "**2026-12-08 02:21 KST (`private main 0794675` · `public gh-pages e4b84e5` · Release `v1.3.0` Latest):** **`0022_P0` 완결 — Option A 비공개 레포(`emped-team/emped` PRIVATE) + 공개 포털/릴리즈(`emped-team/emped-team.github.io` PUBLIC `/`+`/emped/` 미러) 무중단 분리 & `Frank Pack 21` Wave 1 대규모 모션 개편 (`v1.3.0`) 완료** — ① Blender 5.3 UE4→`v8.4 DEF-*` 리타게팅 파이프라인(`tools/import_frank_pack.py`)으로 메쉬 `0%` 3번들(`frank_damages` 41 / `frank_fighting_unarmed` 56 / `frank_locomotion_emotes` 24 = 총 `121`클립, `5.76 MB`, `max_xz=0.000000m`, 30손가락 `0.000001 rad`) 구축 및 `motion_library_loader.gd` 마운트, ② `combat_motion_choreographer.gd`·`fighter_base.gd` 2단 지면 바운드·에어스크류·기상·3체형 맨손/글러브·3단 Hold-X 차지·1:1 패링(`FS4_Parry01↔React`)·뚱이 커맨드 잡기(`FS4_Grab01↔React`) 전면 교체(`body_morph_data.gd` 무접촉 50:50:50 보존) + `docs/FRANK_PACK_21_OVERHAUL_PLAN.md` `CANONICAL_MASTER` 등재, ③ **`32/32` 병렬 QA `EXIT=0`** · `verify_room_live_rules` `117/117` · `Combat X-Ray`(`99`기술/`158` PNG, `errors=0`) · Vulkan `Forward+` Host vs Guest `4/4 PASS` · `60fps` Before/After 비교 클립 4종(`frank_w1_ba_*`, 마젠타 `0.0`) `/studio/review/#ws-candidates` 탑재(`1280px`/`390px` 육안 PASS) · `HeroCraft.exe`(`932.8 MB`, Vulkan 부팅 `f00000094.png` 육안 PASS) / `HeroCraft-win64.zip`(`839.83 MB`) Public **`v1.3.0`**(Latest) & `preview-win64` 발행 · `gh-pages` 제로 유출 감사(`1,686`파일 유출 `0`건) · 라이브 `HTTP 200` `5/5` · 텔레그램 알림 발송 완료(당일 토큰 `3.97M / 15.0M OK`). 직후 `inbox/` 대기 중인 `0036_P0`(`v1.3.1`) 즉시 연속 착수."
+      "time": "2026-12-10 06:43",
+      "context": "wiki `c940e9a` · main `a26c9c1` · `gh-pages` `b3ba166`",
+      "summary": "총괄 v3: **`06:30 KST` 정기 아침 EDU/논문 데몬 (`task-1329`) 완료** (`token_ledger` `7.24M < 15.0M OK`, 목요일 전체 목차/용어사전 전면 재편집 금지 준수) — ① **오늘의 한줌:** `Algo.06 · FSM · 행동 트리 · 비동기 이벤트 루프`(`HFSM` 4박자 전투 · 단방향 `DAG` · `0.20s` 1슬롯 선입력 · `Polling O(T/Δt)` vs `Reactor Event Loop O(1)` `0`토큰 대기 · Mermaid 2도표 · Python 코드·자가진단 3문항) 편찬으로 Track 2 `Algo.01–06` 완결, ② **AX 논문 브리핑:** `OSWorld` (*NeurIPS 2024*, `arXiv:2404.07972v2`, OpenAlex `W4415797693` `2,180`회 인용 — `Ubuntu 369 + Windows 43` 과제 · `134` 실행 검증기, 인간 `72.36%` vs `GPT-4 A11y 12.24%` / `Screenshot-Only 2.42%–5.80%` · `Infeasible 83.3%` 오인 실증, BioForge `SceneTree`/`ui_slop_critic` 결합 Mermaid 1도표) 및 불변 원본 `raw/papers/2026-12-10_2024_xie_osworld_computer_agents.json` 적재, ③ `WIKI_LINT_PASS`(`pages=68, errors=0, warnings=0`) · `QUARTZ4_BUILD_PASS`(`95 HTML`, `raw_bold=0`, `raw_wiki=0`) · `DOC_GUARDIAN_PASS`(`public_files=228`) · `gh-pages b3ba166` 3경로 `HTTP=200` · `morning_edu_2026-12-10.json` 기록 (`07:30` 납품 동봉용). `inbox` `0`건 · `wait_for_event.ps1` 0토큰 대기 유지."
     },
     {
-      "time": "",
-      "context": "",
-      "summary": "**2026-12-07 23:20 KST (`main a7179da` · Release `v1.2.8` Latest):** **`2142_P0` 완결 — 3구역 입체 건틀렛(`PVE_GAUNTLET`) 로비·챌린지·대기방(솔로/2인 온라인 협동) 1클릭 UI 진입 배선 + 백그라운드 전투·AI·함정·SFX 완전 동결 & `FOCUS_OUT`/`WM_CLOSE_REQUEST` + `기술서` 버튼 `6. 기술서` 탭 직행 + 영구 재발 방지 규칙 2종(`유저 진입점 증명 게이트`, `wait_for_event.ps1` 직전 인박스 선확인) & `v1.2.8` 배포 완료** (정원님 전담 파일·`assets/models/**` 무접촉 `0%`) — ① `pve_manager.gd`/`main.gd`/`ui.gd` `PveMode.GAUNTLET_3ZONE` 1클릭 진입 3경로(로비·챌린지·대기방 솔로/2P 협동 + 구 `\"grand_line\"`→`\"sky_frontier\"` 빈 6스테이지 그리드 수정 + 2페이즈 붕괴 `g_ev` 동기화), ② `enemy_ai.gd` `ai_menu_paused` + `sfx_helper.gd` `stop_all_active_sfx()`(`_pool`+씬 전투 오디오 전량 정지·지연음 억제) + `main.gd` 오프라인 메뉴 동결·`terminate_offline_match_for_lobby()`·`FOCUS_OUT`/`WM_CLOSE_REQUEST`, ③ 로비·대기방·마이룸 `기술서` → `open_my_page(5)` 직행 & `\"기술서(예정)\"` 전량 제거(실제 장착 기술서 요약 표시), ④ `emped_studio_director.md` 2대 영구 규칙 반영. **`32/32` 병렬 QA `EXIT=0`**(`verify_pve_3zone_gauntlet` `17/17` 편입 · `verify_avatar_gender_split` `111/111` · `test_ui_layout` 66화면 0위반) · 룸 룰 **`117/117 PASS`** · `doc_guardian`/`bridge` PASS · Vulkan `Forward+` 5장 실화면(`v128_proofs/01~05.png`) + `HeroCraft.exe`(`931.27 MB`, `a7179da`, `BOOT_EXIT=0`, `v128_boot/f00000094.png`) 육안 PASS · `HeroCraft-win64.zip`(`838.38 MB`, `GIT_DIRTY=0`) → GitHub Release **`v1.2.8`**(Latest) & `preview-win64` 발행 + 텔레그램 발송(`message_id=29`). 금일 토큰 `30.94M`(`OVER_SOFT_CAP_15M`, `active=737.6m`), 인박스 잔여 0건 확인 후 `wait_for_event.ps1 -TimeoutMin 720` 0토큰 재장전 완료."
+      "time": "2026-12-10 02:12",
+      "context": "main `4094d55` (code `34609a0`) · `gh-pages` `fe1332f` · Release **`v1.6.0`**",
+      "summary": "총괄 v3: **`v1.6.0` 로스트사가식 4단계 수직 바운드·현무암 크레이터 & 올인원 3D 전투 제작 스튜디오(`실행_전투제작_스튜디오.bat`) 격리 워크트리 통합 릴리즈 완료** — ① `[local-path]` 격리 개발(`v1.5.0` 실행 보호): 전방 `reach_pad=0.20m` + 로스트사가 4단계 수직 고바운드(`1.05~1.25m` 찍기→`0.080s` 압축·현무암 크레이터·무광 `#C8BCA8` 흙먼지/파편→`1.5~1.7m` 수직 리바운드 & `C·C·C`/`DC→X` 포획→1회 제한 후 즉시 `DOWNED`), ② `build_frank_ko_catalog.py`(`2,000`종 한글 카탈로그·즉시대모 `371`종·`Frank Pack 21` `1,738`종, `--self-test EXIT=0`) + `retarget_frank_single.py`(Blender 5.3 온디맨드 리타겟→외부 캐시, 카타나 실글브 `68.5KB` PASS) + 1초 직행 3패널 1080p `combat_authoring_studio.tscn`(`#101218`+`#E5392D`, 6체형×3무기×24슬롯+커스텀, 자동 시연/직접 키보드, `0.44/0.56/0.76s` 자동 배속·3D FK 분석, 비형광 8 VFX/6 CC0 SFX, `combat_studio_overrides.json` SSOT 라운드트립 & `user://` 테스트 격리), ③ `--ff-only` `main` 병합(`34609a0`, `godot_test/modular_avatar_assembler/avatar_v4/outfit_manifest/assets/models` `0 diff`) 후 `38/38` 병렬 QA `407s FAILED=0 EXIT=0` · Combat X-Ray `99/99`(`198 PNG`, `errors=0`) · Vulkan Forward+ `1920x1080` 5장 `ui_slop_critic PASS`(`whiteout=0.0%`, `neon=0.0%`) · Dual Carbon Auditors(`P0=0 · P1=0`) 동반 `APPROVE`, ④ `HeroCraft.exe`(`104.21MB`)+`HeroCraft.pck`(`1020.63MB`)+`HeroCraft-win64.zip`(`1020.77MB`)+`release_manifest.json` `v1.6.0` 발행 + `gh-pages` `fe1332f`(`v160_ls_bounce_3s.mp4` `512KiB`) 6종 `HTTP=200` + `doc_guardian`/`bridge 7/7` + Gmail 2인 & Telegram(`message_id=40`) 완료 (`2026-12-10` 토큰 `6.75M / 15.0M OK`, `inbox` 0건 → `wait_for_event.ps1` 0토큰 대기)."
     },
     {
-      "time": "",
-      "context": "",
-      "summary": "**2026-12-07 22:17 KST (`main c799112` · Release `v1.2.7` Latest):** **`2132_P0` 긴급 핫픽스 — 멀티플레이 게스트(방 참가자) 모션 씹힘 5대 원인 완치 & 즉시 `v1.2.7` 배포 완료** (정원님 전담 파일·`assets/models/**` 무접촉 `0%`) — ① `FighterBase._apply_base_net_snapshot(d, preserve_local_attack)` 분기로 33ms 스냅샷의 `sd_rig._prev_attack_id`/블레이드 트레일 강제 리셋 폭격 차단, ② 예측 공격 종료 즉시 `_pred_state_lock_timer=0.0` 해제 + 새 Host `State.ATTACK` 시퀀스(`asq`) 우선 수용 + 꼬리 에코만 억제, ③ 3체형/마이페이지 `Z+C`·`Z+X`·`Z+XC`·`Dash C/X`·`Air C/X` 예측 Host 100% 통일(`pred_*` 더미 `0건`) + `Z+C/X→Z+XC` 순차 승격 + `C·X→V→공중 C·C·X` 점프캔슬·공중 버퍼 체인 + 콤보 중 `C+X` 겹침 가드 오작동 차단, ④ `E`/`Q`/`Z+XC` 전용 `\"ultimate\"` 액션 코드 분리(`RemotePlayerFighter` `try_ultimate_special()` 직결) + `NET_ALOG_MAX_LEN` `4→8`, ⑤ `NetManager`·`to_net_snapshot()` `\"sm\"`(`_special_mode`) 및 `_restore_net_move_dict()` `v8.4` 3체형 모캡 메타 100% 복원. `verify_guest_motion_and_net_sync` **`7/7 PASS`(`GM-07` 66ms RTT `rigResets=0`, `dummyPreds=0`, Host==Guest 100%)** · 전체 **`31/31` 병렬 QA `EXIT=0`** · 라이브 AWS 릴레이 **`14/14 PASS`** · `doc_guardian` PASS · `HeroCraft.exe`(`931.23 MB`, `c799112`, Vulkan 부팅 `f00000094.png` 육안 PASS) / `HeroCraft-win64.zip`(`838.34 MB`, `GIT_DIRTY=0`) 빌드 → GitHub Release **`v1.2.7`**(Latest) & `preview-win64` 발행 + 공동창업자 텔레그램 즉시 다운로드 링크 발송(`message_id=28`). 금일 토큰 `28.37M`(`OVER_SOFT_CAP_15M`, `active=680.7m`), `wait_for_event.ps1 -TimeoutMin 720` 0토큰 재장전 완료."
+      "time": "2026-12-10 00:07",
+      "context": "main `75a7b61` (code `da80354`) · `gh-pages` `d940025` · Release **`v1.5.0`** Latest",
+      "summary": "총괄 v3: **`v1.5.0` 3D 스켈레톤 FK 히트박스 · 13대 실전 플레이 결함 · 6체형 멀티 포즈프리즈 해결 & 1인 실전 멀티 스파링 벤치(`실행_1인_실전멀티_스파링.bat`) Fast-First 릴리즈 완료** — ① Priority #1: 66클립 FK 정합(`kick_x1_heavy`→`left_knee`·전방 콘 `dot>=0.25`) + `online_loadout_sync`/`fighter_net_snapshot` `gnd` & 6체형 리빌드 `0`건 + 13대 조작감/밸런스 수정(`1슬롯 LIW`·`0.60s+이동` 리셋·단독 `V` 1타·`CCC` 비다운 넉백·`1회` 바운드·`14Hz` 백색 점멸) + AWS 릴레이 `960×540` 듀얼창 스파링 벤치(`F8`/`F9`/`F10`)를 `da80354` 푸시 및 텔레그램 즉시 알림(`message_id=39`), ② 최종 코드 수정 후 `37/37` 병렬 QA `407s FAILED=0 EXIT=0` · FK Critic `66/66 PASS` · X-Ray `99/99`(`198 PNG, errors=0`) · `ui_slop_critic` `5/5 PASS`(`whiteout=0.0%`) · Dual Carbon Auditors(`P0=0 · P1=0`) 동반 `APPROVE`, ③ Priority #2(릴스 생략): `doc_guardian PASS`(`public_files=225`) · Release **`v1.5.0`**(`HeroCraft-win64.zip` `1020.58MB` + `HeroCraft.pck` `1019.21MB` + `release_manifest.json`) `HTTP=201` · `gh-pages` `d940025` 4종 `HTTP=200` · `send_delivery_report.py --id 2026-12-09-2355 --no-reels-telegram` Gmail 2인 발송 완료 (`godot_test/avatar_v4/outfit_manifest/assets/models` `0 diff`)."
     },
     {
-      "time": "",
-      "context": "",
-      "summary": "**2026-12-07 20:28 KST (`main 2b329c5` · `gh-pages 206bbef` · Release `v1.2.6-preview-20261207` Latest):** **`2026-12-07 19:30 KST` 정기 납품 (`task-2984` · `v1.2.6`) 완료** — ① `py tools/fetch_review_picks.py` 시사·구매 결재 확인(`OK=1, 구매결재=0`) + `generate_studio_live_data.py` 위키(`130`파일/`25`도판) 미러링 + `shoot_studio.py --changed` **`72/72` `v8.4` 매트릭스 일괄 갱신**(`ALL_3_QUALITY_GATES_PASS`, 마젠타 `0.00000`) + PR #8 의상 3.2초 실전투 클립(`v126_modular_outfits_3s.mp4`, `955KB`, `15` SFX) 신규 촬영 + `87/87` MP4 무결성 통과, ② `0001_P1` 자연 호흡 `Hyunsu(+1%, 0.52s 호흡)` 3분할 릴스 `patchnote_2026-12-07_v126.mp4`(`1080×1920`, `77.93s`, `44.83 MB < 50 MB`, `auto_upload=false`) 6키프레임 말줄임 `0건` 육안 PASS 및 `reels_showcase.json` 최상단 배치, ③ `HeroCraft.exe v1.2.6` (`931.22 MB` / `HeroCraft-win64.zip 838.33 MB`, PR #8 81종 2K PBR 의상 내장, `WIN_SMOKE_HEADLESS_EXIT=0`, Vulkan `Forward+` `1280×720` 로비 실부팅 `exe_boot_v126.png` 육안 PASS) + `31/31` 병렬 QA `EXIT=0` + `doc_guardian`/`bridge 7/7` PASS, ④ 독립 읽기전용 `[DELIVERY-AUDITOR]` (`aa40478a`) **`APPROVE`** (`P0=0·P1=0·P2=2`, `audit/2026-12-07-1930.json`) 후 GitHub Releases `v1.2.6-preview-20261207`(Latest) & `preview-win64` 발행 및 `gh-pages` (`206bbef`, `MEDIA_FILES=97`, 라이브 4/4 `HTTP 200`) 배포, ⑤ 공동창업자 2인 Gmail SMTP + Telegram `sendVideo`(`message_id=27`, `44.83 MB`, `78s`, `timeout=300s` 보강) 발송 완료. 금일 토큰 `24.54M`(`OVER_SOFT_CAP_15M`, `active=609.6m`), `20:00` 경량 마케팅 크론은 15M 상한으로 자동 일시정지, `wait_for_event.ps1 -TimeoutMin 720` 0토큰 재장전 완료."
+      "time": "2026-12-09 18:28",
+      "context": "main `6a9e252` (code `952f68d`) · `gh-pages` `d1f444b` · Release **`v1.4.2`** Latest",
+      "summary": "총괄 v3: **`v1.4.2` 공동창업자 플레이테스트 9대 피드백(X 차지 제거 · 2슬롯 FIFO `0.42s` · `1.25x` 배속 · C/X 경직 분리 · MP 보정 리셋 · 6 MP JC/DC · 슬렌더 `10-HIT` · `28°` 망원 줌인 · `0.0014` 극세 아웃라인 & `0.78x` 바디 톤다운) 릴리즈 완료** — ① 코드(`952f68d`) 최종 수정 후 `35/35` 병렬 QA `407s FAILED=0 EXIT=0` (`verify_jungwon_v142_combat_feel` `7/7`·`10-HIT 10/10`) · Combat X-Ray `99/99`(`198 PNG, err=0`) · 실GPU `ui_slop_critic` `7/7` + `DUMMY_IDLE` 04 재촬영 `PASS`(`whiteout=0.0%`, `neon<=0.045%`), ② `[3D-ART-AUDITOR]` & `[COMBAT-PHYSICS-AUDITOR]` 동반 `APPROVE`(`P0=0 · P1=0`) · `doc_guardian` `PASS`(`public_files=224`) · `studio_command_bridge --self-test` `7/7`, ③ `HeroCraft.exe`(`104.21MB`)+`HeroCraft.pck`(`1019.16MB`)+`HeroCraft-win64.zip`(`1020.54MB`) Release `v1.4.2` + `gh-pages` `d1f444b` 8종 `HTTP 200` + 82.6s Hyunsu 릴스(`24.70MB`, `6/6` 키프레임 `PASS`, `auto_upload=false`) + Gmail 2인 & Telegram(`message_id=38`) 발송 완료 (`godot_test/assets/models/outfit_manifest` `0 diff`)."
     },
     {
-      "time": "",
-      "context": "",
-      "summary": "**2026-12-07 19:06 KST (`main eec538d` · merge `930bc8c` · `gh-pages 8425a0a` · PR #8 `MERGED`):** **우정원 공동창업자 PR #8 (`jungwon/modular-outfits-wave1-3-36items`, `63cd8ba`, 모듈형 의상 Wave 1~3 `36`종 / `81` `.glb`) 즉시 병합 & 4슬롯 런타임·공방 UI·온라인 2P 동기화 완료** (에셋 `assets/models/**` 무접촉 `0%`) — ① 백업(`backup/2026-12-07-pre-pr8-outfits`) 후 무충돌 병합(`930bc8c`) + `docs/DOCS_REGISTRY.md` `docs/OUTFIT_UI_INTEGRATION_SPEC.md` 등재(`DOC_GUARDIAN_PASS`), ② `modular_avatar_assembler.gd`에 `outfit_manifest.json` SSOT 캐시 로더·`2K PBR 3장` 보존 툰 셰이더(`outline_width=0.0012`, `z_bias=0.0004`, `metallic<=0.35`, `roughness>=0.42`)·`J_Bip_*↔DEF-*` 스킨 리매핑·`OR` 조건 런타임 베이스 피부 컬링(`DEF-spine.001`/`Neck`/`Head`/`Hand`/손가락 30본 보호, `culled 6,780/4,946 tris`)·`hair_policy`(`hide_all`/`flatten_top`) 및 `4`슬롯 장착(`visible_tris 30,699/33,238 <= 45,000` PC 권장 대역 PASS) 구현, ③ `mypage_loadout_store.gd`·`my_page_panel.gd`·`avatar_preview_viewport.gd`·`online_loadout_sync.gd`(Phase C 무상태 유지) 4슬롯 성별 필터링·`M↔F` 자동 안전 리셋 & 공용 유지·공방 2열 카드 UI·온라인 2P 동기화 완료, ④ Vulkan `Forward+` 6체형 라인업(`preview_test.gd`) 및 남·여 의상 장착 공방(`workshop_male_v84.png`·`workshop_female_v84.png`) `read_file` 육안 검수 PASS + 전체 **`31/31` 병렬 QA `EXIT=0`**(`verify_avatar_gender_split 111/0`) + `verify_online_2p_live_relay 14/0` + `bridge 7/7` + `gh-pages 8425a0a` 라이브 HTTP `200` 확인 완료(참고: `bs_14_street_track_sneakers_M_normal.glb` 하이킥 시 1정점 발바닥 늘림은 정원님 Wave 4 에셋 보정 메모 공유). 당일 토큰 `23.29M`(`OVER_SOFT_CAP_15M` · `active=557.3m`), `19:30` 정기 납품(`v1.2.6`) 대기 중 `wait_for_event.ps1 -TimeoutMin 720` 재장전."
+      "time": "2026-12-09 15:28",
+      "context": "main `d600801` (code `c963cfb`) · `gh-pages` `20914ac` · Release **`v1.4.1`** Latest",
+      "summary": "총괄 v3: **`v1.4.1` `1920×1080` 네이티브 · 5종 해상도 프리셋(`1440×1080` 4:3 · `F11`) & 전 구간 탈형광(`0.0%` 네온) 릴리즈 완료** — ① `project.godot` 기본 창 `1920×1080`+자유 리사이징(`canvas_items + expand`), `main.gd`/`ui.gd` `user://emped_settings.cfg` 5종 프리셋(`1920x1080`·`1440x1080`·`1600x900`·`1280x720`·`F11/Alt+Enter` 테두리 없는 전체화면), `test_ui_layout.gd` 88화면 무결점 `PASS`, ② `AGENTS.md` §1 탈형광 헌법 명문화 + `ui_combat_hud.gd` 동적 시안 제거·`combat_hud_polish.gd` ACES 3점 셀 초상화 백화 해결(`0.003%~0.349%`)·`command_guide_builder.gd` 모노크롬 키캡·`arena_builder`/`fighter_base`/`hit_state_vfx_controller` (`glow_enabled=false`, 스파크/록온/루프탑 전면 탈형광), ③ Post-final-edit `34/34` QA `EXIT=0` · `ui_slop_critic` 7/7(`neon=0.0%`)/6스크립트 `PASS` · `[3D-ART-AUDITOR]` & `[COMBAT-PHYSICS-AUDITOR]` 동반 `APPROVE`, ④ `HeroCraft.exe`(`104.21MB`)+`HeroCraft.pck`(`1019.16MB`, `e854147f...`)+`HeroCraft-win64.zip`(`1020.53MB`) `v1.4.1`(`HTTP 201`) + `gh-pages` `20914ac` + 84.2s Hyunsu 릴스(`30.84MB`, `6/6` 키프레임 `PASS`, `auto_upload=false`) + Gmail 2인/Telegram(`message_id=37`) 보고 완료 (`godot_test/assets/models` `0 diff`)."
     },
     {
-      "time": "",
-      "context": "",
-      "summary": "**2026-12-07 18:42 KST (`main 038c4ff` · `gh-pages 1c0677f`):** **`1611_P0` 3체형 맨손 `50:50:50` 수렴·KO 결판율 개선 + `1441_P0` 로비·아바타 공방 `M`/`F`/`UNISEX` 성별 분리 통합 완료** (정원님 전담 에셋 `assets/models/**` 및 기존 QA 테스트 파일 무접촉 `0%`) — ① Option B(정원님 앵커 `c1/x1/ZXC/ZC` 및 프레임 타이밍 100% 보존 + 비앵커 데미지·`HP 83/99/101`·뚱이 후딜/슈아 틈 개방·3체형 PvP HARD AI 페이스·경기별 `seed(match_seed)` 독립 고정) 270경기 토너먼트 수렴: **뚱이 `50.83%` · 평범이 `50.00%` · 날렵이 `49.17%`**(`spread 42.50→1.66%p`, 1:1 상성 `51.7:48.3`·`50.0:50.0`·`50.0:50.0` 전원 `38~62%` 정중앙, `HP KO 78.1% + 장외 4.4% = 82.6%`, `타임아웃 98.5→17.4%`, `최대 콤보 41.1%`, `최대 넉백 15.76m`, `이상치 0건 PASS`) 및 `/studio/review/#ws-balance` Before→After 9행 `PASS` 보드 Chrome `1280px`/CDP `390px`(`sw=390`) 육안 PASS, ② `modular_avatar_assembler`·`mypage_loadout_store`·`my_page_panel`·`avatar_preview_viewport`·`ui` `M`/`F`/`UNISEX` 정규화·`[♂남성|♀여성]` 토글·자동 안전 리셋·프리셋 기억·`UNISEX` 예외·3D `v8.4` 포디움 UX 정돈(`verify_avatar_gender_split 92/0` 31종 QA 정식 편입, Vulkan `Forward+` 남·여 스샷 2장 육안 PASS), ③ 전체 **`31/31` 병렬 QA `EXIT=0`** · **`Combat X-Ray`**(`99기술/166 PNG, errors=0`) · `doc_guardian` · `bridge 7/7` · `86/86` MP4 · 라이브 HTTP 200 검증 완료(정원님 신규 의상 36종 브랜치 `origin/jungwon/modular-outfits-wave1-3-36items` `63cd8ba` 충돌 `0건` 감지 보고). 당일 토큰 `22.70M`(`OVER_SOFT_CAP_15M` · `active=534.6m`), `19:30` 정기 납품 대기 중 `wait_for_event.ps1 -TimeoutMin 720` 재장전."
+      "time": "2026-12-09 14:42",
+      "context": "main `f5a900f` · `gh-pages` `6392f2e` · Release **`v1.4.0`** Latest",
+      "summary": "총괄 v3: **`v1.4.0` 공식 공동창업자 통합(`PR #9` + `PR #10`) 릴리즈 배포 및 납품 완료** — ① `godot_test/` `0 diff` 단방향 마운트 + 남녀 6체형(`슬렌더/보통/헤비`) · `3체형×4특성` 배타 격리 매트릭스 · `frame_data.json` 92모션 + 4대 FSM 리팩토링(`b8ffe24`/`f5a900f` 푸시), ② Post-final-edit `34/34` QA `EXIT=0` + Combat X-Ray R3 `99/99, 198 PNG PASS` + `[3D-ART-AUDITOR]` & `[COMBAT-PHYSICS-AUDITOR]` `APPROVE`, ③ `HeroCraft.exe`(`104.21MB`)+`HeroCraft.pck`(`1019.15MB`, `42182ac5d277`)+`HeroCraft-win64.zip`(`1020.52MB`) Public `v1.4.0` 업로드(`HTTP 201`) + `gh-pages` `6392f2e` 라이브(`HTTP 200`), ④ Remotion v2 82s 릴스(`auto_upload=false`) + Gmail 2인 + Telegram(`message_id=36`) 납품 후 `v1.4.1`(`2026-12-09_1328`) 착수."
     },
     {
-      "time": "",
-      "context": "",
-      "summary": "**2026-12-07 15:18 KST (`main 8745abb` · `gh-pages 444b08e`):** **`1437_P0` 공동창업자 통화 합의 4대 과제 + `1512_P0` RFC-008 보스/버프 계약 & 위키 동기화 완료** (정원님 전담 파일 충돌 `0%`) — ① AWS 서울 릴레이(`wss://13-124-111-218.sslip.io`) 2인 실전 E2E `10/10 PASS`(`p50=8.88ms`, `jitter=1.82ms`, 손실 `0.0%`, 재연결 `149.56ms`) + `OnlineLoadoutSync` `v8.4` 양방향 동기화·실전 버그 5건 수정(`verify_online_2p_live_relay 14/0`), ② `v8.4` 3체형 맨손 AI `270`경기 Jolt 토너먼트 실측(`KNOCKBACK_EXPLOSION=0` 최대 `10.87m`, `ONE_TOUCH_DEATH=0` 최대 `24.6% HP`, `WARN` 뚱이 vs 날렵이 `80%` 편향 & `98.5%` 타임아웃) → `site/data/balance_tournament.json` 및 `/studio/review/#ws-balance`(3×3 히트맵 + 오늘 저녁 2인 실전 5단계 원클릭 체크리스트 + 라이브 넷코드 카드, Chrome `1280/390px` 오버플로 `0`), ③ 입체 3구역 PVE 스테이지 `StageId.PVE_GAUNTLET`(`pve_gauntlet_stage_builder.gd` · 절벽 다리/결계문 → 2층 움직이는 발판/함정 → 보스 제단/파괴 석주 4기/2페이즈 지형 붕괴 + `CameraRig` 전진 추적 + `pve_manager.gd`/`challenge_campaign_data.gd` 타사 IP `0건` 완전 정화 + `RFC-008` 아틀라스·이클립스·전술 버프 6종·Tripo `.glb` 1줄 슬롯 결합, Vulkan 3구역 스틸·`2.82MB` MP4 육안 PASS, `verify_pve_3zone_gauntlet 12/12`), ④ `docs/design/WEAPON_CATEGORY_ARCHITECTURE.md` 작성 & `DOCS_REGISTRY.md` `CANONICAL_MASTER` 등재(`DOC_GUARDIAN_PASS`). `30/30` QA(`verify_wave10 10/0` 포함)·Combat X-Ray(`158 PNG · errors=0`)·`86/86` MP4·라이브 HTTP `200` `5/5`(RFC-008 세컨드 브레인 포함) 통과. 당일 토큰 `16.35M`(`OVER_SOFT_CAP_15M` → `15:00` 자율 크론 안전 스킵, `19:30` 정기 납품 대기 중 `wait_for_event.ps1 -TimeoutMin 720` 재장전)."
+      "time": "2026-12-09 10:04",
+      "context": "main `a39e2b0` (유지) · PR #9 `feat/combat-fsm-4pillars` · PR #10 `jungwon/godot4-motion-pipeline-92clips` `e006c5a`",
+      "summary": "총괄 v3: **`wait_for_event.ps1` 정원님 PR #10 도착 감지 및 충돌 검사 완료** — ① 공동창업자 정원님 브랜치 `jungwon/godot4-motion-pipeline-92clips`(`e006c5a`, PR #10: `https://github.com/emped-team/emped/pull/10`) 신규 감지 (`changed_files=335, additions=208,675, deletions=0, mergeable_state=clean`), ② `PR #9`(33개 파일)와의 파일 겹침 **`OVERLAP_COUNT=0`**(`godot_test/`, `tools/motion_pipeline/`, `docs/jungwon/` 독립 배치), ③ 헌법(CEO 병합 지시 없이 임의 `main` 병합/덮어쓰기 금지)에 따라 `main`(`a39e2b0`) 무변경 유지 및 대표님 결정 대기(`wait_for_event.ps1` 재기동)."
     },
     {
-      "time": "",
-      "context": "",
-      "summary": "**2026-12-07 12:39 KST (`main 3cced4c` · `gh-pages ca34ce3` · Release `v1.2.5-preview-20261207` Latest · PR #7 `MERGED`):** **`1147_P0` 우정원 공동창업자 PR #7 (`jungwon/avatar-v84-porcelain-and-combat-motion-qa`, `9644a4f`) 즉시 병합 & `12:30 KST` 특별 납품 (`v1.2.5`) 완료** — ① 백업(`backup/2026-12-07-pre-1230-merge`) 후 병합(`6e1392a`, `tests/verify_signature_combo_trials.gd --theirs`, `project.godot` Vulkan/Web/`physics_jitter_fix=0.5` 보존), `run_qa_parallel.ps1` **30/30 PASS (`FAILED=0`)**, ② `HeroCraft.exe v1.2.5` (`205.04 MB`, 구형 레거시 제거로 `-54%`) / `HeroCraft-win64.zip` (`127.29 MB`, `-49%`) 빌드·Vulkan 실부팅(`exe_boot_v125.png`) 육안 PASS·상세 한글 패치노트 포함 `v1.2.5-preview-20261207`(Latest) & `preview-win64` 발행, ③ `v8.4` 핵심 18종 + `v4_hero_gameplay_3s`/`studio_after_3s` 증분 재촬영(`86/86` MP4 PASS, 마젠타 `0.00000`), ④ `patchnote_2026-12-07_v125.mp4` (`84.73s`, `38.81 MB`, `Hyunsu +1%`, `0.52s` 호흡, `auto_upload=false`) 6키프레임 육안 PASS + Chrome `1280/390px` 확인 + 독립 `[DELIVERY-AUDITOR]` (`e3d3ee13`) **`APPROVE`** (`P0=0·P1=0·P2=2`, `audit/2026-12-07-1230.json`), ⑤ `gh-pages` (`ca34ce3`, 4/4 HTTP 200) 배포 + 공동창업자 2인 Gmail SMTP & Telegram `sendVideo` (`message_id=26`, `38.81 MB`) 발송 완료 (`token_ledger.py` `10.34M / 15.00M OK`). `wait_for_event.ps1 -TimeoutMin 720` 상시 재장전 완료."
+      "time": "2026-12-09 09:53",
+      "context": "main `a39e2b0` (보존) · PR branch `feat/combat-fsm-4pillars` `90dc753` · Pre-release `v1.4.0-pre.jh` (Latest `v1.3.3` 무변경)",
+      "summary": "총괄 v3: **`P0 전투 FSM 4대 리팩토링` PR #9 & 테스트용 Pre-release 분리 납품 완료** (`JUNGWON_TOUCHED=0`) — ① 긴급 지시서(`2026-12-09_0827_URGENT_PR_ONLY_NO_MAIN_NO_RELEASE.md`)에 따라 `main`(`a39e2b0`) 직접 푸시/덮어쓰기 금지 및 `AGENTS.md` §5 Godot 헤드리스 좀비 차단 하드 룰(`--quit-after` / `NotificationTimeoutSeconds`) 반영, ② Host(`FighterBase`)·Guest(`PlayerFighter`) 예측/피격/기상 단일화 + `combat_attack_clock`·`combat_input_buffer`·`combat_combo_controller`(단방향 DAG `X -/-> C`)·`combat_move_schema`([0.769..1.300] 103기술 정렬)·`combat_anim_timeline_mapper`(선형 `lerpf` · `ACTIVE` 블렌드 `0.0`)·`fighter_wakeup_controller` 이원화 완성, ③ 최종 수정 후 `33/33` 병렬 QA `EXIT=0` · `verify_room_live_rules` `117/0` · `verify_combat_refactor_4pillars` `4/4` · `verify_guest_motion_and_net_sync` `7/0` · `run_combat_xray` `99`매(`stage2_pngs=166, errors=0`) · `doc_guardian` · `bridge --self-test` PASS 및 `[COMBAT-PHYSICS-AUDITOR]` **`APPROVE`**, ④ `emped-team/emped` **PR #9** 제출 + `emped-team/emped-team.github.io` **`v1.4.0-pre.jh`** (`HeroCraft-win64.zip` `839.77MB` + `HeroCraft.pck` `828.54MB`) 프리릴리즈 업로드(`v1.3.3 Latest` 유지) 후 `git checkout main` 클린 복귀(`2026-12-09` 토큰 `4.54M / 15.0M OK`). v3 상시 데몬(`06:30` EDU · `07:30/19:30` 납품) 및 `wait_for_event.ps1` 감시 대기."
     }
   ]
 }

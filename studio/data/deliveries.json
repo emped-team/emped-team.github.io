@@ -1,11 +1,31 @@
 {
   "version": 1,
-  "updated": "2026-12-10T10:08:00+09:00",
+  "updated": "2026-12-10T13:15:00+09:00",
   "slots": [
     "07:30",
     "19:30"
   ],
   "deliveries": [
+    {
+      "id": "2026-12-10-1315",
+      "date": "2026-12-10",
+      "slot": "13:15",
+      "status": "pass",
+      "title": "HeroCraft v2.0.0 · 클린 슬레이트 대청소 & 단일 파이터 6체형 순수 액션 완결",
+      "summary": "HeroCraft v2.0.0 클린 슬레이트 개편! (1) 구형 프로토타입 스크립트·셰이더 34종 및 폐기 테스트 14종 제거(scripts/shaders/tests/ 81,435줄 삭제, fighter_base 2,530줄 / sd_character_rig 1,266줄 경량화, 타사 IP 심볼 0건), (2) P0 combat_reach_vfx.gd melee_reach·line_stretch 복구 + Jolt null-space 가드로 X-Ray 99기술(198 PNG errors=0) 및 26/26 병렬 QA(142s FAILED=0) 통과, (3) 1920x1080 Forward+ 4-Shot & 1.00× 5.80s(174f err_pct=0.000%) · ui_slop_critic 6/6 0.0% · Dual Carbon Auditors APPROVE. [토큰 원장] 25.72M (총괄 15.26M · 병렬/감사 8.19M · 비서 2.27M · 활성 555.9m).",
+      "report": "./reports/2026-12-10-1315/",
+      "windows_download_url": "https://github.com/emped-team/emped-team.github.io/releases/download/v2.0.0/HeroCraft-win64.zip",
+      "clip_url": "https://emped-team.github.io/emped/assets/clips/v200_ls_bounce_5s.mp4",
+      "reels_url": "https://emped-team.github.io/emped/assets/reels/patchnote_2026-12-10_v200.mp4",
+      "reels_local_path": "site/assets/reels/patchnote_2026-12-10_v200.mp4",
+      "reels_title": "📦 12/10 HeroCraft v2.0.0 1.00× 리얼타임 정속 패치노트 3분할 릴스 (76.5초 Hyunsu +0% · 프로토타입 적출·6체형·26/26 QA)",
+      "morning_hanjum_title": "Algo.06 · FSM · 행동 트리 · 비동기 이벤트 루프",
+      "morning_hanjum_url": "https://emped-team.github.io/emped/learning/wiki/algorithms/algo06_fsm_behavior_trees_async_loops",
+      "morning_paper_title": "OSWorld · 실세계 OS 멀티모달 에이전트 벤치마크 (NeurIPS 2024, arXiv:2404.07972)",
+      "morning_paper_url": "https://emped-team.github.io/emped/learning/wiki/papers/2024_xie_osworld_computer_agents",
+      "commit": "45b7cdb",
+      "auditor": "[3D-ART-AUDITOR & COMBAT-PHYSICS-AUDITOR] DUAL APPROVE (P0=0 · P1=0 · 26/26 병렬 QA 142s EXIT=0 · X-Ray 99/99 198PNG errors=0 · 1.00x 5.80s 정속 실플레이 PASS · ui_slop_critic whiteout=0.0% neon=0.0%)."
+    },
     {
       "id": "2026-12-10-0945",
       "date": "2026-12-10",

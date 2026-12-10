@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-08T04:41:53+09:00",
+  "generated_at": "2026-12-10T13:20:37+09:00",
   "repo": "emped-team/emped",
   "split_threshold_lines": 3500,
   "summary": {
     "domain_count": 12,
-    "total_lines": 102510,
+    "total_lines": 76302,
     "monolith_count": 0,
-    "hybrid_count": 5,
-    "modularized_count": 1,
+    "hybrid_count": 1,
+    "modularized_count": 5,
     "clean_module_count": 6,
-    "extracted_file_count": 17,
+    "extracted_file_count": 27,
     "jungwon_owned_count": 5,
     "parallel_track_count": 7,
     "split_threshold_lines": 3500
@@ -22,69 +22,109 @@
       "name_kr": "전투코어",
       "owner": "전투·물리 모듈군 (Dynamic Swarm · Carbon)",
       "owner_group": "track_a",
-      "qa": "verify_combat · verify_wave10_combat_depth",
-      "status": "HYBRID",
-      "total_lines": 15083,
-      "max_file_lines": 8644,
-      "extracted_count": 7,
+      "qa": "verify_combat_refactor_4pillars · verify_combat_command_strictness · verify_solo_sparring_bench",
+      "status": "MODULARIZED",
+      "total_lines": 14381,
+      "max_file_lines": 2530,
+      "extracted_count": 15,
       "module_dir": "scripts/modules/combat/",
       "files": [
         {
           "path": "scripts/fighter_base.gd",
           "kind": "file",
-          "lines": 8644,
-          "over_threshold": true
+          "lines": 2530,
+          "over_threshold": false
         },
         {
           "path": "scripts/player.gd",
           "kind": "file",
-          "lines": 1866,
+          "lines": 2021,
           "over_threshold": false
         }
       ],
       "extracted_files": [
         {
           "path": "scripts/modules/combat/combat_aim_targeting.gd",
-          "lines": 435,
+          "lines": 404,
+          "over_threshold": false
+        },
+        {
+          "path": "scripts/modules/combat/combat_attack_clock.gd",
+          "lines": 132,
+          "over_threshold": false
+        },
+        {
+          "path": "scripts/modules/combat/combat_combo_controller.gd",
+          "lines": 365,
           "over_threshold": false
         },
         {
           "path": "scripts/modules/combat/combat_hitbox_xray.gd",
-          "lines": 447,
+          "lines": 427,
           "over_threshold": false
         },
         {
-          "path": "scripts/modules/combat/fighter_awakening_status.gd",
-          "lines": 1104,
+          "path": "scripts/modules/combat/combat_input_buffer.gd",
+          "lines": 158,
+          "over_threshold": false
+        },
+        {
+          "path": "scripts/modules/combat/combat_move_schema.gd",
+          "lines": 1288,
+          "over_threshold": false
+        },
+        {
+          "path": "scripts/modules/combat/combat_studio_overrides.gd",
+          "lines": 1088,
+          "over_threshold": false
+        },
+        {
+          "path": "scripts/modules/combat/fighter_attack_runtime.gd",
+          "lines": 2106,
           "over_threshold": false
         },
         {
           "path": "scripts/modules/combat/fighter_defense_system.gd",
-          "lines": 560,
+          "lines": 556,
           "over_threshold": false
         },
         {
           "path": "scripts/modules/combat/fighter_emote_controller.gd",
-          "lines": 185,
+          "lines": 77,
           "over_threshold": false
         },
         {
           "path": "scripts/modules/combat/fighter_hit_reaction.gd",
-          "lines": 1380,
+          "lines": 1388,
+          "over_threshold": false
+        },
+        {
+          "path": "scripts/modules/combat/fighter_hitbox_combat.gd",
+          "lines": 481,
           "over_threshold": false
         },
         {
           "path": "scripts/modules/combat/fighter_net_snapshot.gd",
-          "lines": 462,
+          "lines": 427,
+          "over_threshold": false
+        },
+        {
+          "path": "scripts/modules/combat/fighter_status_helper.gd",
+          "lines": 787,
+          "over_threshold": false
+        },
+        {
+          "path": "scripts/modules/combat/fighter_wakeup_controller.gd",
+          "lines": 146,
           "over_threshold": false
         }
       ],
       "last_commit": {
-        "sha": "b62dbf3",
-        "date": "2026-12-08T03:53:15+09:00",
+        "sha": "45b7cdb",
+        "date": "2026-12-10T13:19:14+09:00",
         "author": "임정혁",
-        "subject": "feat(studio,ops): v1.3.2 mobile commute inbox feed, PIN-signed relay poller & blog/cafe auto-retry (0100_P1)",
-        "url": "https://github.com/emped-team/emped/commit/b62dbf3"
+        "subject": "v2.0.0: Clean-Slate Prototype Excision & Single-Fighter 6-Body Pure Action",
+        "url": "https://github.com/emped-team/emped/commit/45b7cdb"
       }
     },
     {
@@ -94,44 +134,32 @@
       "owner": "우정원 · 공동창업자 (v4 우선) + 동적 병렬 스웜",
       "owner_group": "jungwon",
       "qa": "verify_signature_combo_trials · verify_3body_real_input_qa",
-      "status": "MODULARIZED",
-      "total_lines": 2386,
-      "max_file_lines": 1453,
-      "extracted_count": 1,
+      "status": "CLEAN MODULE",
+      "total_lines": 2240,
+      "max_file_lines": 1946,
+      "extracted_count": 0,
       "module_dir": "scripts/modules/moves/",
       "files": [
         {
           "path": "scripts/body_morph_data.gd",
           "kind": "file",
-          "lines": 1453,
+          "lines": 1946,
           "over_threshold": false
         },
         {
           "path": "scripts/jungwon_combo_profile.gd",
           "kind": "file",
-          "lines": 351,
-          "over_threshold": false
-        },
-        {
-          "path": "scripts/skill_registry.gd",
-          "kind": "file",
-          "lines": 306,
+          "lines": 294,
           "over_threshold": false
         }
       ],
-      "extracted_files": [
-        {
-          "path": "scripts/modules/moves/mypage_skill_executor.gd",
-          "lines": 276,
-          "over_threshold": false
-        }
-      ],
+      "extracted_files": [],
       "last_commit": {
-        "sha": "038c4ff",
-        "date": "2026-12-07T18:40:48+09:00",
+        "sha": "45b7cdb",
+        "date": "2026-12-10T13:19:14+09:00",
         "author": "임정혁",
-        "subject": "feat(balance,avatar): converge 3-body PVP to 50:50:50 (KO 82.6%) and add M/F/UNISEX avatar workshop split (1441_P0, 1611_P0)",
-        "url": "https://github.com/emped-team/emped/commit/038c4ff"
+        "subject": "v2.0.0: Clean-Slate Prototype Excision & Single-Fighter 6-Body Pure Action",
+        "url": "https://github.com/emped-team/emped/commit/45b7cdb"
       }
     },
     {
@@ -140,39 +168,39 @@
       "name_kr": "피격물리",
       "owner": "전투·물리 모듈군 (Dynamic Swarm · Carbon)",
       "owner_group": "track_a",
-      "qa": "verify_hit_reaction_matrix · verify_balance_metrics",
-      "status": "HYBRID",
-      "total_lines": 7103,
-      "max_file_lines": 3913,
+      "qa": "test_v162_vertical_y_hitbox_honesty · verify_v160_lostsaga_bound_and_combat_studio",
+      "status": "MODULARIZED",
+      "total_lines": 5571,
+      "max_file_lines": 2868,
       "extracted_count": 1,
       "module_dir": "scripts/modules/hit_reaction/",
       "files": [
         {
           "path": "scripts/projectile.gd",
           "kind": "file",
-          "lines": 3913,
-          "over_threshold": true
+          "lines": 2504,
+          "over_threshold": false
         },
         {
           "path": "scripts/vfx_readability/hit_state_vfx_controller.gd",
           "kind": "file",
-          "lines": 2822,
+          "lines": 2868,
           "over_threshold": false
         }
       ],
       "extracted_files": [
         {
           "path": "scripts/modules/hit_reaction/combat_projectile_spawner.gd",
-          "lines": 368,
+          "lines": 199,
           "over_threshold": false
         }
       ],
       "last_commit": {
-        "sha": "1de2b9a",
-        "date": "2026-12-06T13:37:08+09:00",
+        "sha": "45b7cdb",
+        "date": "2026-12-10T13:19:14+09:00",
         "author": "임정혁",
-        "subject": "perf(release): Vulkan default, 79-tex BC7 VRAM opt (-58.5%), heavy-body prewarm (-88%), module hardening & legacy-mirror purge",
-        "url": "https://github.com/emped-team/emped/commit/1de2b9a"
+        "subject": "v2.0.0: Clean-Slate Prototype Excision & Single-Fighter 6-Body Pure Action",
+        "url": "https://github.com/emped-team/emped/commit/45b7cdb"
       }
     },
     {
@@ -181,17 +209,17 @@
       "name_kr": "VFX",
       "owner": "우정원 · 공동창업자 (셀 리본) + 3D·VFX 모듈군",
       "owner_group": "jungwon",
-      "qa": "verify_projectiles · verify_combat",
+      "qa": "verify_combat_fuzzing · verify_performance",
       "status": "HYBRID",
-      "total_lines": 10001,
-      "max_file_lines": 7615,
+      "total_lines": 8307,
+      "max_file_lines": 6292,
       "extracted_count": 2,
       "module_dir": "scripts/modules/vfx/",
       "files": [
         {
           "path": "scripts/vfx_helper.gd",
           "kind": "file",
-          "lines": 7615,
+          "lines": 6292,
           "over_threshold": true
         },
         {
@@ -203,28 +231,28 @@
         {
           "path": "scripts/vfx_quality_flags.gd",
           "kind": "file",
-          "lines": 112,
+          "lines": 108,
           "over_threshold": false
         }
       ],
       "extracted_files": [
         {
           "path": "scripts/modules/vfx/combat_reach_vfx.gd",
-          "lines": 1085,
+          "lines": 915,
           "over_threshold": false
         },
         {
           "path": "scripts/modules/vfx/vfx_rfc006_pilot.gd",
-          "lines": 650,
+          "lines": 453,
           "over_threshold": false
         }
       ],
       "last_commit": {
-        "sha": "809a022",
-        "date": "2026-12-07T01:11:54+09:00",
+        "sha": "45b7cdb",
+        "date": "2026-12-10T13:19:14+09:00",
         "author": "임정혁",
-        "subject": "feat(rfc006+studio+reels): RFC-006 VFX/Motion/3-layer SFX pilot, 78.9s Hyunsu patchnote reel, Delivery Calendar & Procurement Desk, BioForge Intelligence Editorial v4 wiki sync",
-        "url": "https://github.com/emped-team/emped/commit/809a022"
+        "subject": "v2.0.0: Clean-Slate Prototype Excision & Single-Fighter 6-Body Pure Action",
+        "url": "https://github.com/emped-team/emped/commit/45b7cdb"
       }
     },
     {
@@ -235,7 +263,7 @@
       "owner_group": "jungwon",
       "qa": "verify_look_dev · Forward+ 실렌더",
       "status": "CLEAN MODULE",
-      "total_lines": 605,
+      "total_lines": 604,
       "max_file_lines": 323,
       "extracted_count": 0,
       "module_dir": null,
@@ -249,7 +277,7 @@
         {
           "path": "shaders/toon_outline.gdshader",
           "kind": "file",
-          "lines": 134,
+          "lines": 133,
           "over_threshold": false
         },
         {
@@ -261,125 +289,125 @@
       ],
       "extracted_files": [],
       "last_commit": {
-        "sha": "6234624",
-        "date": "2026-12-06T18:39:56+09:00",
-        "author": "JVNGW0N",
-        "subject": "feat(avatar-v3,shader,combat): [router-touch] 5대 헌법 클린 쿼드 6체형·6헤어·2K 얼굴 5종 전면 재구축 및 전용 셀 셰이더·클린룸 격리 적용",
-        "url": "https://github.com/emped-team/emped/commit/6234624"
+        "sha": "45b7cdb",
+        "date": "2026-12-10T13:19:14+09:00",
+        "author": "임정혁",
+        "subject": "v2.0.0: Clean-Slate Prototype Excision & Single-Fighter 6-Body Pure Action",
+        "url": "https://github.com/emped-team/emped/commit/45b7cdb"
       }
     },
     {
       "id": "avatar_rig",
       "index": "06",
       "name_kr": "3D아바타/리그",
-      "owner": "우정원 · 공동창업자 (헤드5·가발8·모션) + 3D 모듈군",
+      "owner": "우정원 · 공동창업자 (6체형·92모션) + 3D 모듈군",
       "owner_group": "jungwon",
-      "qa": "verify_modular_avatar · verify_rig_and_basics",
-      "status": "HYBRID",
-      "total_lines": 15693,
-      "max_file_lines": 6420,
+      "qa": "verify_jungwon_92motions_integration · verify_v150_kinematics_and_playtest_fixes",
+      "status": "MODULARIZED",
+      "total_lines": 3800,
+      "max_file_lines": 1317,
       "extracted_count": 2,
       "module_dir": "scripts/modules/avatar/",
       "files": [
         {
-          "path": "scripts/rig/modular_avatar_assembler.gd",
+          "path": "scripts/rig/motion_library_loader.gd",
           "kind": "file",
-          "lines": 3963,
-          "over_threshold": true
+          "lines": 1317,
+          "over_threshold": false
         },
         {
-          "path": "scripts/rig/combat_motion_choreographer.gd",
+          "path": "scripts/rig/combat_anim_timeline_mapper.gd",
           "kind": "file",
-          "lines": 6420,
-          "over_threshold": true
+          "lines": 60,
+          "over_threshold": false
         },
         {
           "path": "scripts/sd_character_rig.gd",
           "kind": "file",
-          "lines": 4126,
-          "over_threshold": true
+          "lines": 1266,
+          "over_threshold": false
         }
       ],
       "extracted_files": [
         {
           "path": "scripts/modules/avatar/rig_leg_ik_solver.gd",
-          "lines": 521,
+          "lines": 567,
           "over_threshold": false
         },
         {
           "path": "scripts/modules/avatar/shared_weapon_mesh_builder.gd",
-          "lines": 663,
+          "lines": 590,
           "over_threshold": false
         }
       ],
       "last_commit": {
-        "sha": "185f7ba",
-        "date": "2026-12-08T01:55:34+09:00",
+        "sha": "45b7cdb",
+        "date": "2026-12-10T13:19:14+09:00",
         "author": "임정혁",
-        "subject": "feat(motion): Frank Pack 21 Wave 1 overhaul (121 clips, bound/air-screw/3-body/charge/parry/grab) — v1.3.0",
-        "url": "https://github.com/emped-team/emped/commit/185f7ba"
+        "subject": "v2.0.0: Clean-Slate Prototype Excision & Single-Fighter 6-Body Pure Action",
+        "url": "https://github.com/emped-team/emped/commit/45b7cdb"
       }
     },
     {
       "id": "ui_panels",
       "index": "07",
       "name_kr": "UI패널",
-      "owner": "우정원 · 공동창업자 (마이페이지 5탭) + UI·시스템 모듈군",
+      "owner": "우정원 · 공동창업자 (6체형 설정) + UI·시스템 모듈군",
       "owner_group": "jungwon",
       "qa": "test_ui_layout · verify_tutorial_and_ux",
-      "status": "HYBRID",
-      "total_lines": 11484,
-      "max_file_lines": 4744,
+      "status": "MODULARIZED",
+      "total_lines": 9805,
+      "max_file_lines": 3421,
       "extracted_count": 4,
       "module_dir": "scripts/modules/ui_panels/",
       "files": [
         {
           "path": "scripts/ui.gd",
           "kind": "file",
-          "lines": 4744,
-          "over_threshold": true
+          "lines": 3421,
+          "over_threshold": false
         },
         {
           "path": "scripts/ui/my_page_panel.gd",
           "kind": "file",
-          "lines": 2239,
+          "lines": 2082,
           "over_threshold": false
         },
         {
           "path": "scripts/ui/mypage_loadout_store.gd",
           "kind": "file",
-          "lines": 1598,
+          "lines": 1434,
           "over_threshold": false
         }
       ],
       "extracted_files": [
         {
           "path": "scripts/modules/ui_panels/combat_hud_polish.gd",
-          "lines": 1099,
+          "lines": 1075,
           "over_threshold": false
         },
         {
           "path": "scripts/modules/ui_panels/combo_lab_hud_panel.gd",
-          "lines": 734,
+          "lines": 729,
           "over_threshold": false
         },
         {
           "path": "scripts/modules/ui_panels/command_guide_builder.gd",
-          "lines": 596,
+          "lines": 595,
           "over_threshold": false
         },
         {
           "path": "scripts/modules/ui_panels/lobby_3d_stage_director.gd",
-          "lines": 474,
+          "lines": 469,
           "over_threshold": false
         }
       ],
       "last_commit": {
-        "sha": "56445d9",
-        "date": "2026-12-08T03:09:58+09:00",
+        "sha": "45b7cdb",
+        "date": "2026-12-10T13:19:14+09:00",
         "author": "임정혁",
-        "subject": "refactor(core): v1.3.1 3s launchers, .pck hot-patcher, 6.6k legacy purge, FighterBase/UI modular split & Fast Lane",
-        "url": "https://github.com/emped-team/emped/commit/56445d9"
+        "subject": "v2.0.0: Clean-Slate Prototype Excision & Single-Fighter 6-Body Pure Action",
+        "url": "https://github.com/emped-team/emped/commit/45b7cdb"
       }
     },
     {
@@ -390,15 +418,15 @@
       "owner_group": "track_b",
       "qa": "verify_closed_arena · verify_performance",
       "status": "CLEAN MODULE",
-      "total_lines": 2725,
-      "max_file_lines": 2107,
+      "total_lines": 2702,
+      "max_file_lines": 2084,
       "extracted_count": 0,
       "module_dir": null,
       "files": [
         {
           "path": "scripts/arena_builder.gd",
           "kind": "file",
-          "lines": 2107,
+          "lines": 2084,
           "over_threshold": false
         },
         {
@@ -416,11 +444,11 @@
       ],
       "extracted_files": [],
       "last_commit": {
-        "sha": "8b673fe",
-        "date": "2026-12-07T15:13:54+09:00",
+        "sha": "45b7cdb",
+        "date": "2026-12-10T13:19:14+09:00",
         "author": "임정혁",
-        "subject": "feat(co-founders-4tracks): live 2P AWS relay & v8.4 sync, 270-match 3-body AI balance matrix, 3-zone PVE gauntlet & IP purge, weapon category architecture & RFC-008 wiki sync",
-        "url": "https://github.com/emped-team/emped/commit/8b673fe"
+        "subject": "v2.0.0: Clean-Slate Prototype Excision & Single-Fighter 6-Body Pure Action",
+        "url": "https://github.com/emped-team/emped/commit/45b7cdb"
       }
     },
     {
@@ -429,17 +457,17 @@
       "name_kr": "넷코드",
       "owner": "네트워크·룸 모듈군 (Dynamic Swarm)",
       "owner_group": "track_c",
-      "qa": "verify_multiplayer · verify_netcode_latency · verify_room_live_rules (117/0)",
-      "status": "CLEAN MODULE",
-      "total_lines": 4448,
-      "max_file_lines": 3313,
-      "extracted_count": 0,
-      "module_dir": null,
+      "qa": "verify_multiplayer · verify_netcode_latency · verify_room_live_rules · verify_online_2p_live_relay",
+      "status": "MODULARIZED",
+      "total_lines": 4395,
+      "max_file_lines": 1887,
+      "extracted_count": 3,
+      "module_dir": "scripts/modules/net/",
       "files": [
         {
           "path": "scripts/main.gd",
           "kind": "file",
-          "lines": 3313,
+          "lines": 1887,
           "over_threshold": false
         },
         {
@@ -449,60 +477,67 @@
           "over_threshold": false
         }
       ],
-      "extracted_files": [],
+      "extracted_files": [
+        {
+          "path": "scripts/modules/net/online_loadout_sync.gd",
+          "lines": 542,
+          "over_threshold": false
+        },
+        {
+          "path": "scripts/modules/net/solo_sparring_bench.gd",
+          "lines": 774,
+          "over_threshold": false
+        },
+        {
+          "path": "scripts/modules/net/user_profile_paths.gd",
+          "lines": 57,
+          "over_threshold": false
+        }
+      ],
       "last_commit": {
-        "sha": "56445d9",
-        "date": "2026-12-08T03:09:58+09:00",
+        "sha": "45b7cdb",
+        "date": "2026-12-10T13:19:14+09:00",
         "author": "임정혁",
-        "subject": "refactor(core): v1.3.1 3s launchers, .pck hot-patcher, 6.6k legacy purge, FighterBase/UI modular split & Fast Lane",
-        "url": "https://github.com/emped-team/emped/commit/56445d9"
+        "subject": "v2.0.0: Clean-Slate Prototype Excision & Single-Fighter 6-Body Pure Action",
+        "url": "https://github.com/emped-team/emped/commit/45b7cdb"
       }
     },
     {
       "id": "pve_ai",
       "index": "10",
-      "name_kr": "PVE/AI",
-      "owner": "PVE·보스 모듈군 (Dynamic Swarm)",
+      "name_kr": "AI/스파링",
+      "owner": "스파링·스튜디오 모듈군 (Dynamic Swarm)",
       "owner_group": "track_c",
-      "qa": "verify_pve · verify_challenge_mode (18/18)",
+      "qa": "verify_solo_sparring_bench · verify_key_mash_stability",
       "status": "CLEAN MODULE",
-      "total_lines": 6975,
-      "max_file_lines": 2955,
+      "total_lines": 4877,
+      "max_file_lines": 3202,
       "extracted_count": 0,
       "module_dir": null,
       "files": [
         {
-          "path": "scripts/pve_manager.gd",
-          "kind": "file",
-          "lines": 2955,
-          "over_threshold": false
-        },
-        {
           "path": "scripts/enemy_ai.gd",
           "kind": "file",
-          "lines": 2682,
+          "lines": 1675,
           "over_threshold": false
         },
         {
-          "path": "scripts/challenge/challenge_boss_patterns.gd",
-          "kind": "file",
-          "lines": 790,
-          "over_threshold": false
-        },
-        {
-          "path": "scripts/challenge/challenge_campaign_data.gd",
-          "kind": "file",
-          "lines": 548,
+          "path": "scripts/studio/",
+          "kind": "directory",
+          "file_count": 1,
+          "lines": 3202,
+          "max_file_lines": 3202,
+          "largest_file": "combat_authoring_studio.gd",
           "over_threshold": false
         }
       ],
       "extracted_files": [],
       "last_commit": {
-        "sha": "a7179da",
-        "date": "2026-12-07T23:08:00+09:00",
+        "sha": "45b7cdb",
+        "date": "2026-12-10T13:19:14+09:00",
         "author": "임정혁",
-        "subject": "feat(pve,ui): wire 3-Zone Gauntlet solo/2P co-op, freeze bg combat/SFX on menus, and link Skill Tome tab (v1.2.8)",
-        "url": "https://github.com/emped-team/emped/commit/a7179da"
+        "subject": "v2.0.0: Clean-Slate Prototype Excision & Single-Fighter 6-Body Pure Action",
+        "url": "https://github.com/emped-team/emped/commit/45b7cdb"
       }
     },
     {
@@ -511,9 +546,9 @@
       "name_kr": "사운드",
       "owner": "오디오 모듈군 (Dynamic Swarm)",
       "owner_group": "track_c",
-      "qa": "verify_emote_and_bgm",
+      "qa": "verify_audio_bgm",
       "status": "CLEAN MODULE",
-      "total_lines": 2888,
+      "total_lines": 2834,
       "max_file_lines": 1540,
       "extracted_count": 0,
       "module_dir": null,
@@ -527,17 +562,17 @@
         {
           "path": "scripts/sfx_helper.gd",
           "kind": "file",
-          "lines": 1348,
+          "lines": 1294,
           "over_threshold": false
         }
       ],
       "extracted_files": [],
       "last_commit": {
-        "sha": "56445d9",
-        "date": "2026-12-08T03:09:58+09:00",
+        "sha": "45b7cdb",
+        "date": "2026-12-10T13:19:14+09:00",
         "author": "임정혁",
-        "subject": "refactor(core): v1.3.1 3s launchers, .pck hot-patcher, 6.6k legacy purge, FighterBase/UI modular split & Fast Lane",
-        "url": "https://github.com/emped-team/emped/commit/56445d9"
+        "subject": "v2.0.0: Clean-Slate Prototype Excision & Single-Fighter 6-Body Pure Action",
+        "url": "https://github.com/emped-team/emped/commit/45b7cdb"
       }
     },
     {
@@ -548,15 +583,15 @@
       "owner_group": "auditor",
       "qa": "run_qa_parallel · doc_guardian · gd_aci_inspector",
       "status": "CLEAN MODULE",
-      "total_lines": 23119,
-      "max_file_lines": 2639,
+      "total_lines": 16786,
+      "max_file_lines": 1394,
       "extracted_count": 0,
       "module_dir": null,
       "files": [
         {
           "path": "tools/run_qa_parallel.ps1",
           "kind": "file",
-          "lines": 203,
+          "lines": 219,
           "over_threshold": false
         },
         {
@@ -568,26 +603,26 @@
         {
           "path": "tools/doc_guardian.py",
           "kind": "file",
-          "lines": 1234,
+          "lines": 1394,
           "over_threshold": false
         },
         {
           "path": "tests/",
           "kind": "directory",
-          "file_count": 34,
-          "lines": 21286,
-          "max_file_lines": 2639,
-          "largest_file": "verify_combat.gd",
+          "file_count": 27,
+          "lines": 14777,
+          "max_file_lines": 1323,
+          "largest_file": "verify_signature_combo_trials.gd",
           "over_threshold": false
         }
       ],
       "extracted_files": [],
       "last_commit": {
-        "sha": "185f7ba",
-        "date": "2026-12-08T01:55:34+09:00",
+        "sha": "45b7cdb",
+        "date": "2026-12-10T13:19:14+09:00",
         "author": "임정혁",
-        "subject": "feat(motion): Frank Pack 21 Wave 1 overhaul (121 clips, bound/air-screw/3-body/charge/parry/grab) — v1.3.0",
-        "url": "https://github.com/emped-team/emped/commit/185f7ba"
+        "subject": "v2.0.0: Clean-Slate Prototype Excision & Single-Fighter 6-Body Pure Action",
+        "url": "https://github.com/emped-team/emped/commit/45b7cdb"
       }
     }
   ]
