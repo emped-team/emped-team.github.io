@@ -45,13 +45,14 @@
     <div class="container hc-hero">
       <section class="build" aria-labelledby="build-title">
         <h2 id="build-title">최신 빌드</h2>
-        <p class="build__ver"><strong data-build-version>v2.0.1</strong><span class="mono" data-build-date>2026-12-10 납품</span></p>
-        <a class="btn" data-build-download href="https://github.com/emped-team/emped-team.github.io/releases/download/v2.0.1/HeroCraft-win64.zip">Windows용 v2.0.1 내려받기</a>
-        <p class="build__note">ZIP 파일 하나. 설치 없이 압축만 풀면 됩니다.</p>
+        <p class="build__ver"><strong data-build-version>v2.1.0</strong><span class="mono" data-build-date>2026-12-10 납품</span></p>
+        <a class="btn" data-build-download href="https://github.com/emped-team/emped-team.github.io/releases/download/v2.1.0/HeroCraft.exe">HeroCraft.exe 내려받기 (v2.1.0 게임)</a>
+        <a class="btn btn--ghost" data-studio-download href="https://github.com/emped-team/emped-team.github.io/releases/download/v2.1.0/HeroCraft_Studio.exe">HeroCraft_Studio.exe 내려받기 (모션·피격 작업 도구)</a>
+        <p class="build__note">압축 해제 없는 단일 EXE 자동 업데이트 실행기. 실행하면 최신 버전만 자동으로 받아 바로 켜집니다.</p>
         <ol class="steps">
-          <li>내려받은 ZIP의 압축을 풉니다.</li>
-          <li><span class="file">HeroCraft.exe</span>를 실행합니다.</li>
-          <li>게임 안에서 <kbd>Tab</kbd>을 누르면 기술표가 열립니다.</li>
+          <li><span class="file">HeroCraft.exe</span>를 내려받아 바로 더블클릭합니다.</li>
+          <li>최초 1회 자동 설치 후, 다음부터는 바뀐 패치만 자동으로 업데이트됩니다.</li>
+          <li>모션과 피격 동작을 직접 고를 때는 <span class="file">HeroCraft_Studio.exe</span>를 따로 켜서 작업하세요.</li>
         </ol>
       </section>
 
@@ -133,12 +134,12 @@
         <figure class="studio__shot"><img src="../assets/media/v200_studio_browser_5s.jpg" alt="HeroCraft Studio 화면. 모션 목록에서 동작을 고르고 가운데 3D 화면에서 바로 확인합니다." width="960" height="540" loading="lazy"></figure>
         <div class="studio__copy">
           <h2 id="studio-title">HeroCraft Studio</h2>
-          <p>콤보를 직접 짜 보는 제작 도구입니다. 게임과 같은 ZIP 안에 들어 있습니다.</p>
+          <p>본게임과 분리된 전용 3D 모션·피격 작업 도구입니다. 게임은 가볍게 유지하고, 모션과 피격 짝맞춤만 편하게 다듬을 수 있습니다.</p>
           <ol class="steps">
-            <li>게임 로비 상단의 <span class="file">스튜디오</span> 버튼을 누릅니다.</li>
-            <li>한글 이름으로 정리된 모션 2,000종에서 동작을 고릅니다.</li>
-            <li>이펙트 8종과 타격음 6종을 붙여 봅니다.</li>
-            <li>저장하면 본게임에 바로 반영됩니다. 되돌릴 때는 <span class="file">초기화</span> 한 번.</li>
+            <li><span class="file">HeroCraft_Studio.exe</span>를 실행합니다. (공용 엔진을 재사용해 추가 용량이 적습니다)</li>
+            <li>출처 팩 배지(<span class="file">정원 92</span> · <span class="file">Frank 격투</span> · <span class="file">Frank 피격</span> · <span class="file">Mixamo</span>)로 모션 2,000종을 필터링해 고릅니다.</li>
+            <li><span class="file">② 피격 짝맞춤</span> 탭에서 공격마다 지상·공중 피격 모션 41종을 1:1로 연결해 샌드백으로 즉시 확인합니다.</li>
+            <li>저장하면 본게임(<span class="file">HeroCraft.exe</span>)에 바로 반영됩니다. 되돌릴 때는 <span class="file">초기화</span> 한 번.</li>
           </ol>
         </div>
       </div>
@@ -150,7 +151,8 @@
           <h2 id="patch-title">최신 패치 타임라인</h2>
         </div>
         <ol class="timeline" data-timeline>
-          <li class="tl tl--latest"><span class="tl__date mono">2026-12-10</span><span class="tl__ver mono">v2.0.1</span><p class="tl__note">서울 전용 서버 대전과 게스트 끊김·미끄러짐 보정을 적용했어요. 온라인 로비에서 Dedicated 1v1(코드 SEUL) 방으로 바로 1:1 대전을 시작할 수 있어요.</p></li>
+          <li class="tl tl--latest"><span class="tl__date mono">2026-12-10</span><span class="tl__ver mono">v2.1.0</span><p class="tl__note">게임과 HeroCraft Studio를 압축 없는 단일 EXE 자동 업데이트 실행기로 분리했어요. 41종 피격 인과 모션을 본게임에 적용하고, Studio에서 출처 팩 배지와 1:1 공격·피격 짝맞춤을 바로 테스트할 수 있어요.</p></li>
+          <li class="tl"><span class="tl__date mono">2026-12-10</span><span class="tl__ver mono">v2.0.1</span><p class="tl__note">서울 전용 서버 대전과 게스트 끊김·미끄러짐 보정을 적용했어요. 온라인 로비에서 Dedicated 1v1(코드 SEUL) 방으로 바로 1:1 대전을 시작할 수 있어요.</p></li>
           <li class="tl"><span class="tl__date mono">2026-12-10</span><span class="tl__ver mono">v2.0.0</span><p class="tl__note">안 쓰던 옛 시험용 기능을 전부 걷어낸 대청소 버전이에요. 6바디 전투만 남겨 가벼워졌고, 기술 99개 판정 검사도 다시 전부 통과했어요.</p></li>
           <li class="tl"><span class="tl__date mono">2026-12-10</span><span class="tl__ver mono">v1.6.2</span><p class="tl__note">허공을 쳤는데 맞던 판정을 없앴어요. 이제 주먹과 발이 실제로 닿아야 맞고, 바운드된 상대는 가슴 높이에서 받아칠 수 있어요.</p></li>
           <li class="tl"><span class="tl__date mono">2026-12-10</span><span class="tl__ver mono">v1.6.1</span><p class="tl__note">게임 이름을 HeroCraft 하나로 통일하고, 내려받는 용량을 1GB대에서 약 251MB로 줄였어요.</p></li>

@@ -4,6 +4,7 @@
 {
   // Plain-language notes per version. Delivery titles are written for engineers, so they are never shown raw.
   const NOTES = {
+    '2.1.0': '게임과 HeroCraft Studio를 압축 없는 단일 EXE 자동 업데이트 실행기로 분리했어요. 41종 피격 인과 모션을 본게임에 적용하고, Studio에서 출처 팩 배지와 1:1 공격·피격 짝맞춤을 바로 테스트할 수 있어요.',
     '2.0.1': '서울 전용 서버 대전과 게스트 끊김·미끄러짐 보정을 적용했어요. 온라인 로비에서 Dedicated 1v1(코드 SEUL) 방으로 바로 1:1 대전을 시작할 수 있어요.',
     '2.0.0': '안 쓰던 옛 시험용 기능을 전부 걷어낸 대청소 버전이에요. 6바디 전투만 남겨 가벼워졌고, 기술 99개 판정 검사도 다시 전부 통과했어요.',
     '1.6.2': '허공을 쳤는데 맞던 판정을 없앴어요. 이제 주먹과 발이 실제로 닿아야 맞고, 바운드된 상대는 가슴 높이에서 받아칠 수 있어요.',
@@ -20,6 +21,13 @@
 
   // Verified standalone hotfix releases published directly to GitHub Releases ahead of the next scheduled delivery slot.
   const PINNED_RELEASES = [
+    {
+      version: '2.1.0',
+      date: '2026-12-10',
+      url: 'https://github.com/emped-team/emped-team.github.io/releases/download/v2.1.0/HeroCraft.exe',
+      studioUrl: 'https://github.com/emped-team/emped-team.github.io/releases/download/v2.1.0/HeroCraft_Studio.exe',
+      report: '',
+    },
     {
       version: '2.0.1',
       date: '2026-12-10',
@@ -64,7 +72,13 @@
     const latest = builds[0];
     const button = document.querySelector('[data-build-download]');
     button.href = latest.url;
-    button.textContent = `Windows용 v${latest.version} 내려받기`;
+    button.textContent = latest.url.endsWith('.exe')
+      ? `HeroCraft.exe 내려받기 (v${latest.version} 게임)`
+      : `Windows용 v${latest.version} 내려받기`;
+    const studioBtn = document.querySelector('[data-studio-download]');
+    if (studioBtn && latest.studioUrl) {
+      studioBtn.href = latest.studioUrl;
+    }
     document.querySelector('[data-build-version]').textContent = 'v' + latest.version;
     document.querySelector('[data-build-date]').textContent = latest.date + ' 납품';
 
