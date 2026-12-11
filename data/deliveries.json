@@ -12,19 +12,19 @@
       "slot": "13:15",
       "status": "pass",
       "title": "HeroCraft v2.0.0 · 클린 슬레이트 대청소 & 단일 파이터 6체형 순수 액션 완결",
-      "summary": "HeroCraft v2.0.0 클린 슬레이트 개편! (1) 구형 프로토타입 스크립트·셰이더 34종 및 폐기 테스트 14종 제거(scripts/shaders/tests/ 81,435줄 삭제, fighter_base 2,530줄 / sd_character_rig 1,266줄 경량화, 타사 IP 심볼 0건), (2) P0 combat_reach_vfx.gd melee_reach·line_stretch 복구 + Jolt null-space 가드로 X-Ray 99기술(198 PNG errors=0) 및 26/26 병렬 QA(142s FAILED=0) 통과, (3) 1920x1080 Forward+ 4-Shot & 1.00× 5.80s(174f err_pct=0.000%) · ui_slop_critic 6/6 0.0% · Dual Carbon Auditors APPROVE. [토큰 원장] 25.72M (총괄 15.26M · 병렬/감사 8.19M · 비서 2.27M · 활성 555.9m).",
+      "summary": "HeroCraft v2.0.0 클린 슬레이트 개편! (1) 구형 프로토타입 스크립트·셰이더 34종 및 폐기 테스트 14종 제거(내부 영역 81,435줄 삭제, fighter_base 2,530줄 / sd_character_rig 1,266줄 경량화, 타사 IP 심볼 0건), (2) P0 내부 모듈 melee_reach·line_stretch 복구 + Jolt null-space 가드로 X-Ray 99기술(198 PNG errors=0) 및 26/26 병렬 QA(142s FAILED=0) 통과, (3) 1920x1080 Forward+ 4-Shot & 1.00× 5.80s(174f err_pct=0.000%) · ui_slop_critic 6/6 0.0% · Dual Carbon Auditors APPROVE. [토큰 원장] 25.72M (총괄 15.26M · 병렬/감사 8.19M · 비서 2.27M · 활성 555.9m).",
       "report": "./reports/2026-12-10-1315/",
       "windows_download_url": "https://github.com/emped-team/emped-team.github.io/releases/download/v2.0.0/HeroCraft-win64.zip",
       "clip_url": "https://emped-team.github.io/emped/assets/clips/v200_ls_bounce_5s.mp4",
       "reels_url": "https://emped-team.github.io/emped/assets/reels/patchnote_2026-12-10_v200.mp4",
-      "reels_local_path": "site/assets/reels/patchnote_2026-12-10_v200.mp4",
       "reels_title": "📦 12/10 HeroCraft v2.0.0 1.00× 리얼타임 정속 패치노트 3분할 릴스 (76.5초 Hyunsu +0% · 프로토타입 적출·6체형·26/26 QA)",
       "morning_hanjum_title": "Algo.06 · FSM · 행동 트리 · 비동기 이벤트 루프",
       "morning_hanjum_url": "https://emped-team.github.io/emped/learning/wiki/algorithms/algo06_fsm_behavior_trees_async_loops",
       "morning_paper_title": "OSWorld · 실세계 OS 멀티모달 에이전트 벤치마크 (NeurIPS 2024, arXiv:2404.07972)",
       "morning_paper_url": "https://emped-team.github.io/emped/learning/wiki/papers/2024_xie_osworld_computer_agents",
       "commit": "45b7cdb",
-      "auditor": "[3D-ART-AUDITOR & COMBAT-PHYSICS-AUDITOR] DUAL APPROVE (P0=0 · P1=0 · 26/26 병렬 QA 142s EXIT=0 · X-Ray 99/99 198PNG errors=0 · 1.00x 5.80s 정속 실플레이 PASS · ui_slop_critic whiteout=0.0% neon=0.0%)."
+      "auditor": "[3D-ART-AUDITOR & COMBAT-PHYSICS-AUDITOR] DUAL APPROVE (P0=0 · P1=0 · 26/26 병렬 QA 142s EXIT=0 · X-Ray 99/99 198PNG errors=0 · 1.00x 5.80s 정속 실플레이 PASS · ui_slop_critic whiteout=0.0% neon=0.0%).",
+      "has_report": true
     },
     {
       "id": "2026-12-10-0945",
@@ -37,14 +37,14 @@
       "windows_download_url": "https://github.com/emped-team/emped-team.github.io/releases/download/v1.6.2/HeroCraft-win64.zip",
       "clip_url": "https://emped-team.github.io/emped/assets/clips/v160_ls_bounce_3s.mp4",
       "reels_url": "https://emped-team.github.io/emped/assets/reels/patchnote_2026-12-10_v160.mp4",
-      "reels_local_path": "site/assets/reels/patchnote_2026-12-10_v160.mp4",
       "reels_title": "📦 12/10 1.00× 리얼타임 정속 패치노트 3분할 릴스 (v1.6.0 · 86.8초 Hyunsu +0% · v1.6.2 3D Y축 히트박스 호환)",
       "morning_hanjum_title": "Algo.06 · FSM · 행동 트리 · 비동기 이벤트 루프",
       "morning_hanjum_url": "https://emped-team.github.io/emped/learning/wiki/algorithms/algo06_fsm_behavior_trees_async_loops",
       "morning_paper_title": "OSWorld · 실세계 OS 멀티모달 에이전트 벤치마크 (NeurIPS 2024, arXiv:2404.07972)",
       "morning_paper_url": "https://emped-team.github.io/emped/learning/wiki/papers/2024_xie_osworld_computer_agents",
       "commit": "227a773",
-      "auditor": "[3D-ART-AUDITOR & COMBAT-PHYSICS-AUDITOR] DUAL APPROVE (P0=0 · P1=0 · 227a773 · 39/39 병렬 QA 377s EXIT=0 · X-Ray 99/99 198PNG errors=0 · 1.00x 5.80s 정속 바운드-CCC 흉부 정면 충돌 PASS · ui_slop_critic whiteout<=0.002% neon=0.0%)."
+      "auditor": "[3D-ART-AUDITOR & COMBAT-PHYSICS-AUDITOR] DUAL APPROVE (P0=0 · P1=0 · 227a773 · 39/39 병렬 QA 377s EXIT=0 · X-Ray 99/99 198PNG errors=0 · 1.00x 5.80s 정속 바운드-CCC 흉부 정면 충돌 PASS · ui_slop_critic whiteout<=0.002% neon=0.0%).",
+      "has_report": true
     },
     {
       "id": "2026-12-10-0915",
@@ -57,14 +57,14 @@
       "windows_download_url": "https://github.com/emped-team/emped-team.github.io/releases/download/v1.6.1/HeroCraft-win64.zip",
       "clip_url": "https://emped-team.github.io/emped/assets/clips/v160_ls_bounce_3s.mp4",
       "reels_url": "https://emped-team.github.io/emped/assets/reels/patchnote_2026-12-10_v160.mp4",
-      "reels_local_path": "site/assets/reels/patchnote_2026-12-10_v160.mp4",
       "reels_title": "📦 12/10 1.00× 리얼타임 정속 패치노트 3분할 릴스 (v1.6.0 · 86.8초 Hyunsu +0% · v1.6.1 경량 패키지 호환)",
       "morning_hanjum_title": "Algo.06 · FSM · 행동 트리 · 비동기 이벤트 루프",
       "morning_hanjum_url": "https://emped-team.github.io/emped/learning/wiki/algorithms/algo06_fsm_behavior_trees_async_loops",
       "morning_paper_title": "OSWorld · 실세계 OS 멀티모달 에이전트 벤치마크 (NeurIPS 2024, arXiv:2404.07972)",
       "morning_paper_url": "https://emped-team.github.io/emped/learning/wiki/papers/2024_xie_osworld_computer_agents",
       "commit": "40403fd",
-      "auditor": "[3D-ART-AUDITOR & COMBAT-PHYSICS-AUDITOR] DUAL APPROVE (P0=0 · P1=0 · 40403fd · 38/38 병렬 QA 374s EXIT=0 · 229.01MB PCK(-77.6%) / 250.93MB ZIP support/ · ui_slop_critic whiteout=0.0% neon=0.0%)."
+      "auditor": "[3D-ART-AUDITOR & COMBAT-PHYSICS-AUDITOR] DUAL APPROVE (P0=0 · P1=0 · 40403fd · 38/38 병렬 QA 374s EXIT=0 · 229.01MB PCK(-77.6%) / 250.93MB ZIP support/ · ui_slop_critic whiteout=0.0% neon=0.0%).",
+      "has_report": true
     },
     {
       "id": "2026-12-10-0730",
@@ -77,14 +77,14 @@
       "windows_download_url": "https://github.com/emped-team/emped-team.github.io/releases/download/v1.6.0/HeroCraft-win64.zip",
       "clip_url": "https://emped-team.github.io/emped/assets/clips/v160_ls_bounce_3s.mp4",
       "reels_url": "https://emped-team.github.io/emped/assets/reels/patchnote_2026-12-10_v160.mp4",
-      "reels_local_path": "site/assets/reels/patchnote_2026-12-10_v160.mp4",
       "reels_title": "📦 12/10 1.00× 리얼타임 정속 패치노트 3분할 릴스 (v1.6.0 · 86.8초 Hyunsu +0% · 5.8초 정속 3클립 · LS 바운드 + 2천종 3D 스튜디오)",
       "morning_hanjum_title": "Algo.06 · FSM · 행동 트리 · 비동기 이벤트 루프",
       "morning_hanjum_url": "https://emped-team.github.io/emped/learning/wiki/algorithms/algo06_fsm_behavior_trees_async_loops",
       "morning_paper_title": "OSWorld · 실세계 OS 멀티모달 에이전트 벤치마크 (NeurIPS 2024, arXiv:2404.07972)",
       "morning_paper_url": "https://emped-team.github.io/emped/learning/wiki/papers/2024_xie_osworld_computer_agents",
       "commit": "a26c9c1",
-      "auditor": "[3D-ART-AUDITOR & COMBAT-PHYSICS-AUDITOR] DUAL APPROVE (P0=0 · P1=0 · a26c9c1/34609a0 0-drift · 38/38 병렬 QA 375s EXIT=0 · 99/99 X-Ray 198 PNG errors=0 · 1.00x 정속 5.80s 3종 err=0.000% · ui_slop_critic whiteout=0.0% neon=0.0% · 86.80s +0% 릴스 6/6 키프레임 PASS)."
+      "auditor": "[3D-ART-AUDITOR & COMBAT-PHYSICS-AUDITOR] DUAL APPROVE (P0=0 · P1=0 · a26c9c1/34609a0 0-drift · 38/38 병렬 QA 375s EXIT=0 · 99/99 X-Ray 198 PNG errors=0 · 1.00x 정속 5.80s 3종 err=0.000% · ui_slop_critic whiteout=0.0% neon=0.0% · 86.80s +0% 릴스 6/6 키프레임 PASS).",
+      "has_report": true
     },
     {
       "id": "2026-12-10-0151",
@@ -92,14 +92,15 @@
       "slot": "01:51",
       "status": "pass",
       "title": "HeroCraft v1.6.0 PC Native · 로스트사가식 4단계 수직 바운드·암석 크레이터 & 올인원 3D 전투 제작 스튜디오",
-      "summary": "EMPED (HeroCraft) v1.6.0(34609a0) 통합 릴리즈! (1) 전방 reach_pad=0.20m + 로스트사가식 4단계 수직 바운드(1.05~1.25m 찍기→0.080s 압축·현무암 크레이터·#C8BCA8 흙먼지/파편→1.5~1.7m 수직 리바운드 & C·C·C/DC→X 포획→1회 후 즉시 DOWNED), (2) 원클릭 실행_전투제작_스튜디오.bat 3패널 1080p 스튜디오(한글 2,000종 카탈로그·즉시 371종·Blender 5.3 온디맨드 리타겟터·0.44/0.56/0.76s 자동 배속·3D FK 판정·8 VFX/6 SFX & combat_studio_overrides.json 라운드트립), (3) 38/38 병렬 QA(407s FAILED=0) · Combat X-Ray 99/99(198 PNG) · ui_slop_critic 5/5 PASS(whiteout 0.0%/neon 0.0%) · Dual Audit APPROVE. [토큰 원장] 6.31M / 15.0M OK.",
+      "summary": "HeroCraft (HeroCraft) v1.6.0(34609a0) 통합 릴리즈! (1) 전방 reach_pad=0.20m + 로스트사가식 4단계 수직 바운드(1.05~1.25m 찍기→0.080s 압축·현무암 크레이터·#C8BCA8 흙먼지/파편→1.5~1.7m 수직 리바운드 & C·C·C/DC→X 포획→1회 후 즉시 DOWNED), (2) 원클릭 실행_전투제작_스튜디오.bat 3패널 1080p 스튜디오(한글 2,000종 카탈로그·즉시 371종·Blender 5.3 온디맨드 리타겟터·0.44/0.56/0.76s 자동 배속·3D FK 판정·8 VFX/6 SFX & combat_studio_overrides.json 라운드트립), (3) 38/38 병렬 QA(407s FAILED=0) · Combat X-Ray 99/99(198 PNG) · ui_slop_critic 5/5 PASS(whiteout 0.0%/neon 0.0%) · Dual Audit APPROVE. [토큰 원장] 6.31M / 15.0M OK.",
       "report": "./reports/2026-12-10-0151/",
       "windows_download_url": "https://github.com/emped-team/emped-team.github.io/releases/download/v1.6.0/HeroCraft-win64.zip",
       "clip_url": "https://emped-team.github.io/emped/assets/clips/v160_ls_bounce_3s.mp4",
       "reels_url": "https://emped-team.github.io/emped/studio/review/#board-reels",
       "reels_title": "시사실 v2 아카이브 (금일 v1.6.0 야간 패스트트랙: 신규 릴스 렌더 생략 · 3초 바운드 클립 & 전투 제작 스튜디오 직행)",
       "commit": "34609a0",
-      "auditor": "[3D-ART-AUDITOR & COMBAT-PHYSICS-AUDITOR] DUAL APPROVE (P0=0 · P1=0 · 34609a0 · 38/38 병렬 QA 407s EXIT=0 · 99/99 X-Ray 198 PNG PASS · 5/5 ui_slop_critic whiteout=0.0% neon=0.0% · 토큰 6.31M OK)."
+      "auditor": "[3D-ART-AUDITOR & COMBAT-PHYSICS-AUDITOR] DUAL APPROVE (P0=0 · P1=0 · 34609a0 · 38/38 병렬 QA 407s EXIT=0 · 99/99 X-Ray 198 PNG PASS · 5/5 ui_slop_critic whiteout=0.0% neon=0.0% · 토큰 6.31M OK).",
+      "has_report": true
     },
     {
       "id": "2026-12-09-2355",
@@ -107,14 +108,15 @@
       "slot": "23:55",
       "status": "pass",
       "title": "HeroCraft v1.5.0 PC Native · 3D FK 히트박스 · 13대 전투/손맛 패치 · 멀티 포즈프리즈 해결 & 1인 실전 멀티 스파링 벤치",
-      "summary": "EMPED (HeroCraft) v1.5.0(da80354) 긴급 P0 패치! (1) 66클립 3D 스켈레톤 FK 정밀 정합(kick_x1_heavy→left_knee, air_x_heavy/dash_x_heavy/zx_slender 에이펙스 정합, 전방 콘 dot>=0.25 · 뻥범위 제거, FK Critic 66/66 FAIL=0 · X-Ray 99/99 PASS), (2) 6체형 멀티 wig_id=='' 리빌드 0건 & gnd 동기화(GM-08 & GM-07 66ms RTT 100% 패리티) + 무클릭 실행_1인_실전멀티_스파링.bat(960×540 · F8/F9/F10), (3) 1슬롯 선입력·0.60s+이동 초기화·JC 전용 다단공중공격·0.38x 부력·CCC 비다운 스탠딩 넉백(6.4/6.8/7.4)·1회 바운드·헤비 X1 비OTG·14Hz 백색 무적 점멸 + 37/37 병렬 QA(407s FAILED=0) & Dual Audit APPROVE.",
+      "summary": "HeroCraft (HeroCraft) v1.5.0(da80354) 긴급 P0 패치! (1) 66클립 3D 스켈레톤 FK 정밀 정합(kick_x1_heavy→left_knee, air_x_heavy/dash_x_heavy/zx_slender 에이펙스 정합, 전방 콘 dot>=0.25 · 뻥범위 제거, FK Critic 66/66 FAIL=0 · X-Ray 99/99 PASS), (2) 6체형 멀티 wig_id=='' 리빌드 0건 & gnd 동기화(GM-08 & GM-07 66ms RTT 100% 패리티) + 무클릭 실행_1인_실전멀티_스파링.bat(960×540 · F8/F9/F10), (3) 1슬롯 선입력·0.60s+이동 초기화·JC 전용 다단공중공격·0.38x 부력·CCC 비다운 스탠딩 넉백(6.4/6.8/7.4)·1회 바운드·헤비 X1 비OTG·14Hz 백색 무적 점멸 + 37/37 병렬 QA(407s FAILED=0) & Dual Audit APPROVE.",
       "report": "./reports/2026-12-09-2355/",
       "windows_download_url": "https://github.com/emped-team/emped-team.github.io/releases/download/v1.5.0/HeroCraft-win64.zip",
       "clip_url": "https://emped-team.github.io/emped/assets/clips/v150_kinematics_3s.mp4",
       "reels_url": "https://emped-team.github.io/emped/studio/review/#board-reels",
       "reels_title": "시사실 v2 아카이브 (금일 v1.5.0 긴급 패스트트랙: 신규 릴스 렌더 생략 · 3초 클립 & 1인 멀티 벤치 직행)",
       "commit": "da80354",
-      "auditor": "[3D-ART-AUDITOR & COMBAT-PHYSICS-AUDITOR] DUAL APPROVE (P0=0 · P1=0 · da80354 · 37/37 병렬 QA 407s EXIT=0 · 66/66 FK Critic FAIL=0 · 99/99 X-Ray 198PNG PASS · 5/5 ui_slop_critic whiteout=0.0% · 1인 멀티 벤치 smoke EXIT=0)."
+      "auditor": "[3D-ART-AUDITOR & COMBAT-PHYSICS-AUDITOR] DUAL APPROVE (P0=0 · P1=0 · da80354 · 37/37 병렬 QA 407s EXIT=0 · 66/66 FK Critic FAIL=0 · 99/99 X-Ray 198PNG PASS · 5/5 ui_slop_critic whiteout=0.0% · 1인 멀티 벤치 smoke EXIT=0).",
+      "has_report": false
     },
     {
       "id": "2026-12-09-1800",
@@ -127,10 +129,10 @@
       "windows_download_url": "https://github.com/emped-team/emped-team.github.io/releases/latest/download/HeroCraft-win64.zip",
       "clip_url": "https://emped-team.github.io/emped/assets/clips/v142_zoom_combat_3s.mp4",
       "reels_url": "https://emped-team.github.io/emped/assets/reels/patchnote_2026-12-09_v142.mp4",
-      "reels_local_path": "site/assets/reels/patchnote_2026-12-09_v142.mp4",
       "reels_title": "📦 HeroCraft v1.4.2 전투 손맛(차지 제거·2슬롯·1.25배속·슬렌더 10연타) & 28° 줌인 패치노트 3분할 릴스 (82.6초 Hyunsu)",
       "commit": "952f68d",
-      "auditor": "[3D-ART-AUDITOR & COMBAT-PHYSICS-AUDITOR] DUAL APPROVE (P0=0 · P1=0 · 952f68d · 35/35 병렬 QA 407s EXIT=0 · 99/99 X-Ray PASS · 7/7 ui_slop_critic whiteout=0.0% · 82.6s 릴스 24.70MB PASS)."
+      "auditor": "[3D-ART-AUDITOR & COMBAT-PHYSICS-AUDITOR] DUAL APPROVE (P0=0 · P1=0 · 952f68d · 35/35 병렬 QA 407s EXIT=0 · 99/99 X-Ray PASS · 7/7 ui_slop_critic whiteout=0.0% · 82.6s 릴스 24.70MB PASS).",
+      "has_report": false
     },
     {
       "id": "2026-12-09-1510",
@@ -143,10 +145,10 @@
       "windows_download_url": "https://github.com/emped-team/emped-team.github.io/releases/latest/download/HeroCraft-win64.zip",
       "clip_url": "https://emped-team.github.io/emped/assets/clips/v141_1080p_antineon_3s.mp4",
       "reels_url": "https://emped-team.github.io/emped/assets/reels/patchnote_2026-12-09_v141.mp4",
-      "reels_local_path": "site/assets/reels/patchnote_2026-12-09_v141.mp4",
       "reels_title": "📦 HeroCraft v1.4.1 네이티브 1080p · 5종 해상도(1440×1080) & 전 구간 탈형광 패치노트 3분할 릴스 (84.2초 Hyunsu)",
       "commit": "c963cfb",
-      "auditor": "[3D-ART-AUDITOR & COMBAT-PHYSICS-AUDITOR] DUAL APPROVE (P0=0 · P1=0 · c963cfb · 34/34 병렬 QA 421s EXIT=0 · 1920×1080+1440×1080 7/7 ui_slop_critic PASS neon=0.0% · 84.2s 릴스 30.84MB PASS)."
+      "auditor": "[3D-ART-AUDITOR & COMBAT-PHYSICS-AUDITOR] DUAL APPROVE (P0=0 · P1=0 · c963cfb · 34/34 병렬 QA 421s EXIT=0 · 1920×1080+1440×1080 7/7 ui_slop_critic PASS neon=0.0% · 84.2s 릴스 30.84MB PASS).",
+      "has_report": false
     },
     {
       "id": "2026-12-09-1400",
@@ -154,15 +156,15 @@
       "slot": "14:00",
       "status": "pass",
       "title": "HeroCraft v1.4.0 PC Native (공동창업자 정식 통합) · PR #10 정원 6체형 × 92모션 + 3×4 배타적 특성 + PR #9 4대 FSM · Dual Audit APPROVE",
-      "summary": "HeroCraft v1.4.0(b8ffe24) 공식 통합 릴리즈! PR #10 6체형×92모션(godot_test/ 0 diff) · 3체형 배타적 특성(슬렌더=공중추격 / 보통=대시캔슬·바운드 / 헤비=다운 OTG) · PR #9 4대 전투 FSM(KEY_F STARTUP 잠금·GeneralSkeleton 무릎 소켓 정밀 추적) · X-Ray R3 99/99(198 PNG, 0 에러) · 34/34 병렬 QA(421s | FAILED=0) · ui_slop_critic FAIL=0 · [3D-ART-AUDITOR] & [COMBAT-PHYSICS-AUDITOR] 동반 APPROVE · 82.0초 Hyunsu 3분할 릴스(28.52 MB).",
+      "summary": "HeroCraft v1.4.0(b8ffe24) 공식 통합 릴리즈! PR #10 6체형×92모션(내부 영역 0 diff) · 3체형 배타적 특성(슬렌더=공중추격 / 보통=대시캔슬·바운드 / 헤비=다운 OTG) · PR #9 4대 전투 FSM(KEY_F STARTUP 잠금·GeneralSkeleton 무릎 소켓 정밀 추적) · X-Ray R3 99/99(198 PNG, 0 에러) · 34/34 병렬 QA(421s | FAILED=0) · ui_slop_critic FAIL=0 · [3D-ART-AUDITOR] & [COMBAT-PHYSICS-AUDITOR] 동반 APPROVE · 82.0초 Hyunsu 3분할 릴스(28.52 MB).",
       "report": "./reports/2026-12-09-1400/",
       "windows_download_url": "https://github.com/emped-team/emped-team.github.io/releases/latest/download/HeroCraft-win64.zip",
       "clip_url": "https://emped-team.github.io/emped/assets/clips/v140_jungwon_92motions_3s.mp4",
       "reels_url": "https://emped-team.github.io/emped/assets/reels/patchnote_2026-12-09_v140.mp4",
-      "reels_local_path": "site/assets/reels/patchnote_2026-12-09_v140.mp4",
       "reels_title": "📦 HeroCraft v1.4.0 정식 통합 패치노트 3분할 릴스 (82.0초 자연 호흡 Hyunsu · 정원 6체형·92모션 + 3×4 특성 + 4대 FSM)",
       "commit": "b8ffe24",
-      "auditor": "[3D-ART-AUDITOR & COMBAT-PHYSICS-AUDITOR] DUAL APPROVE (P0=0 · P1=0 · b8ffe24 · 34/34 병렬 QA 421s EXIT=0 · X-Ray R3 99/99 198PNG errors=0 · 실GPU 13종 PASS · 82.0s 릴스 28.52MB PASS)."
+      "auditor": "[3D-ART-AUDITOR & COMBAT-PHYSICS-AUDITOR] DUAL APPROVE (P0=0 · P1=0 · b8ffe24 · 34/34 병렬 QA 421s EXIT=0 · X-Ray R3 99/99 198PNG errors=0 · 실GPU 13종 PASS · 82.0s 릴스 28.52MB PASS).",
+      "has_report": false
     },
     {
       "id": "2026-12-08-0730",
@@ -175,14 +177,14 @@
       "windows_download_url": "https://github.com/emped-team/emped-team.github.io/releases/latest/download/HeroCraft-win64.zip",
       "clip_url": "https://emped-team.github.io/emped/assets/clips/v133_lobby_workshop_3s.mp4",
       "reels_url": "https://emped-team.github.io/emped/assets/reels/patchnote_2026-12-08_v133.mp4",
-      "reels_local_path": "site/assets/reels/patchnote_2026-12-08_v133.mp4",
       "reels_title": "📦 12/08 아침 정기 납품 패치노트 3분할 릴스 (v1.3.3 · 81.6초 자연 호흡 Hyunsu · 풀스크린 3D 로비 + Frank 121클립 + .pck 핫패치·모바일 결재)",
       "morning_hanjum_title": "Algo.05 · 동적 계획법(DP) · 편집 거리 · 서열 정렬",
       "morning_hanjum_url": "https://emped-team.github.io/emped/learning/wiki/algorithms/algo05_dp_edit_distance_sequence_alignment",
       "morning_paper_title": "Design2Code · 시각 프론트엔드 코드 생성 벤치마크 (NAACL 2025, arXiv:2403.03163)",
       "morning_paper_url": "https://emped-team.github.io/emped/learning/wiki/papers/2025_si_design2code_frontend",
       "commit": "2e26f87",
-      "auditor": "[DELIVERY-AUDITOR] APPROVE (P0=0·P1=0·P2=3 · v1.3.3 2e26f87 · HeroCraft.pck 868,735,784B SHA256 ea71aecfbef0 실측 일치 · Vulkan 1280x720 풀스크린 3D 도장 로비 부팅 PASS · 81.57s Hyunsu +1% 3분할 릴스 34.04MB auto_upload=false 6/6 키프레임 말줄임 0건 · 아침 EDU 2편 1:1 일치 · PII/타사IP/F1~F4/EMPED단독표기 0건 PASS)."
+      "auditor": "[DELIVERY-AUDITOR] APPROVE (P0=0·P1=0·P2=3 · v1.3.3 2e26f87 · HeroCraft.pck 868,735,784B SHA256 ea71aecfbef0 실측 일치 · Vulkan 1280x720 풀스크린 3D 도장 로비 부팅 PASS · 81.57s Hyunsu +1% 3분할 릴스 34.04MB auto_upload=false 6/6 키프레임 말줄임 0건 · 아침 EDU 2편 1:1 일치 · PII/타사IP/F1~F4/EMPED단독표기 0건 PASS).",
+      "has_report": false
     },
     {
       "id": "2026-12-07-1930",
@@ -190,31 +192,31 @@
       "slot": "19:30",
       "status": "pass",
       "title": "HeroCraft v1.2.6 PC Native · PR #8 모듈형 의상 36종(81 GLB)·남·여 공방 · 3체형 50:50:50 수렴(KO 82.6%) · 입체 3구역 PVE & 서울 2P",
-      "summary": "HeroCraft v1.2.6(eec538d) 19:30 KST 정기 납품! (1) 공동창업자 우정원 PR #8 모듈형 의상 Wave 1~3(36종/81 GLB) 본선 병합 + 4슬롯 2K PBR 툰 셰이더·OR 피부 컬링·남·여 성별 분리 아바타 공방·온라인 2P 동기화(verify_avatar_gender_split 111/111), (2) 맨손 3체형 270경기 승률 50:50:50 정중앙 수렴(뚱이 50.83%·평범이 50.00%·날렵이 49.17%, 격차 1.66%p, KO+장외 82.6%, 타임아웃 17.4%), (3) 입체 3구역 PVE 건틀릿 + RFC-008 기믹 보스 2종·전술 버프 6종 + AWS 서울 2P 8.9ms 실전 검증, (4) 72/72 v8.4 매트릭스 일괄 갱신(87/87 MP4) + 77.9초 자연 호흡 Hyunsu 3분할 릴스(44.83MB). [토큰 원장] 24.38M.",
+      "summary": "HeroCraft v1.2.6(eec538d) 19:30 KST 정기 납품! (1) 공동창업자 우정원 PR #8 모듈형 의상 Wave 1~3(36종/81 GLB) 본선 병합 + 4슬롯 2K PBR 툰 셰이더·OR 피부 컬링·남·여 성별 분리 아바타 공방·온라인 2P 동기화(verify_avatar_gender_split 111/111), (2) 맨손 3체형 270경기 승률 50:50:50 정중앙 수렴(헤비 50.83%·보통 50.00%·슬렌더 49.17%, 격차 1.66%p, KO+장외 82.6%, 타임아웃 17.4%), (3) 입체 3구역 PVE 건틀릿 + RFC-008 기믹 보스 2종·전술 버프 6종 + AWS 서울 2P 8.9ms 실전 검증, (4) 72/72 v8.4 매트릭스 일괄 갱신(87/87 MP4) + 77.9초 자연 호흡 Hyunsu 3분할 릴스(44.83MB). [토큰 원장] 24.38M.",
       "report": "./reports/2026-12-07-1930/",
       "windows_download_url": "https://github.com/emped-team/emped-team.github.io/releases/latest/download/HeroCraft-win64.zip",
       "clip_url": "https://emped-team.github.io/emped/assets/clips/v126_modular_outfits_3s.mp4",
       "reels_url": "https://emped-team.github.io/emped/assets/reels/patchnote_2026-12-07_v126.mp4",
-      "reels_local_path": "site/assets/reels/patchnote_2026-12-07_v126.mp4",
       "reels_title": "📦 12/07 정기 납품 패치노트 3분할 릴스 (v1.2.6 · 77.9초 자연 호흡 Hyunsu · PR #8 의상 36종 + 50:50:50 밸런스 + 3구역 PVE)",
       "commit": "eec538d",
-      "auditor": "[DELIVERY-AUDITOR] APPROVE (P0=0·P1=0·P2=2 · eec538d · HeroCraft.exe 931.22MB/zip 838.33MB 실측 일치·Vulkan 로비 부팅·PR #8 남·여 의상 36종 전투·77.93s Hyunsu v1.2.6 릴스 44.83MB 6/6 키프레임 말줄임 0건·72/72 v8.4·87/87 MP4·PII 0건 PASS)."
+      "auditor": "[DELIVERY-AUDITOR] APPROVE (P0=0·P1=0·P2=2 · eec538d · HeroCraft.exe 931.22MB/zip 838.33MB 실측 일치·Vulkan 로비 부팅·PR #8 남·여 의상 36종 전투·77.93s Hyunsu v1.2.6 릴스 44.83MB 6/6 키프레임 말줄임 0건·72/72 v8.4·87/87 MP4·PII 0건 PASS).",
+      "has_report": false
     },
     {
       "id": "2026-12-07-1230",
       "date": "2026-12-07",
       "slot": "12:30",
       "status": "pass",
-      "title": "HeroCraft v1.2.5 PC Native (특별 납품) · 정원 PR #7 v8.4 도자기 6체형(360° 튜브탑·남캐 입체 근육) · 뚱이 7종·날렵이 8종 실모캡 전면 교체 · 타격 정점·DEF 주먹 보정 · EXE -54%",
-      "summary": "HeroCraft v1.2.5(PR #7 병합 6e1392a) 12:30 KST 특별 납품! (1) v8.4 도자기 6체형 전면 개편(여캐 360° 무절개 3D SOLIDIFY 튜브탑·반바지·맨발 / 남캐 V-테이퍼 입체 근육 쉐입 / 동결 얼굴 5·헤어 6 소켓 1:1 결합 · 구형 레거시 제거로 HeroCraft.exe 445.35MB→205.04MB -54%, zip 127.29MB -49%), (2) 뚱이 7종·날렵이 8종 실모캡 전면 교체(mixamo_overhaul 탑재·구형 팔 오버레이 차단), (3) 4종 킥 타격 정점 1:1 동기화 & v8.4 DEF-* 외적 엄지 주먹 쥠 보정, (4) 30/30 병렬 QA(FAILED=0) + v8.4 핵심 18종·Hero/After 재촬영(86/86 MP4 · 마젠타 0.00000 PASS). [토큰 원장] 10.34M / 15M OK.",
+      "title": "HeroCraft v1.2.5 PC Native (특별 납품) · 정원 PR #7 v8.4 도자기 6체형(360° 튜브탑·남캐 입체 근육) · 헤비 7종·슬렌더 8종 실모캡 전면 교체 · 타격 정점·DEF 주먹 보정 · EXE -54%",
+      "summary": "HeroCraft v1.2.5(PR #7 병합 6e1392a) 12:30 KST 특별 납품! (1) v8.4 도자기 6체형 전면 개편(여캐 360° 무절개 3D SOLIDIFY 튜브탑·반바지·맨발 / 남캐 V-테이퍼 입체 근육 쉐입 / 동결 얼굴 5·헤어 6 소켓 1:1 결합 · 구형 레거시 제거로 HeroCraft.exe 445.35MB→205.04MB -54%, zip 127.29MB -49%), (2) 헤비 7종·슬렌더 8종 실모캡 전면 교체(mixamo_overhaul 탑재·구형 팔 오버레이 차단), (3) 4종 킥 타격 정점 1:1 동기화 & v8.4 DEF-* 외적 엄지 주먹 쥠 보정, (4) 30/30 병렬 QA(FAILED=0) + v8.4 핵심 18종·Hero/After 재촬영(86/86 MP4 · 마젠타 0.00000 PASS). [토큰 원장] 10.34M / 15M OK.",
       "report": "./reports/2026-12-07-1230/",
       "windows_download_url": "https://github.com/emped-team/emped-team.github.io/releases/latest/download/HeroCraft-win64.zip",
       "clip_url": "https://emped-team.github.io/emped/assets/clips/v4_hero_gameplay_3s.mp4",
       "reels_url": "https://emped-team.github.io/emped/assets/reels/patchnote_2026-12-07_v125.mp4",
-      "reels_local_path": "site/assets/reels/patchnote_2026-12-07_v125.mp4",
       "reels_title": "📦 12/07 특별 납품 패치노트 3분할 릴스 (v1.2.5 · 84.7초 자연 호흡 Hyunsu · v8.4 6체형 + 15종 실모캡 대개편)",
       "commit": "6e1392a",
-      "auditor": "[DELIVERY-AUDITOR] APPROVE (P0=0·P1=0·P2=2 · PR #7 v8.4 도자기 6체형·15종 실모캡·EXE 205.04MB -54%·84.73s Hyunsu v1.2.5 릴스 38.81MB·86/86 MP4·PII 0건)."
+      "auditor": "[DELIVERY-AUDITOR] APPROVE (P0=0·P1=0·P2=2 · PR #7 v8.4 도자기 6체형·15종 실모캡·EXE 205.04MB -54%·84.73s Hyunsu v1.2.5 릴스 38.81MB·86/86 MP4·PII 0건).",
+      "has_report": false
     },
     {
       "id": "2026-12-07-0730",
@@ -227,14 +229,14 @@
       "windows_download_url": "https://github.com/emped-team/emped-team.github.io/releases/latest/download/HeroCraft-win64.zip",
       "clip_url": "https://emped-team.github.io/emped/assets/clips/candidates/rfc006_before_vs_after_3s.mp4",
       "reels_url": "https://emped-team.github.io/emped/assets/reels/patchnote_2026-12-07_v124.mp4",
-      "reels_local_path": "site/assets/reels/patchnote_2026-12-07_v124.mp4",
       "reels_title": "📦 12/07 패치노트 3분할 릴스 (v1.2.4 · 78.9초 자연 호흡 Hyunsu · RFC-006 + 납품 캘린더·구매 보드)",
       "morning_hanjum_title": "Algo.04 · AABB · 구(Sphere) · BVH 3D 공간 충돌 판정",
       "morning_hanjum_url": "https://emped-team.github.io/emped/learning/wiki/algorithms/algo04_aabb_sphere_bvh_collision",
       "morning_paper_title": "ICLR 2025 · SWE-bench Multimodal (arXiv:2410.03859)",
       "morning_paper_url": "https://emped-team.github.io/emped/learning/wiki/papers/2025_yang_swebench_multimodal",
       "commit": "951c357",
-      "auditor": "[DELIVERY-AUDITOR] APPROVE (P0=0·P1=0·P2=3 · 커밋 951c357 · HeroCraft.exe Vulkan 부팅 · 78.9s Hyunsu 릴스 & #ws-reels v1.2.4 · 86/86 MP4 · 아바타 v3 포스터 · 캘린더/구매보드 13종 · Morning EDU 53편 · PII 0건)."
+      "auditor": "[DELIVERY-AUDITOR] APPROVE (P0=0·P1=0·P2=3 · 커밋 951c357 · HeroCraft.exe Vulkan 부팅 · 78.9s Hyunsu 릴스 & #ws-reels v1.2.4 · 86/86 MP4 · 아바타 v3 포스터 · 캘린더/구매보드 13종 · Morning EDU 53편 · PII 0건).",
+      "has_report": false
     },
     {
       "id": "2026-12-06-1930",
@@ -242,14 +244,15 @@
       "slot": "19:30",
       "status": "pass",
       "title": "HeroCraft v1.2.2 PC Native · HUD 5대 리뉴얼 · 54종 소리 ON 3체형×무기×커맨드 시사 매트릭스 · CC0 타격음 30종 · Remotion v2 릴스 · 30/30 QA",
-      "summary": "HeroCraft v1.2.2(7848ad7) 정기 납품! Windows PC HeroCraft.exe(405.65MB / zip 207.51MB · Vulkan 기본 + OpenGL3 호환 배치), 인게임 HUD 5대 리뉴얼(실3D 초상화 · 사선 베벨 · Esc 메뉴), /studio/review/ 54종 소리 ON(48kHz AAC) 3체형(날씬이·평범이·뚱띠)×3무기×6커맨드 시사 매트릭스(67/67 무음 MP4 0건), CC0 실녹음 타격음 30종, Combat X-Ray 스킬 1호, Remotion v2 9:16 릴스(auto_upload=false), 공동창업자 동등 표기, 30/30 QA 완료.",
+      "summary": "HeroCraft v1.2.2(7848ad7) 정기 납품! Windows PC HeroCraft.exe(405.65MB / zip 207.51MB · Vulkan 기본 + OpenGL3 호환 배치), 인게임 HUD 5대 리뉴얼(실3D 초상화 · 사선 베벨 · Esc 메뉴), /studio/review/ 54종 소리 ON(48kHz AAC) 3체형(날씬이·보통·뚱띠)×3무기×6커맨드 시사 매트릭스(67/67 무음 MP4 0건), CC0 실녹음 타격음 30종, Combat X-Ray 스킬 1호, Remotion v2 9:16 릴스(auto_upload=false), 공동창업자 동등 표기, 30/30 QA 완료.",
       "report": "./reports/2026-12-06-1930/",
       "windows_download_url": "https://github.com/emped-team/emped-team.github.io/releases/latest/download/HeroCraft-win64.zip",
       "clip_url": "https://emped-team.github.io/emped/assets/clips/v4_hero_gameplay_3s.mp4",
       "reels_url": "https://emped-team.github.io/emped/assets/reels/patchnote_2026-12-06_v123.mp4",
       "reels_title": "📦 12/06 패치노트 3분할 릴스 (v1.2.3 · 정원 아바타 v3 + HUD + 72종 3축 시사실)",
       "commit": "7848ad7",
-      "auditor": "[DELIVERY-AUDITOR] APPROVE (P0=0·P1=0·P2=3 · HeroCraft.exe Vulkan 실부팅 · HUD 1080p · 54종 소리 ON 매트릭스 67/67 AAC · 공동창업자 동등 · Remotion v2 6프레임 · PII 0건)."
+      "auditor": "[DELIVERY-AUDITOR] APPROVE (P0=0·P1=0·P2=3 · HeroCraft.exe Vulkan 실부팅 · HUD 1080p · 54종 소리 ON 매트릭스 67/67 AAC · 공동창업자 동등 · Remotion v2 6프레임 · PII 0건).",
+      "has_report": false
     },
     {
       "id": "2026-12-04-1230",
@@ -263,18 +266,20 @@
       "reels_url": "https://emped-team.github.io/emped/assets/reels/pilot_01_combat_xray_30s.mp4",
       "reels_title": "파일럿 #01 v2 · Combat X-Ray (Remotion 9:16 키네틱 릴스)",
       "commit": "c13f37e",
-      "auditor": "[CARBON-AUDITOR] APPROVE (P0=0·P1=0·P2=0 · HeroCraft.exe/F1~F4 0건/65K/581모캡/8종 Godot & 9종 Python 재검증) + [ART-AUDITOR] 5/5 부문 9/10 APPROVE (여성 v3.1 F1~F4·남성 v3·본선 컷오버·VFX/피격·c13f37e PVE 재캡처)."
+      "auditor": "[CARBON-AUDITOR] APPROVE (P0=0·P1=0·P2=0 · HeroCraft.exe/F1~F4 0건/65K/581모캡/8종 Godot & 9종 Python 재검증) + [ART-AUDITOR] 5/5 부문 9/10 APPROVE (여성 v3.1 F1~F4·남성 v3·본선 컷오버·VFX/피격·c13f37e PVE 재캡처).",
+      "has_report": false
     },
     {
       "id": "2026-12-04-0730",
       "date": "2026-12-04",
       "slot": "07:30",
       "status": "hold",
-      "title": "Mixamo 274클립 실모캡 · 평범이 C-C-C/X-X 완성 · 2클라 >15° 동기화 · IP 대청소 · 31/31 QA (/preview/ 반영)",
+      "title": "Mixamo 274클립 실모캡 · 보통 C-C-C/X-X 완성 · 2클라 >15° 동기화 · IP 대청소 · 31/31 QA (/preview/ 반영)",
       "summary": "Mixamo 274클립 실모캡 리타게팅(가짜 오버라이드 0%), 66ms RTT 2클라 본 회전(75.9°~117.1°), .pck 캐시버스팅, 외부 IP GLB 16종·JUST!·PVE 정화(Wave 3.2 4993c68), AX Pre-Flight Hook 영구 크론, 31/31 QA(P0=0·P2=0) 완료. 본선(/)은 Phase 3 바디 교체까지 HOLD 보호, /preview/ 안전 배포.",
       "report": "./reports/2026-12-04-0730/",
       "commit": "4993c68",
-      "auditor": "Mixamo 실모캡·2클라 동기화·캐시버스팅·IP/JUST 정화·31/31 QA(P0=0·P2=0) 전 항목 통과 및 /preview/ 안전(preview_safe=true). Phase 3 모듈형 아바타 본선 바디 교체 및 여성 v3 룩뎁 마감 전까지 공식 루트(/)는 REJECT(HOLD) 유지."
+      "auditor": "Mixamo 실모캡·2클라 동기화·캐시버스팅·IP/JUST 정화·31/31 QA(P0=0·P2=0) 전 항목 통과 및 /preview/ 안전(preview_safe=true). Phase 3 모듈형 아바타 본선 바디 교체 및 여성 v3 룩뎁 마감 전까지 공식 루트(/)는 REJECT(HOLD) 유지.",
+      "has_report": false
     },
     {
       "id": "2026-12-03-2100",
@@ -285,7 +290,8 @@
       "summary": "19:30 반려 결함(절벽 OTG 차단·캡슐 0·Hex 가드·니킥 0.49m·SVG 95곳 정화·보스 GLB 격리)과 27/27 QA·P0 0건 해소 완료. [ART-AUDITOR] REJECT로 본선(/)은 HOLD 보호하고 공동창업자 /preview/로 분리 배포.",
       "report": "./reports/2026-12-03-2100/",
       "commit": "07b59fe",
-      "auditor": "19:30 반려 결함(절벽 허공 OTG·캡슐·니킥 겹침·SVG 95곳·미승인 보스 GLB 격리·보고서 은폐)과 27/27 QA·보안/PII(P0 0건)는 모두 해소됐으나, [ART-AUDITOR] REJECT(인게임 구형 base_fighter 바디·이모션 왕관 대사 중첩/상점 머리 잘림·파일럿 v2 여성 마네킹 결함)가 남아 본선(/)은 REJECT(HOLD) 유지하되 공동창업자 2015 시나리오 B(/preview/ 공동창업자 테스트 배포)는 안전(preview_safe=true)합니다."
+      "auditor": "19:30 반려 결함(절벽 허공 OTG·캡슐·니킥 겹침·SVG 95곳·미승인 보스 GLB 격리·보고서 은폐)과 27/27 QA·보안/PII(P0 0건)는 모두 해소됐으나, [ART-AUDITOR] REJECT(인게임 구형 base_fighter 바디·이모션 왕관 대사 중첩/상점 머리 잘림·파일럿 v2 여성 마네킹 결함)가 남아 본선(/)은 REJECT(HOLD) 유지하되 공동창업자 2015 시나리오 B(/preview/ 공동창업자 테스트 배포)는 안전(preview_safe=true)합니다.",
+      "has_report": false
     },
     {
       "id": "2026-12-03-1930",
@@ -293,10 +299,11 @@
       "slot": "19:30",
       "status": "hold",
       "title": "BioForge × HeroCraft 리브랜딩 · 서울 8.9ms · 40° 카메라 · 비틱 상점 · 4곡 BGM · 27/27 QA (보류)",
-      "summary": "서울 실서버 8.90ms·27/27 QA·40° 카메라·결계 맵·4곡 BGM·비틱 상점 완료. 단상 허공 OTG·니킥 겹침·[ART-AUDITOR] REJECT·SVG EMPED 잔존(P1 4건)으로 감사관 반려(보류) — 07:30 전수 교정 착수.",
+      "summary": "서울 실서버 8.90ms·27/27 QA·40° 카메라·결계 맵·4곡 BGM·비틱 상점 완료. 단상 허공 OTG·니킥 겹침·[ART-AUDITOR] REJECT·SVG HeroCraft 잔존(P1 4건)으로 감사관 반려(보류) — 07:30 전수 교정 착수.",
       "report": "./reports/2026-12-03-1930/",
       "commit": "6ec1363",
-      "auditor": "서울 8.9ms·27종 QA·12:30 모션 다수는 개선됐으나, 단상 절벽 너머 허공 OTG 적중·[ART-AUDITOR] 전수 REJECT 게이트의 PASS 둔갑·이모션 대사 미표시·교과서 도식 95곳 EMPED 잔존(P1 4건)이 적발되어 반려합니다."
+      "auditor": "서울 8.9ms·27종 QA·12:30 모션 다수는 개선됐으나, 단상 절벽 너머 허공 OTG 적중·[ART-AUDITOR] 전수 REJECT 게이트의 PASS 둔갑·이모션 대사 미표시·교과서 도식 95곳 HeroCraft 잔존(P1 4건)이 적발되어 반려합니다.",
+      "has_report": false
     },
     {
       "id": "2026-12-03-1230",
@@ -307,7 +314,15 @@
       "summary": "3회 납품 캘린더·18종 QA(14병렬) 구축 완료. 모션 부분 시각 검수 결함으로 감사관 반려(보류) — 19:30 집중 수정 착수.",
       "report": "./reports/2026-12-03-1230/",
       "commit": "429769d",
-      "auditor": "18종 QA는 통과했지만 화면에서는 로우 스윕·무릎꿇기·런처 접촉·니킥 간격이 아직 엉성하고, 테스트 일부가 느슨해져 '10건 전부 수정' 보고는 과장입니다 — 반려합니다."
+      "auditor": "18종 QA는 통과했지만 화면에서는 로우 스윕·무릎꿇기·런처 접촉·니킥 간격이 아직 엉성하고, 테스트 일부가 느슨해져 '10건 전부 수정' 보고는 과장입니다 — 반려합니다.",
+      "has_report": false
     }
-  ]
+  ],
+  "latest_release": {
+    "version": "2.1.4",
+    "tag": "v2.1.4",
+    "date": "2026-12-10",
+    "game_exe_url": "https://github.com/emped-team/emped-team.github.io/releases/download/v2.1.4/HeroCraft.exe",
+    "studio_exe_url": "https://github.com/emped-team/emped-team.github.io/releases/download/v2.1.4/HeroCraft_Studio.exe"
+  }
 }

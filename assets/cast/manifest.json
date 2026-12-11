@@ -1,0 +1,62 @@
+[
+  {
+    "id": "slender_f",
+    "body_type": "slender",
+    "gender": "female",
+    "full": "slender_f.png",
+    "avatar": "slender_f_avatar.png",
+    "width": 900,
+    "height": 1350,
+    "bytes": 307532
+  },
+  {
+    "id": "slender_m",
+    "body_type": "slender",
+    "gender": "male",
+    "full": "slender_m.png",
+    "avatar": "slender_m_avatar.png",
+    "width": 900,
+    "height": 1350,
+    "bytes": 320248
+  },
+  {
+    "id": "average_f",
+    "body_type": "average",
+    "gender": "female",
+    "full": "average_f.png",
+    "avatar": "average_f_avatar.png",
+    "width": 900,
+    "height": 1350,
+    "bytes": 333470
+  },
+  {
+    "id": "average_m",
+    "body_type": "average",
+    "gender": "male",
+    "full": "average_m.png",
+    "avatar": "average_m_avatar.png",
+    "width": 900,
+    "height": 1350,
+    "bytes": 345939
+  },
+  {
+    "id": "heavy_f",
+    "body_type": "heavy",
+    "gender": "female",
+    "full": "heavy_f.png",
+    "avatar": "heavy_f_avatar.png",
+    "width": 900,
+    "height": 1350,
+    "bytes": 354766
+  },
+  {
+    "id": "heavy_m",
+    "body_type": "heavy",
+    "gender": "male",
+    "full": "heavy_m.png",
+    "avatar": "heavy_m_avatar.png",
+    "width": 900,
+    "height": 1350,
+    "bytes": 367427
+  }
+]

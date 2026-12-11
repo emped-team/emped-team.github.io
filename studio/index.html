@@ -1,97 +1,160 @@
 <!doctype html>
 <html lang="ko">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>시사 · 선정실 — BioForge × HeroCraft Live Studio</title>
-    <meta http-equiv="refresh" content="0; url=./review/" />
-    <meta name="theme-color" content="#F5F3EE" />
-    <script>
-      (function () {
-        var h = window.location.hash;
-        if (h === '#deliveries' || h === '#ws-calendar' || h === '#calendar') {
-          window.location.replace('./review/' + window.location.search + '#ws-calendar');
-          return;
-        }
-        if (h === '#ws-procurement' || h === '#procurement' || h === '#sourcing') {
-          window.location.replace('./review/' + window.location.search + '#ws-procurement');
-          return;
-        }
-        if (h === '#ws-balance' || h === '#balance' || h === '#tournament') {
-          window.location.replace('./review/' + window.location.search + '#ws-balance');
-          return;
-        }
-        window.location.replace('./review/' + window.location.search + h);
-      })();
-    </script>
-    <style>
-      :root {
-        --paper: #F5F3EE;
-        --surface: #FAF8F4;
-        --ink: #14151A;
-        --ink-dim: #545764;
-        --vermilion: #E5392D;
-        --border: #C5BFB2;
-      }
-      * { box-sizing: border-box; }
-      body {
-        margin: 0;
-        min-height: 100svh;
-        display: grid;
-        place-items: center;
-        padding: 24px;
-        background: var(--paper);
-        color: var(--ink);
-        font-family: 'Pretendard Variable', system-ui, -apple-system, sans-serif;
-      }
-      main {
-        width: 100%;
-        max-width: 460px;
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-top: 3px solid var(--vermilion);
-        border-radius: 4px;
-        padding: 22px;
-      }
-      h1 { margin: 0 0 8px; font-size: 18px; }
-      p { margin: 0 0 16px; font-size: 14px; color: var(--ink-dim); line-height: 1.5; }
-      nav { display: flex; flex-direction: column; gap: 8px; }
-      a {
-        display: inline-flex;
-        align-items: center;
-        justify-content: space-between;
-        min-height: 44px;
-        padding: 0 14px;
-        border: 1px solid var(--border);
-        border-radius: 2px;
-        background: var(--paper);
-        color: var(--ink);
-        font-size: 14px;
-        font-weight: 600;
-        text-decoration: none;
-      }
-      a.primary {
-        background: var(--vermilion);
-        border-color: var(--vermilion);
-        color: #FFFFFF;
-      }
-    </style>
-  </head>
-  <body>
-    <main>
-      <h1>BioForge 시사 · 선정실로 이동 중…</h1>
-      <p>자동으로 이동하지 않으면 아래 Live Studio 탭 중 하나를 선택하세요.</p>
-      <nav aria-label="Live Studio 관제판 바로가기">
-        <a class="primary" href="./review/">시사 · 선정실 (39종 오디오 · 모션 · VFX · HUD · 릴스) →</a>
-        <a href="./org/">회사 · 오피스 →</a>
-        <a href="./modules/">12모듈 맵 →</a>
-        <a href="./telemetry/">토큰 · 관제 →</a>
-        <a href="./review/#ws-balance">⚖️ PVP 3체형 AI 승률 토너먼트 &amp; 2인 실전 체크리스트 →</a>
-        <a href="./review/#ws-calendar">📅 납품 캘린더 바로가기 →</a>
-        <a href="./review/#ws-procurement">🛒 에셋 구매 · 소싱 보드 →</a>
-        <a href="../learning/wiki/">🧠 BioForge Intelligence (세컨드 브레인 · 보유 스킬 쇼케이스) →</a>
-        <a href="../">← 게임 소개</a>
-      </nav>
-    </main>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BioForge · Studio Ops Console</title>
+  <meta name="description" content="BioForge 1-Window HQ · 3본부 8에이전트 운영 콘솔, 동적 모델별 토큰 원장, 납품 릴리즈, 경량 릴스 시사실.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0C0D10">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="./studio.css">
+  <script defer src="./studio.js"></script>
+</head>
+<body>
+  <header class="ops-nav">
+    <div class="wrap ops-nav__in">
+      <div class="ops-brand">
+        <span class="ops-brand__dot" aria-hidden="true"></span>
+        <span>BioForge · Studio Ops</span>
+        <span class="ops-brand__tag">INTERNAL CONSOLE</span>
+      </div>
+
+      <div class="ops-tabs" role="tablist" aria-label="스튜디오 콘솔 탭">
+        <button class="ops-tab" type="button" role="tab" id="tab-ops" aria-controls="panel-ops" data-tab="ops" aria-selected="true">Ops &amp; 토큰</button>
+        <button class="ops-tab" type="button" role="tab" id="tab-deliveries" aria-controls="panel-deliveries" data-tab="deliveries" aria-selected="false">납품 &amp; 릴리즈</button>
+        <button class="ops-tab" type="button" role="tab" id="tab-reels" aria-controls="panel-reels" data-tab="reels" aria-selected="false">릴스 시사실</button>
+      </div>
+
+      <div class="ops-meta mono">
+        <span id="ops-updated">데이터 불러오는 중…</span>
+        <a class="ops-back" href="../index.html">← Public Portal</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap ops-main">
+    <!-- TAB 1: Ops & Token Telemetry -->
+    <section class="tab-panel stack" id="panel-ops" role="tabpanel" aria-labelledby="tab-ops">
+      <!-- Live Cockpit Bar -->
+      <div class="cockpit" id="cockpit-bar" aria-label="BioForge 0-Token Session Cockpit">
+        <div class="cockpit__cell"><span class="cockpit__k">REPOS</span><span class="cockpit__v mono">불러오는 중…</span></div>
+      </div>
+
+      <!-- Token Telemetry Dashboard -->
+      <section class="panel-box" aria-labelledby="tok-title">
+        <div class="panel-head">
+          <div>
+            <h2 id="tok-title">토큰 원장 · 동적 모델 &amp; 스텝 프로파일러</h2>
+            <p class="panel-sub" id="tok-subtitle">Antigravity 실측 트랜스크립트 기반 (1-Window HQ + 3본부 · 8에이전트)</p>
+          </div>
+          <div class="seg" role="group" aria-label="집계 기간 선택">
+            <button type="button" data-period="all" aria-pressed="true">전체 기간</button>
+            <button type="button" data-period="today" aria-pressed="false">오늘</button>
+          </div>
+        </div>
+
+        <div class="kpis" id="kpi-row"></div>
+
+        <div class="tel-grid">
+          <div class="panel-box">
+            <div class="panel-head">
+              <h3>본부·에이전트별 토큰</h3>
+              <span class="panel-sub mono" id="dept-period-tag">ALL</span>
+            </div>
+            <div class="bar-list" id="dept-bars"></div>
+          </div>
+
+          <div class="panel-box">
+            <div class="panel-head">
+              <h3>동적 모델별 토큰 (전 모델 실측)</h3>
+              <span class="panel-sub mono" id="model-count-tag">0 models</span>
+            </div>
+            <div class="stack-bar" id="model-stack" aria-hidden="true"></div>
+            <div class="bar-list" id="model-bars"></div>
+          </div>
+        </div>
+
+        <div class="panel-box">
+          <div class="panel-head">
+            <h3>스텝 시간 프로파일러 (0-Token Wall-Clock)</h3>
+            <span class="panel-sub mono" id="prof-summary">-</span>
+          </div>
+          <div class="bar-list" id="prof-bars"></div>
+        </div>
+      </section>
+
+      <!-- 3 Divisions · 8 Agents Org -->
+      <section class="panel-box" aria-labelledby="org-title">
+        <div class="panel-head">
+          <div>
+            <h2 id="org-title">3본부 · 8에이전트 조직도</h2>
+            <p class="panel-sub">파일 비충돌 소유권 경계 + 독립 감사관(쓰기 0%) 구조</p>
+          </div>
+          <span class="pill pill--amber">1-WINDOW HQ</span>
+        </div>
+        <div class="org-grid" id="org-grid"></div>
+      </section>
+    </section>
+
+    <!-- TAB 2: Deliveries & Releases -->
+    <section class="tab-panel stack" id="panel-deliveries" role="tabpanel" aria-labelledby="tab-deliveries" hidden>
+      <div class="release-bar" id="latest-release-bar">
+        <div>
+          <span class="pill pill--amber">LATEST WINDOWS RELEASE</span>
+          <h2 id="rel-ver-title" style="margin-top:6px;font:700 22px/1.2 var(--font-display);color:var(--ivory);">HeroCraft v2.1.4</h2>
+          <p class="panel-sub">압축 해제 없는 단일 EXE 자동 업데이트 실행기</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn" id="rel-game-btn" href="https://github.com/emped-team/emped-team.github.io/releases/download/v2.1.4/HeroCraft.exe">HeroCraft.exe</a>
+          <a class="btn btn--ghost" id="rel-studio-btn" href="https://github.com/emped-team/emped-team.github.io/releases/download/v2.1.4/HeroCraft_Studio.exe">HeroCraft_Studio.exe</a>
+        </div>
+      </div>
+
+      <section class="panel-box" aria-labelledby="deliv-title">
+        <div class="panel-head">
+          <h2 id="deliv-title">최근 납품 보고서 (Dark Obsidian)</h2>
+          <span class="panel-sub mono" id="deliv-count">-</span>
+        </div>
+        <div class="deliv-list" id="deliv-list"></div>
+      </section>
+
+      <div class="tel-grid">
+        <section class="panel-box" aria-labelledby="git-commits-title">
+          <div class="panel-head">
+            <h2 id="git-commits-title">최근 커밋 (HeroCraft)</h2>
+            <span class="panel-sub mono" id="git-head-tag">-</span>
+          </div>
+          <div class="commit-list" id="commit-list"></div>
+        </section>
+
+        <section class="panel-box" aria-labelledby="git-rel-title">
+          <div class="panel-head">
+            <h2 id="git-rel-title">GitHub Releases &amp; 활성 브랜치</h2>
+            <span class="panel-sub mono" id="git-branch-cnt">-</span>
+          </div>
+          <div class="deliv-list" id="release-list"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- TAB 3: Reels Screening -->
+    <section class="tab-panel stack" id="panel-reels" role="tabpanel" aria-labelledby="tab-reels" hidden>
+      <div class="panel-box">
+        <div class="panel-head">
+          <div>
+            <h2>경량 릴스 시사실 (Remotion 4 · 1.00× 정속)</h2>
+            <p class="panel-sub" id="reels-policy">로컬 시사 전용 · 외부 SNS 자동 업로드 영구 OFF</p>
+          </div>
+          <span class="pill pill--ok">auto_upload = false</span>
+        </div>
+        <div class="reels-grid" id="reels-grid"></div>
+      </div>
+    </section>
+  </main>
+</body>
 </html>

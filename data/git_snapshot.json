@@ -1,21 +1,21 @@
 {
-  "schema_version": 2,
-  "generated_at": "2026-12-10T13:20:37+09:00",
+  "schema_version": 3,
+  "generated_at": "2026-12-11T02:18:24+09:00",
   "repo": "emped-team/emped",
   "repo_url": "https://github.com/emped-team/emped",
   "current_local_branch": "main",
-  "head_sha": "45b7cdb",
+  "head_sha": "aa7d7a9",
   "branches": [
     {
       "name": "main",
       "ref": "origin/main",
       "role": "배포 기준 (Stable Main)",
       "owner_group": "main",
-      "sha": "87dac31",
-      "full_sha": "87dac3104a2b61704e6c1ab04d3b5055b8569ceb",
-      "date": "2026-12-10T10:24:04+09:00",
+      "sha": "d96448a",
+      "full_sha": "d96448ad672cc6cf8d97f55bd7aa5d8aa27fe29d",
+      "date": "2026-12-11T00:00:17+09:00",
       "author": "임정혁",
-      "subject": "chore(herocraft): Phase 1 rules/skills/hooks overhaul & domain skill isolation",
+      "subject": "fix(qa,relay): tighten [FAIL] regex, isolate Listen test env, fail 0-row X-Ray, and gate -IncludeNetLatency",
       "ahead_of_main": 0,
       "behind_main": 0,
       "url": "https://github.com/emped-team/emped/tree/main"
@@ -23,21 +23,21 @@
     {
       "name": "jungwon/test-unified-strinova-rebuild",
       "ref": "origin/jungwon/test-unified-strinova-rebuild",
-      "role": "우정원 · 공동창업자 · 스트리노바 8캐릭터 테스트",
+      "role": "우정원 · 공동창업자 · 6바디/테스트 라인",
       "owner_group": "jungwon",
       "sha": "cf96143",
       "full_sha": "cf96143b9d4f7e84faf61e0a6ee4b93e9d2d7055",
       "date": "2026-12-06T07:35:20+09:00",
       "author": "JVNGW0N",
-      "subject": "feat(test): [TEST] 완전 백지 초기화 일체형 스트리노바 8캐릭터·멀티뷰 헤어 6종·의상 탭 테스트·매트 셰이더 + 날렵이/콤보/ZXC통합/8대 피격 개편",
+      "subject": "feat(test): [TEST] 완전 백지 초기화 일체형 스트리노바 8캐릭터·멀티뷰 헤어 6종·의상 탭 테스트·매트 셰이더 + 슬렌더/콤보/ZXC통합/8대 피격 개편",
       "ahead_of_main": 1,
-      "behind_main": 133,
+      "behind_main": 164,
       "url": "https://github.com/emped-team/emped/tree/jungwon/test-unified-strinova-rebuild"
     },
     {
       "name": "jungwon/female-cartoon-v3",
       "ref": "origin/jungwon/female-cartoon-v3",
-      "role": "우정원 · 공동창업자 · 카툰 가발 10종 v4",
+      "role": "우정원 · 공동창업자 · 카툰 헤어 라인",
       "owner_group": "jungwon",
       "sha": "3b46db8",
       "full_sha": "3b46db8ff713a127e6e6c0942c46f81ae7754c83",
@@ -45,97 +45,174 @@
       "author": "JVNGW0N",
       "subject": "feat(tripo): 고폴리곤(14.7K~19.4K) 카툰 가발 10종 추가 (Tripo3D H3.5 8K, 안면 캐비티 정리·UV 심 웰딩 완료, 50/100 페어 캘리브레이션 동기화)",
       "ahead_of_main": 2,
-      "behind_main": 168,
+      "behind_main": 199,
       "url": "https://github.com/emped-team/emped/tree/jungwon/female-cartoon-v3"
     }
   ],
   "recent_commits": [
     {
-      "sha": "45b7cdb",
-      "date": "2026-12-10T13:19:14+09:00",
+      "sha": "aa7d7a9",
+      "date": "2026-12-11T01:13:29+09:00",
       "author": "임정혁",
-      "subject": "v2.0.0: Clean-Slate Prototype Excision & Single-Fighter 6-Body Pure Action",
-      "url": "https://github.com/emped-team/emped/commit/45b7cdb"
+      "subject": "docs(harness): sync herocraft-ui-portal-engineer in HeroCraft AGENTS and director rule",
+      "url": "https://github.com/emped-team/emped/commit/aa7d7a9"
     },
     {
-      "sha": "87dac31",
-      "date": "2026-12-10T10:24:04+09:00",
+      "sha": "d96448a",
+      "date": "2026-12-11T00:00:17+09:00",
       "author": "임정혁",
-      "subject": "chore(herocraft): Phase 1 rules/skills/hooks overhaul & domain skill isolation",
-      "url": "https://github.com/emped-team/emped/commit/87dac31"
+      "subject": "fix(qa,relay): tighten [FAIL] regex, isolate Listen test env, fail 0-row X-Ray, and gate -IncludeNetLatency",
+      "url": "https://github.com/emped-team/emped/commit/d96448a"
     },
     {
-      "sha": "2203beb",
-      "date": "2026-12-10T10:08:41+09:00",
+      "sha": "2423cf0",
+      "date": "2026-12-10T23:46:57+09:00",
       "author": "임정혁",
-      "subject": "v1.6.2: Release report 2026-12-10-0945 and deliveries feed",
-      "url": "https://github.com/emped-team/emped/commit/2203beb"
+      "subject": "fix(qa,relay): block [FAIL] false-PASS, add X-Ray -FailOnExceed, and gate Listen room creation in prod",
+      "url": "https://github.com/emped-team/emped/commit/2423cf0"
     },
     {
-      "sha": "227a773",
-      "date": "2026-12-10T10:07:52+09:00",
+      "sha": "9e6cca7",
+      "date": "2026-12-10T23:38:21+09:00",
       "author": "임정혁",
-      "subject": "v1.6.2: Law 5 True 3D Y-Band Overlap & Chest-Level Bounce Juggle Calibration",
-      "url": "https://github.com/emped-team/emped/commit/227a773"
+      "subject": "chore(harness): isolate bioforge-studio plugin, deduplicate ledger pointer, and mark AX_PREFLIGHT_HOOK superseded",
+      "url": "https://github.com/emped-team/emped/commit/9e6cca7"
     },
     {
-      "sha": "7376177",
-      "date": "2026-12-10T09:18:32+09:00",
+      "sha": "430cb89",
+      "date": "2026-12-10T22:48:30+09:00",
       "author": "임정혁",
-      "subject": "docs(release): v1.6.1 delivery report 2026-12-10-0915",
-      "url": "https://github.com/emped-team/emped/commit/7376177"
+      "subject": "chore(harness): sync misalignment ledger (#1/#9), deploy secret comment, and preset path",
+      "url": "https://github.com/emped-team/emped/commit/430cb89"
     },
     {
-      "sha": "40403fd",
-      "date": "2026-12-10T09:12:30+09:00",
+      "sha": "2e6a4a4",
+      "date": "2026-12-10T22:25:54+09:00",
       "author": "임정혁",
-      "subject": "feat(v1.6.1): unify HeroCraft brand, 77% PCK diet (229MB) + support/ ZIP, 2 root bats & decluttered HeroCraft Studio",
-      "url": "https://github.com/emped-team/emped/commit/40403fd"
+      "subject": "feat(deploy): separate HEROCRAFT_PACK_DEPLOY_SECRET for HTTPS 443 server pack deploys",
+      "url": "https://github.com/emped-team/emped/commit/2e6a4a4"
     },
     {
-      "sha": "ef8c14a",
-      "date": "2026-12-10T08:44:13+09:00",
+      "sha": "1ba1d72",
+      "date": "2026-12-10T22:24:49+09:00",
       "author": "임정혁",
-      "subject": "fix(media): enforce 1.00x real-time capture (--fixed-fps 30) and +0% Hyunsu v1.6.0 reel",
-      "url": "https://github.com/emped-team/emped/commit/ef8c14a"
+      "subject": "chore(bioforge): migrate to [workspace], purge stale rules, add -Scope QA, -GameOnly build, and HTTPS 443 pack deploy",
+      "url": "https://github.com/emped-team/emped/commit/1ba1d72"
     },
     {
-      "sha": "c413f3f",
-      "date": "2026-12-10T08:05:01+09:00",
+      "sha": "419cb17",
+      "date": "2026-12-10T22:08:58+09:00",
       "author": "임정혁",
-      "subject": "docs(delivery): 2026-12-10 07:30 KST v1.6.0 regular delivery, 9:16 Hyunsu reel & Morning EDU",
-      "url": "https://github.com/emped-team/emped/commit/c413f3f"
+      "subject": "chore(v2.1.4): update portal links, misalignment ledger (#9), and BioForge overhaul handoff",
+      "url": "https://github.com/emped-team/emped/commit/419cb17"
     },
     {
-      "sha": "a26c9c1",
-      "date": "2026-12-10T06:34:53+09:00",
+      "sha": "5f424e0",
+      "date": "2026-12-10T22:06:22+09:00",
       "author": "임정혁",
-      "subject": "docs(edu): sync 2026-12-10 morning EDU (Algo.06 + OSWorld) from bioforge_wiki (c940e9a)",
-      "url": "https://github.com/emped-team/emped/commit/a26c9c1"
+      "subject": "fix(v2.1.4): unblock multiplayer Dash Cancel on server/prediction and sync dash/jump cancel FX",
+      "url": "https://github.com/emped-team/emped/commit/5f424e0"
     },
     {
-      "sha": "4094d55",
-      "date": "2026-12-10T01:54:39+09:00",
+      "sha": "ee6bb36",
+      "date": "2026-12-10T22:00:36+09:00",
       "author": "임정혁",
-      "subject": "docs(release): v1.6.0 delivery report 2026-12-10-0151",
-      "url": "https://github.com/emped-team/emped/commit/4094d55"
+      "subject": "feat(v2.1.4): restore 1:1 multiplayer combat SFX/VFX/combo HUD parity and fix 45ms guest 1st-hit drop",
+      "url": "https://github.com/emped-team/emped/commit/ee6bb36"
     },
     {
-      "sha": "34609a0",
-      "date": "2026-12-10T01:53:10+09:00",
+      "sha": "7596e81",
+      "date": "2026-12-10T21:24:08+09:00",
       "author": "임정혁",
-      "subject": "feat(v1.6.0): Lost Saga 4-stage vertical bounce, stone crater VFX & all-in-one Combat Authoring Studio",
-      "url": "https://github.com/emped-team/emped/commit/34609a0"
+      "subject": "chore(v2.1.3): update misalignment ledger and portal links to v2.1.3",
+      "url": "https://github.com/emped-team/emped/commit/7596e81"
     },
     {
-      "sha": "75a7b61",
-      "date": "2026-12-09T23:58:45+09:00",
+      "sha": "64a81a5",
+      "date": "2026-12-10T21:22:11+09:00",
       "author": "임정혁",
-      "subject": "docs(release): v1.5.0 delivery report (2026-12-09-2355) & 3s clip (fast-first, reels skipped)",
-      "url": "https://github.com/emped-team/emped/commit/75a7b61"
+      "subject": "merge: Track B Dedicated SEUL UX + guest netcode & 2-client bench (v2.1.3 #3-A/#3-B)",
+      "url": "https://github.com/emped-team/emped/commit/64a81a5"
     }
   ],
   "releases": [
+    {
+      "tag_name": "v2.1.4",
+      "name": "HeroCraft v2.1.4 (2026-12-10 22:09 +09:00ST · 419cb17)",
+      "published_at": "2026-12-10T13:10:28Z",
+      "html_url": "https://github.com/emped-team/emped-team.github.io/releases/tag/v2.1.4",
+      "asset_name": "HeroCraft.exe",
+      "asset_size_mb": 0.0,
+      "download_url": "https://github.com/emped-team/emped-team.github.io/releases/download/v2.1.4/HeroCraft.exe",
+      "studio_download_url": "https://github.com/emped-team/emped-team.github.io/releases/download/v2.1.4/HeroCraft_Studio.exe",
+      "is_latest": true
+    },
+    {
+      "tag_name": "v2.1.3",
+      "name": "HeroCraft v2.1.3 (2026-12-10 21:24 +09:00ST · 7596e81)",
+      "published_at": "2026-12-10T12:25:35Z",
+      "html_url": "https://github.com/emped-team/emped-team.github.io/releases/tag/v2.1.3",
+      "asset_name": "HeroCraft.exe",
+      "asset_size_mb": 0.0,
+      "download_url": "https://github.com/emped-team/emped-team.github.io/releases/download/v2.1.3/HeroCraft.exe",
+      "studio_download_url": "https://github.com/emped-team/emped-team.github.io/releases/download/v2.1.3/HeroCraft_Studio.exe",
+      "is_latest": false
+    },
+    {
+      "tag_name": "v2.1.2",
+      "name": "HeroCraft v2.1.2 (2026-12-10 20:14 +09:00ST · a0f9d66)",
+      "published_at": "2026-12-10T11:16:04Z",
+      "html_url": "https://github.com/emped-team/emped-team.github.io/releases/tag/v2.1.2",
+      "asset_name": "HeroCraft.exe",
+      "asset_size_mb": 0.0,
+      "download_url": "https://github.com/emped-team/emped-team.github.io/releases/download/v2.1.2/HeroCraft.exe",
+      "studio_download_url": "https://github.com/emped-team/emped-team.github.io/releases/download/v2.1.2/HeroCraft_Studio.exe",
+      "is_latest": false
+    },
+    {
+      "tag_name": "v2.1.1",
+      "name": "HeroCraft v2.1.1 (2026-12-10 19:30 +09:00ST · 430f467)",
+      "published_at": "2026-12-10T10:31:25Z",
+      "html_url": "https://github.com/emped-team/emped-team.github.io/releases/tag/v2.1.1",
+      "asset_name": "HeroCraft.exe",
+      "asset_size_mb": 0.0,
+      "download_url": "https://github.com/emped-team/emped-team.github.io/releases/download/v2.1.1/HeroCraft.exe",
+      "studio_download_url": "https://github.com/emped-team/emped-team.github.io/releases/download/v2.1.1/HeroCraft_Studio.exe",
+      "is_latest": false
+    },
+    {
+      "tag_name": "v2.1.0",
+      "name": "HeroCraft v2.1.0 (2026-12-10 19:09 +09:00ST · be415d5)",
+      "published_at": "2026-12-10T10:10:33Z",
+      "html_url": "https://github.com/emped-team/emped-team.github.io/releases/tag/v2.1.0",
+      "asset_name": "HeroCraft.exe",
+      "asset_size_mb": 0.0,
+      "download_url": "https://github.com/emped-team/emped-team.github.io/releases/download/v2.1.0/HeroCraft.exe",
+      "studio_download_url": "https://github.com/emped-team/emped-team.github.io/releases/download/v2.1.0/HeroCraft_Studio.exe",
+      "is_latest": false
+    },
+    {
+      "tag_name": "v2.0.1",
+      "name": "HeroCraft Windows PC Native (2026-12-10 18:36 +09:00ST · 94ab5ab)",
+      "published_at": "2026-12-10T09:37:53Z",
+      "html_url": "https://github.com/emped-team/emped-team.github.io/releases/tag/v2.0.1",
+      "asset_name": "HeroCraft-win64.zip",
+      "asset_size_mb": 240.9,
+      "download_url": "https://github.com/emped-team/emped-team.github.io/releases/download/v2.0.1/HeroCraft-win64.zip",
+      "studio_download_url": "",
+      "is_latest": false
+    },
+    {
+      "tag_name": "v2.0.0",
+      "name": "HeroCraft Windows PC Native (2026-12-10 13:21 +09:00ST · 045a35a)",
+      "published_at": "2026-12-10T04:22:33Z",
+      "html_url": "https://github.com/emped-team/emped-team.github.io/releases/tag/v2.0.0",
+      "asset_name": "HeroCraft-win64.zip",
+      "asset_size_mb": 240.9,
+      "download_url": "https://github.com/emped-team/emped-team.github.io/releases/download/v2.0.0/HeroCraft-win64.zip",
+      "studio_download_url": "",
+      "is_latest": false
+    },
     {
       "tag_name": "v1.6.2",
       "name": "HeroCraft Windows PC Native (2026-12-10 10:09 +09:00ST · 2203beb)",
@@ -144,46 +221,7 @@
       "asset_name": "HeroCraft-win64.zip",
       "asset_size_mb": 250.9,
       "download_url": "https://github.com/emped-team/emped-team.github.io/releases/download/v1.6.2/HeroCraft-win64.zip",
-      "is_latest": true
-    },
-    {
-      "tag_name": "v1.6.1",
-      "name": "HeroCraft Windows PC Native (v1.6.1 · 7376177)",
-      "published_at": "2026-12-10T00:20:11Z",
-      "html_url": "https://github.com/emped-team/emped-team.github.io/releases/tag/v1.6.1",
-      "asset_name": "HeroCraft-win64.zip",
-      "asset_size_mb": 250.9,
-      "download_url": "https://github.com/emped-team/emped-team.github.io/releases/download/v1.6.1/HeroCraft-win64.zip",
-      "is_latest": false
-    },
-    {
-      "tag_name": "v1.6.0",
-      "name": "HeroCraft Windows PC Native (2026-12-10 01:54 +09:00ST · 4094d55)",
-      "published_at": "2026-12-09T16:56:53Z",
-      "html_url": "https://github.com/emped-team/emped-team.github.io/releases/tag/v1.6.0",
-      "asset_name": "HeroCraft-win64.zip",
-      "asset_size_mb": 1020.8,
-      "download_url": "https://github.com/emped-team/emped-team.github.io/releases/download/v1.6.0/HeroCraft-win64.zip",
-      "is_latest": false
-    },
-    {
-      "tag_name": "v1.5.0",
-      "name": "HeroCraft Windows PC Native (2026-12-09 23:58 +09:00ST · 75a7b61)",
-      "published_at": "2026-12-09T15:00:47Z",
-      "html_url": "https://github.com/emped-team/emped-team.github.io/releases/tag/v1.5.0",
-      "asset_name": "HeroCraft-win64.zip",
-      "asset_size_mb": 1020.6,
-      "download_url": "https://github.com/emped-team/emped-team.github.io/releases/download/v1.5.0/HeroCraft-win64.zip",
-      "is_latest": false
-    },
-    {
-      "tag_name": "v1.4.2",
-      "name": "HeroCraft Windows PC Native (2026-12-09 18:13 +09:00ST · 6a9e252)",
-      "published_at": "2026-12-09T09:14:57Z",
-      "html_url": "https://github.com/emped-team/emped-team.github.io/releases/tag/v1.4.2",
-      "asset_name": "HeroCraft-win64.zip",
-      "asset_size_mb": 1020.5,
-      "download_url": "https://github.com/emped-team/emped-team.github.io/releases/download/v1.4.2/HeroCraft-win64.zip",
+      "studio_download_url": "",
       "is_latest": false
     }
   ]

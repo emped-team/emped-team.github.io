@@ -1,20 +1,11 @@
 {
   "pilot_01_combat_xray_30s.mp4": {
-    "source": "site/assets/reels/pilot_01_combat_xray_30s.mp4",
+    "source": "site/assets/media/pilot_01_combat_xray_30s.mp4",
     "bytes": 12228904,
     "poster": "ffmpeg",
     "width": 1080,
     "height": 1920,
     "duration_s": 25.92,
-    "fps": 30.0
-  },
-  "v141_1080p_antineon_3s.mp4": {
-    "source": "site/assets/clips/v141_1080p_antineon_3s.mp4",
-    "bytes": 1736491,
-    "poster": "ffmpeg",
-    "width": 1280,
-    "height": 720,
-    "duration_s": 3.0,
     "fps": 30.0
   },
   "v150_kinematics_3s.mp4": {

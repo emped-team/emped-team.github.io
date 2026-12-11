@@ -1,113 +1,12 @@
 <!doctype html>
 <html lang="ko">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>BioForge · AI 검증 기술과 3D 액션 게임을 만드는 2인 스튜디오</title>
-  <meta name="description" content="BioForge는 AI 검증 기술을 직접 만들고, 그 위에서 3D 액션 게임 HeroCraft를 깎아내는 2인 인디 스튜디오입니다.">
-  <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#0C0D10">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="assets/css/site.css">
-  <script type="importmap">
-    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
-  </script>
-  <script type="module" src="assets/js/hero3d.js"></script>
+  <meta charset="utf-8" />
+  <meta http-equiv="refresh" content="0; url=../" />
+  <title>BioForge · HeroCraft</title>
+  <script>window.location.replace('../' + window.location.search + window.location.hash);</script>
 </head>
-<body>
-  <header class="nav">
-    <div class="container nav__in">
-      <a class="wordmark" href="./index.html" aria-current="page">
-        <svg class="wordmark__glyph" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 1h9l6 6v9l-3 3H4l-3-3V4z" fill="none" stroke="currentColor" stroke-width="1.5"/><path class="wordmark__slash" d="M6 14l8-8" stroke-width="2"/></svg>
-        BioForge
-      </a>
-      <nav class="nav__doors" aria-label="주요 메뉴">
-        <a href="./intelligence/index.html">Intelligence</a>
-        <a href="./herocraft/index.html">HeroCraft</a>
-      </nav>
-    </div>
-  </header>
-
-  <main>
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero__stage" data-hero-stage>
-        <!-- Shown until WebGL is ready, and kept when it is not available. -->
-        <svg class="hero__fallback" viewBox="0 0 600 600" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
-          <path d="M232 214h136l52 86-52 86H232l-52-86z"/>
-          <path d="M232 214l68 56 68-56M180 300l120-30 120 30M180 300l120 40 120-40M232 386l68-46 68 46M300 270v70"/>
-          <g transform="rotate(-24 300 300)"><ellipse cx="300" cy="300" rx="250" ry="92" pathLength="100" stroke-dasharray="50 50"/><circle cx="550" cy="300" r="6" fill="currentColor"/><circle class="is-accent" cx="50" cy="300" r="7" fill="currentColor"/></g>
-          <g transform="rotate(38 300 300)"><ellipse cx="300" cy="300" rx="212" ry="120" pathLength="100" stroke-dasharray="50 50"/><circle cx="512" cy="300" r="6" fill="currentColor"/><circle class="is-accent" cx="88" cy="300" r="7" fill="currentColor"/></g>
-          <g transform="rotate(96 300 300)"><ellipse cx="300" cy="300" rx="278" ry="70" pathLength="100" stroke-dasharray="25 75"/><circle cx="578" cy="300" r="6" fill="currentColor"/><circle class="is-accent" cx="300" cy="370" r="7" fill="currentColor"/></g>
-        </svg>
-        <canvas aria-hidden="true"></canvas>
-      </div>
-      <div class="container">
-        <div class="hero__copy">
-          <p class="label">BioForge · 2인 인디 AI 게임 스튜디오</p>
-          <h1 id="hero-title">AI 검증 기술을 직접 만들고, 그 위에서 3D 액션 게임을 깎아내는 2인 스튜디오.</h1>
-          <p class="hero__lead">눈대중 대신 실측으로 게임을 통과시킵니다. 전투 판정, 그래픽 메모리, 멀티플레이 동기화를 숫자로 재는 도구를 만들고, 그 도구로 HeroCraft를 다듬습니다.</p>
-          <div class="hero__actions">
-            <a class="btn" href="./intelligence/index.html">스킬관 둘러보기</a>
-            <a class="btn btn--ghost" href="./herocraft/index.html">HeroCraft 내려받기</a>
-          </div>
-        </div>
-      </div>
-      <p class="hero__hint label" aria-hidden="true">드래그해서 돌려 보기</p>
-    </section>
-
-    <section class="section" aria-labelledby="portals-title">
-      <div class="container">
-        <div class="section__head">
-          <h2 id="portals-title">두 개의 문</h2>
-          <p>기술이 궁금하면 Intelligence, 게임을 하러 왔으면 HeroCraft.</p>
-        </div>
-        <div class="portals">
-          <a class="door door--intel" href="./intelligence/index.html">
-            <div class="door__top"><span class="label">검증 기술</span><span class="door__go" aria-hidden="true">→</span></div>
-            <svg class="door__sketch" viewBox="0 0 150 80" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M4 72h142"/>
-              <circle cx="30" cy="16" r="5"/><path d="M30 21v26M30 26l12 6 13-4M30 26l-8 8 4 8M30 47l8 13-1 12M30 47l-9 14-5 11"/>
-              <rect class="is-accent" x="96" y="18" width="18" height="18" stroke="currentColor" stroke-dasharray="3 3"/>
-              <path class="is-accent" d="M57 28h37M57 24v8M94 24v8" stroke="currentColor"/>
-            </svg>
-            <div>
-              <h3 class="door__title">BioForge Intelligence</h3>
-              <p class="door__desc">독자 AI 스킬관 · 9:16 시연 쇼츠 · 리서치 위키</p>
-              <dl class="door__ledger">
-                <div><dt>99/99</dt><dd>전투 기술 판정 통과</dd></div>
-                <div><dt>34/34</dt><dd>치트 차단기 자체 검증</dd></div>
-                <div><dt>189</dt><dd>클립 뼈대 실측</dd></div>
-              </dl>
-            </div>
-          </a>
-          <a class="door door--game" href="./herocraft/index.html">
-            <div class="door__media"><img src="assets/media/v200_ls_bounce_5s.jpg" alt="HeroCraft 실제 전투 화면. 보통 체형이 상대를 가슴 높이로 띄워 5연타를 넣는 장면." width="960" height="540" loading="lazy"></div>
-            <div class="door__top"><span class="label">우리 게임</span><span class="door__go" aria-hidden="true">→</span></div>
-            <span></span>
-            <div>
-              <h3 class="door__title">BioForge HeroCraft</h3>
-              <p class="door__desc">최신 PC 빌드 다운로드 · 1.00× 정속 플레이 · 개발·검수 포털</p>
-              <dl class="door__ledger">
-                <div><dt>v2.1.4</dt><dd>2026-12-10 납품</dd></div>
-                <div><dt>1.00×</dt><dd>정속 실플레이 5.80초</dd></div>
-                <div><dt>6</dt><dd>바디 (체형 3 × 남·여)</dd></div>
-              </dl>
-            </div>
-          </a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="container footer__in">
-      <span class="wordmark">BioForge</span>
-      <span class="footer__names">임정혁 · 우정원 · Co-Founders, BioForge</span>
-    </div>
-  </footer>
+<body style="background:#0C0D10;color:#F3EFE6;font-family:sans-serif;padding:24px;">
+  <p><a href="../" style="color:#D69E4E;">BioForge · HeroCraft 페이지로 이동 중…</a></p>
 </body>
 </html>

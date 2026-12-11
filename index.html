@@ -3,110 +3,468 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>BioForge · AI 검증 기술과 3D 액션 게임을 만드는 2인 스튜디오</title>
-  <meta name="description" content="BioForge는 AI 검증 기술을 직접 만들고, 그 위에서 3D 액션 게임 HeroCraft를 깎아내는 2인 인디 스튜디오입니다.">
-  <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#0C0D10">
+  <title>BioForge · HeroCraft — 3체형 6바디 3D 액션 대전 &amp; AI 검증 스튜디오</title>
+  <meta name="description" content="체형을 고르고, 바로 맞붙어라. 3체형 × 남·여 여섯 바디의 3D 액션 대전 HeroCraft와 눈대중 대신 실측으로 검증하는 BioForge Intelligence.">
+  <meta name="theme-color" content="#F4F3EF">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="assets/css/site.css">
-  <script type="importmap">
-    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
-  </script>
-  <script type="module" src="assets/js/hero3d.js"></script>
+  <script defer src="assets/js/cast_stage.js"></script>
 </head>
-<body>
-  <header class="nav">
-    <div class="container nav__in">
-      <a class="wordmark" href="./index.html" aria-current="page">
-        <svg class="wordmark__glyph" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 1h9l6 6v9l-3 3H4l-3-3V4z" fill="none" stroke="currentColor" stroke-width="1.5"/><path class="wordmark__slash" d="M6 14l8-8" stroke-width="2"/></svg>
-        BioForge
-      </a>
-      <nav class="nav__doors" aria-label="주요 메뉴">
-        <a href="./intelligence/index.html">Intelligence</a>
-        <a href="./herocraft/index.html">HeroCraft</a>
+<body class="page-home">
+  <!-- Ultra-slim 1-line KOMA Editorial Nav (NO /studio/ link) -->
+  <header class="portal-nav" data-polarity-auto>
+    <div class="container portal-nav__in">
+      <div class="portal-brand">
+        <a class="wordmark" href="./index.html" aria-current="page">
+          <svg class="wordmark__glyph" viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M4 1h9l6 6v9l-3 3H4l-3-3V4z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <path class="wordmark__slash" d="M6 14l8-8" stroke-width="2"/>
+          </svg>
+          BIOFORGE
+        </a>
+        <span class="brand-ver mono">HEROCRAFT · v2.1.4</span>
+      </div>
+      <nav class="portal-links" aria-label="주요 섹션">
+        <a href="#cast">THE CAST</a>
+        <a href="#play">PLAY</a>
+        <a href="#intelligence">INTELLIGENCE</a>
+        <a href="./learning/wiki/index.html">WIKI</a>
       </nav>
+      <a class="nav-cta" href="#play">Download EXE</a>
     </div>
   </header>
 
   <main>
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero__stage" data-hero-stage>
-        <!-- Shown until WebGL is ready, and kept when it is not available. -->
-        <svg class="hero__fallback" viewBox="0 0 600 600" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
-          <path d="M232 214h136l52 86-52 86H232l-52-86z"/>
-          <path d="M232 214l68 56 68-56M180 300l120-30 120 30M180 300l120 40 120-40M232 386l68-46 68 46M300 270v70"/>
-          <g transform="rotate(-24 300 300)"><ellipse cx="300" cy="300" rx="250" ry="92" pathLength="100" stroke-dasharray="50 50"/><circle cx="550" cy="300" r="6" fill="currentColor"/><circle class="is-accent" cx="50" cy="300" r="7" fill="currentColor"/></g>
-          <g transform="rotate(38 300 300)"><ellipse cx="300" cy="300" rx="212" ry="120" pathLength="100" stroke-dasharray="50 50"/><circle cx="512" cy="300" r="6" fill="currentColor"/><circle class="is-accent" cx="88" cy="300" r="7" fill="currentColor"/></g>
-          <g transform="rotate(96 300 300)"><ellipse cx="300" cy="300" rx="278" ry="70" pathLength="100" stroke-dasharray="25 75"/><circle cx="578" cy="300" r="6" fill="currentColor"/><circle class="is-accent" cx="300" cy="370" r="7" fill="currentColor"/></g>
-        </svg>
-        <canvas aria-hidden="true"></canvas>
+    <!-- ══════════════════════════════════════════════════════════════════════
+         ACT 1 · [LIGHT #F4F3EF] PEAK — KOMA 3체형 6바디 원형 회전 무대
+         ══════════════════════════════════════════════════════════════════════ -->
+    <section class="band-light cast-stage" id="cast" aria-labelledby="cast-title">
+      <div class="container cast-stage__top">
+        <div>
+          <p class="cast-kicker">THE CAST — 06 BODIES</p>
+          <h1 id="cast-title" class="cast-promise">체형을 고르고, 바로 맞붙어라.<br>3체형 × 남·여 여섯 바디.</h1>
+        </div>
+        <div class="cast-cues" aria-hidden="true">
+          <span>DRAG TO TURN THE STAGE</span>
+          <span>CLICK A BODY TO STEP IN</span>
+        </div>
       </div>
+
+      <div class="container turntable-shell">
+        <div class="cast-watermark" aria-hidden="true">HEROCRAFT</div>
+        <button class="stage-arrow stage-arrow--prev" type="button" data-stage-prev aria-label="이전 바디 보기">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5L7 10l5.5 5.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+
+        <div class="turntable" data-turntable tabindex="0" role="region" aria-label="6바디 원형 회전 무대. 좌우 화살표 또는 드래그로 회전">
+          <!-- Perspective Circular Turntable Disc -->
+          <svg class="turntable__disc" viewBox="0 0 820 176" aria-hidden="true">
+            <ellipse class="disc-plate" cx="410" cy="94" rx="392" ry="68"/>
+            <ellipse cx="410" cy="94" rx="310" ry="52" stroke-dasharray="3 5"/>
+            <ellipse cx="410" cy="94" rx="196" ry="33"/>
+            <ellipse cx="410" cy="94" rx="84" ry="14"/>
+            <line x1="18" y1="94" x2="802" y2="94"/>
+            <line x1="410" y1="26" x2="410" y2="162"/>
+            <line x1="132" y1="46" x2="688" y2="142"/>
+            <line x1="688" y1="46" x2="132" y2="142"/>
+          </svg>
+
+          <!-- 6 Real Bodies in Circular Orbit -->
+          <button class="cast-figure" type="button" data-cast-index="0" aria-label="01/06 SLENDER 여성 공중전">
+            <img src="./assets/cast/slender_f.png" alt="HeroCraft SLENDER 여성 바디 스튜디오 렌더" width="900" height="1350" decoding="async">
+            <span class="cast-figure__fallback">01 · SLENDER F<br>900×1350</span>
+          </button>
+          <button class="cast-figure" type="button" data-cast-index="1" aria-label="02/06 SLENDER 남성 공중전">
+            <img src="./assets/cast/slender_m.png" alt="HeroCraft SLENDER 남성 바디 스튜디오 렌더" width="900" height="1350" decoding="async">
+            <span class="cast-figure__fallback">02 · SLENDER M<br>900×1350</span>
+          </button>
+          <button class="cast-figure" type="button" data-cast-index="2" aria-label="03/06 AVERAGE 여성 지상 콤보">
+            <img src="./assets/cast/average_f.png" alt="HeroCraft AVERAGE 여성 바디 스튜디오 렌더" width="900" height="1350" decoding="async">
+            <span class="cast-figure__fallback">03 · AVERAGE F<br>900×1350</span>
+          </button>
+          <button class="cast-figure" type="button" data-cast-index="3" aria-label="04/06 AVERAGE 남성 지상 콤보">
+            <img src="./assets/cast/average_m.png" alt="HeroCraft AVERAGE 남성 바디 스튜디오 렌더" width="900" height="1350" decoding="async">
+            <span class="cast-figure__fallback">04 · AVERAGE M<br>900×1350</span>
+          </button>
+          <button class="cast-figure" type="button" data-cast-index="4" aria-label="05/06 HEAVY 여성 다운 추격">
+            <img src="./assets/cast/heavy_f.png" alt="HeroCraft HEAVY 여성 바디 스튜디오 렌더" width="900" height="1350" decoding="async">
+            <span class="cast-figure__fallback">05 · HEAVY F<br>900×1350</span>
+          </button>
+          <button class="cast-figure" type="button" data-cast-index="5" aria-label="06/06 HEAVY 남성 다운 추격">
+            <img src="./assets/cast/heavy_m.png" alt="HeroCraft HEAVY 남성 바디 스튜디오 렌더" width="900" height="1350" decoding="async">
+            <span class="cast-figure__fallback">06 · HEAVY M<br>900×1350</span>
+          </button>
+        </div>
+
+        <button class="stage-arrow stage-arrow--next" type="button" data-stage-next aria-label="다음 바디 보기">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5L13 10l-5.5 5.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+
+        <!-- Right Vertical Stack of 6 Circular Portrait Badges -->
+        <div class="avatar-rail" role="group" aria-label="6바디 퀵 선택">
+          <button class="avatar-btn" type="button" data-avatar-index="0" aria-pressed="false" aria-label="SLENDER 여성 앞으로 불러오기">
+            <img src="./assets/cast/slender_f_avatar.png" alt="" width="256" height="256">
+            <span class="avatar-btn__code">SF</span>
+            <span class="avatar-btn__tip">BRING FORWARD · 01</span>
+          </button>
+          <button class="avatar-btn" type="button" data-avatar-index="1" aria-pressed="false" aria-label="SLENDER 남성 앞으로 불러오기">
+            <img src="./assets/cast/slender_m_avatar.png" alt="" width="256" height="256">
+            <span class="avatar-btn__code">SM</span>
+            <span class="avatar-btn__tip">BRING FORWARD · 02</span>
+          </button>
+          <button class="avatar-btn" type="button" data-avatar-index="2" aria-pressed="true" aria-label="AVERAGE 여성 앞으로 불러오기">
+            <img src="./assets/cast/average_f_avatar.png" alt="" width="256" height="256">
+            <span class="avatar-btn__code">AF</span>
+            <span class="avatar-btn__tip">BRING FORWARD · 03</span>
+          </button>
+          <button class="avatar-btn" type="button" data-avatar-index="3" aria-pressed="false" aria-label="AVERAGE 남성 앞으로 불러오기">
+            <img src="./assets/cast/average_m_avatar.png" alt="" width="256" height="256">
+            <span class="avatar-btn__code">AM</span>
+            <span class="avatar-btn__tip">BRING FORWARD · 04</span>
+          </button>
+          <button class="avatar-btn" type="button" data-avatar-index="4" aria-pressed="false" aria-label="HEAVY 여성 앞으로 불러오기">
+            <img src="./assets/cast/heavy_f_avatar.png" alt="" width="256" height="256">
+            <span class="avatar-btn__code">HF</span>
+            <span class="avatar-btn__tip">BRING FORWARD · 05</span>
+          </button>
+          <button class="avatar-btn" type="button" data-avatar-index="5" aria-pressed="false" aria-label="HEAVY 남성 앞으로 불러오기">
+            <img src="./assets/cast/heavy_m_avatar.png" alt="" width="256" height="256">
+            <span class="avatar-btn__code">HM</span>
+            <span class="avatar-btn__tip">BRING FORWARD · 06</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Bottom Editorial HUD Overlay -->
+      <div class="container cast-hud">
+        <div class="cast-id">
+          <div class="cast-id__meta">
+            <span class="cast-id__swatch" data-hud-swatch data-arch="average" aria-hidden="true"></span>
+            <span data-hud-meta>03 / 06 · GROUND COMBO</span>
+          </div>
+          <div class="cast-id__title-row">
+            <span class="cast-id__name" data-hud-name>AVERAGE</span>
+            <span class="cast-id__gender" data-hud-gender>여성 · F</span>
+          </div>
+        </div>
+
+        <dl class="cast-specs" aria-live="polite">
+          <div class="spec-plate">
+            <dt>전용 특기</dt>
+            <dd data-hud-specialty>대시 캔슬 · 가슴 높이 바운드</dd>
+          </div>
+          <div class="spec-plate">
+            <dt>시그니처 콤보</dt>
+            <dd class="is-combo" data-hud-combo>C › C › X(바운드) › 대시</dd>
+          </div>
+          <div class="spec-plate">
+            <dt>제약</dt>
+            <dd data-hud-limit>불가: 점프캔슬 · OTG</dd>
+          </div>
+        </dl>
+
+        <div class="cast-cta-col">
+          <a class="btn btn--pill-dark" href="https://github.com/emped-team/emped-team.github.io/releases/download/v2.1.4/HeroCraft.exe">HeroCraft.exe 내려받기 +</a>
+          <a class="cast-studio-link" href="https://github.com/emped-team/emped-team.github.io/releases/download/v2.1.4/HeroCraft_Studio.exe">HeroCraft_Studio.exe (v2.1.4)</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════════════════════
+         ACT 2 · [LIGHT #F4F3EF] FULL LINEUP — 6바디 횡렬 갤러리
+         ══════════════════════════════════════════════════════════════════════ -->
+    <section class="band-light lineup-section" id="lineup" aria-labelledby="lineup-title">
+      <div class="lineup-watermark" aria-hidden="true">BIOFORGE</div>
+
       <div class="container">
-        <div class="hero__copy">
-          <p class="label">BioForge · 2인 인디 AI 게임 스튜디오</p>
-          <h1 id="hero-title">AI 검증 기술을 직접 만들고, 그 위에서 3D 액션 게임을 깎아내는 2인 스튜디오.</h1>
-          <p class="hero__lead">눈대중 대신 실측으로 게임을 통과시킵니다. 전투 판정, 그래픽 메모리, 멀티플레이 동기화를 숫자로 재는 도구를 만들고, 그 도구로 HeroCraft를 다듬습니다.</p>
-          <div class="hero__actions">
-            <a class="btn" href="./intelligence/index.html">스킬관 둘러보기</a>
-            <a class="btn btn--ghost" href="./herocraft/index.html">HeroCraft 내려받기</a>
+        <div class="lineup-head">
+          <div>
+            <p class="label">FULL LINEUP · 3 ARCHETYPES × 2</p>
+            <h2 id="lineup-title">여섯 바디, 세 가지 전투 문법.</h2>
+          </div>
+          <p>어느 바디를 눌러도 위 무대 정면으로 돌아섭니다. 체형마다 혼자만 쓸 수 있는 기술과 못 하는 기술이 뚜렷합니다.</p>
+        </div>
+
+        <div class="lineup-row" role="group" aria-label="6바디 전체 라인업">
+          <button class="lineup-item" type="button" data-lineup-index="0" aria-current="false">
+            <span class="lineup-item__art"><img src="./assets/cast/slender_f.png" alt="SLENDER 여성" width="900" height="1350" loading="lazy"></span>
+            <span class="lineup-item__meta"><span class="lineup-item__idx">01 / 06</span><span class="lineup-item__name">SLENDER F</span><span class="lineup-item__sub">공중전</span></span>
+          </button>
+          <button class="lineup-item" type="button" data-lineup-index="1" aria-current="false">
+            <span class="lineup-item__art"><img src="./assets/cast/slender_m.png" alt="SLENDER 남성" width="900" height="1350" loading="lazy"></span>
+            <span class="lineup-item__meta"><span class="lineup-item__idx">02 / 06</span><span class="lineup-item__name">SLENDER M</span><span class="lineup-item__sub">공중전</span></span>
+          </button>
+          <button class="lineup-item" type="button" data-lineup-index="2" aria-current="true">
+            <span class="lineup-item__art"><img src="./assets/cast/average_f.png" alt="AVERAGE 여성" width="900" height="1350" loading="lazy"></span>
+            <span class="lineup-item__meta"><span class="lineup-item__idx">03 / 06</span><span class="lineup-item__name">AVERAGE F</span><span class="lineup-item__sub">지상 콤보</span></span>
+          </button>
+          <button class="lineup-item" type="button" data-lineup-index="3" aria-current="false">
+            <span class="lineup-item__art"><img src="./assets/cast/average_m.png" alt="AVERAGE 남성" width="900" height="1350" loading="lazy"></span>
+            <span class="lineup-item__meta"><span class="lineup-item__idx">04 / 06</span><span class="lineup-item__name">AVERAGE M</span><span class="lineup-item__sub">지상 콤보</span></span>
+          </button>
+          <button class="lineup-item" type="button" data-lineup-index="4" aria-current="false">
+            <span class="lineup-item__art"><img src="./assets/cast/heavy_f.png" alt="HEAVY 여성" width="900" height="1350" loading="lazy"></span>
+            <span class="lineup-item__meta"><span class="lineup-item__idx">05 / 06</span><span class="lineup-item__name">HEAVY F</span><span class="lineup-item__sub">다운 추격</span></span>
+          </button>
+          <button class="lineup-item" type="button" data-lineup-index="5" aria-current="false">
+            <span class="lineup-item__art"><img src="./assets/cast/heavy_m.png" alt="HEAVY 남성" width="900" height="1350" loading="lazy"></span>
+            <span class="lineup-item__meta"><span class="lineup-item__idx">06 / 06</span><span class="lineup-item__name">HEAVY M</span><span class="lineup-item__sub">다운 추격</span></span>
+          </button>
+        </div>
+
+        <div class="arch-strip">
+          <div class="arch-col" data-arch="slender">
+            <div class="arch-col__top"><h3>SLENDER</h3><span class="arch-col__tag">공중전 · 점프 캔슬</span></div>
+            <p>공격 도중 V로 점프 캔슬해 공중 추격으로 이어갑니다. 대시 캔슬·바운드·OTG 불가.</p>
+            <span class="arch-col__combo">C › X › V › C › C › C › X</span>
+          </div>
+          <div class="arch-col" data-arch="average">
+            <div class="arch-col__top"><h3>AVERAGE</h3><span class="arch-col__tag">지상 콤보 · 바운드</span></div>
+            <p>내려찍어 상대를 가슴 높이(1.05m)로 튕겨 올린 뒤 대시 캔슬로 받아칩니다. 점프캔슬·OTG 불가.</p>
+            <span class="arch-col__combo">C › C › X(바운드) › 대시</span>
+          </div>
+          <div class="arch-col" data-arch="heavy">
+            <div class="arch-col__top"><h3>HEAVY</h3><span class="arch-col__tag">다운 추격 · OTG</span></div>
+            <p>쓰러진 상대를 땅찍기와 땅긁기로 끝까지 추격합니다. 점프캔슬·대시캔슬·바운드 불가.</p>
+            <span class="arch-col__combo">X › C › X(다운) › 땅찍</span>
           </div>
         </div>
       </div>
-      <p class="hero__hint label" aria-hidden="true">드래그해서 돌려 보기</p>
     </section>
 
-    <section class="section" aria-labelledby="portals-title">
+    <!-- ══════════════════════════════════════════════════════════════════════
+         HARD CUT → ACT 3 · [DARK #0C0D10] PLAY & DOWNLOAD THEATER
+         ══════════════════════════════════════════════════════════════════════ -->
+    <section class="band-dark section hard-cut" id="play" aria-labelledby="play-title">
       <div class="container">
         <div class="section__head">
-          <h2 id="portals-title">두 개의 문</h2>
-          <p>기술이 궁금하면 Intelligence, 게임을 하러 왔으면 HeroCraft.</p>
+          <p class="label">PLAY &amp; DOWNLOAD · FORWARD+ 1.00×</p>
+          <h2 id="play-title">압축 해제 없는 단일 EXE. 켜면 바로 서울 서버 대전.</h2>
+          <p>Windows PC Native Godot 4.7.2 Forward+. 1.00× 정속 실플레이 영상과 자동 업데이트 실행기를 지금 내려받으세요.</p>
         </div>
-        <div class="portals">
-          <a class="door door--intel" href="./intelligence/index.html">
-            <div class="door__top"><span class="label">검증 기술</span><span class="door__go" aria-hidden="true">→</span></div>
-            <svg class="door__sketch" viewBox="0 0 150 80" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M4 72h142"/>
-              <circle cx="30" cy="16" r="5"/><path d="M30 21v26M30 26l12 6 13-4M30 26l-8 8 4 8M30 47l8 13-1 12M30 47l-9 14-5 11"/>
-              <rect class="is-accent" x="96" y="18" width="18" height="18" stroke="currentColor" stroke-dasharray="3 3"/>
-              <path class="is-accent" d="M57 28h37M57 24v8M94 24v8" stroke="currentColor"/>
-            </svg>
-            <div>
-              <h3 class="door__title">BioForge Intelligence</h3>
-              <p class="door__desc">독자 AI 스킬관 · 9:16 시연 쇼츠 · 리서치 위키</p>
-              <dl class="door__ledger">
-                <div><dt>99/99</dt><dd>전투 기술 판정 통과</dd></div>
-                <div><dt>34/34</dt><dd>치트 차단기 자체 검증</dd></div>
-                <div><dt>189</dt><dd>클립 뼈대 실측</dd></div>
-              </dl>
+
+        <div class="play-grid">
+          <!-- Main 16:9 1.00x Theater -->
+          <div class="player">
+            <div class="player__screen">
+              <video data-player src="./assets/media/v200_ls_bounce_5s.mp4" poster="./assets/media/v200_ls_bounce_5s.jpg" controls muted loop playsinline preload="metadata"></video>
             </div>
+            <p class="player__bar mono">
+              <b data-player-title>가슴 높이 바운드 콤보</b>
+              <span data-player-meta>1.00× 정속 · 30FPS · 5.80초</span>
+            </p>
+            <div class="playlist">
+              <button class="clip" type="button" aria-pressed="true" data-title="가슴 높이 바운드 콤보" data-meta="1.00× 정속 · 30FPS · 5.80초" data-src="./assets/media/v200_ls_bounce_5s.mp4" data-poster="./assets/media/v200_ls_bounce_5s.jpg">
+                <img src="./assets/media/v200_ls_bounce_5s.jpg" alt="" width="58" height="34" loading="lazy">바운드 콤보
+              </button>
+              <button class="clip" type="button" aria-pressed="false" data-title="HeroCraft Studio 모션 고르기" data-meta="1.00× 정속 · 30FPS · 5.80초 · 2,000종 카탈로그" data-src="./assets/media/v200_studio_browser_5s.mp4" data-poster="./assets/media/v200_studio_browser_5s.jpg">
+                <img src="./assets/media/v200_studio_browser_5s.jpg" alt="" width="58" height="34" loading="lazy">Studio 모션
+              </button>
+              <button class="clip" type="button" aria-pressed="false" data-title="HeroCraft Studio 이펙트 입히기" data-meta="1.00× 정속 · 30FPS · 5.80초 · 비형광 VFX 8종" data-src="./assets/media/v200_studio_vfx_5s.mp4" data-poster="./assets/media/v200_studio_vfx_5s.jpg">
+                <img src="./assets/media/v200_studio_vfx_5s.jpg" alt="" width="58" height="34" loading="lazy">Studio 이펙트
+              </button>
+            </div>
+          </div>
+
+          <!-- Download Rail + Left-Hand 4-Key Summary -->
+          <div class="build-rail">
+            <div class="build-box">
+              <div class="build__ver">
+                <strong>v2.1.4</strong>
+                <span class="mono">2026-12-10 · 단일 EXE 자동 업데이트</span>
+              </div>
+              <div class="build__actions">
+                <a class="btn" href="https://github.com/emped-team/emped-team.github.io/releases/download/v2.1.4/HeroCraft.exe">HeroCraft.exe 내려받기 (본게임)</a>
+                <a class="btn btn--ghost" href="https://github.com/emped-team/emped-team.github.io/releases/download/v2.1.4/HeroCraft_Studio.exe">HeroCraft_Studio.exe 내려받기 (모션·피격 도구)</a>
+              </div>
+              <ol class="steps">
+                <li><span class="file">HeroCraft.exe</span>를 내려받아 바로 더블클릭합니다.</li>
+                <li>최초 1회 자동 설치 후, 다음부터는 바뀐 패치만 자동 반영됩니다.</li>
+                <li>온라인 로비에서 <strong>서울 전용 서버(SEUL)</strong> 원클릭으로 1:1 대전합니다.</li>
+              </ol>
+            </div>
+
+            <div class="mini-keys" aria-label="왼손 4키 기본 조작">
+              <p class="label">왼손 4키 조작 요약 · 이동 WASD / 방향키</p>
+              <div class="keys">
+                <div class="keycap"><b>Z</b><span>스킬</span></div>
+                <div class="keycap"><b>X</b><span>강공격</span></div>
+                <div class="keycap"><b>C</b><span>약공격</span></div>
+                <div class="keycap"><b>V</b><span>점프</span></div>
+              </div>
+              <div class="mini-combos">
+                <span><kbd>X</kbd>+<kbd>C</kbd> 가드</span>
+                <span><kbd>Z</kbd>+<kbd>C</kbd>/<kbd>X</kbd> 특수기</span>
+                <span><kbd>Z</kbd>+<kbd>X</kbd>+<kbd>C</kbd> 필살기</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Compact Latest 3 Patch Lines -->
+        <div class="patch-strip">
+          <div class="patch-strip__head">
+            <h3 class="label">최근 패치 요약</h3>
+            <a class="patch-strip__more" href="./herocraft/index.html">전체 패치 &amp; 조작 상세 →</a>
+          </div>
+          <ol class="timeline">
+            <li class="tl tl--latest">
+              <span class="tl__date mono">2026-12-10</span>
+              <span class="tl__ver mono">v2.1.4</span>
+              <p class="tl__note">서울 전용 서버 멀티 타격음·가드음·바운드 크레이터·콤보 카운터를 싱글과 1:1 복원. 45ms 연타 1타 누락 및 보통 체형 멀티 대시 캔슬 차단 수정.</p>
+            </li>
+            <li class="tl">
+              <span class="tl__date mono">2026-12-10</span>
+              <span class="tl__ver mono">v2.1.3</span>
+              <p class="tl__note">2차 바운드·착지 일어남 모션 제거(1회 바운드 고정) 및 온라인 로비 서울 전용 서버(SEUL) 원클릭 입장 단일화. 게스트 유령 오차 70% 이상 감소.</p>
+            </li>
+            <li class="tl">
+              <span class="tl__date mono">2026-12-10</span>
+              <span class="tl__ver mono">v2.1.2</span>
+              <p class="tl__note">CCC·CXCC·XCC C계열 막타와 슬렌더 공중 X 막타까지 약넉백 다운으로 통일하고 서울 전용 서버 팩 동기화.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════════════════════
+         ACT 4 · [DARK #0C0D10] INTELLIGENCE — "눈대중 대신 실측으로"
+         ══════════════════════════════════════════════════════════════════════ -->
+    <section class="band-dark section" id="intelligence" aria-labelledby="intel-title">
+      <div class="container">
+        <div class="section__head">
+          <p class="label">BIOFORGE INTELLIGENCE · PROPRIETARY VERIFICATION</p>
+          <h2 id="intel-title">눈대중 대신 실측으로.</h2>
+          <p>“잘 된 것 같다”는 통과 기준이 아닙니다. 전투 판정, 그래픽 메모리, 3D 뼈대 역학, 멀티플레이 동기화, 모션 인과를 숫자로 재는 5대 독자 도구를 직접 만들었습니다.</p>
+        </div>
+
+        <dl class="ledger">
+          <div><dt>99/99</dt><dd>전투 기술 판정 통과 (허공 0.30m 이하)</dd></div>
+          <div><dt>34/34 · 47/47</dt><dd>치트 차단기 · 모션 큐레이터 자체 검증</dd></div>
+          <div><dt>−90.6%</dt><dd>서울 전용 서버 팩 다이어트 (217 → 20.5MB)</dd></div>
+          <div><dt>−58.5%</dt><dd>그래픽 메모리(VRAM) 실측 절감</dd></div>
+        </dl>
+
+        <!-- Interactive Spotlight + 5-Skill Switcher -->
+        <div class="spotlight" data-spotlight data-tab="before">
+          <figure class="short" data-controls>
+            <div class="short__stage">
+              <video class="short__video" src="./assets/media/pilot_01_combat_xray_30s.mp4" poster="./assets/media/pilot_01_combat_xray_30s.jpg" preload="none" playsinline></video>
+
+              <!-- VRAM Diet Schematic -->
+              <svg class="sch" data-svg="vram" viewBox="0 0 90 160" aria-hidden="true" hidden>
+                <defs><pattern id="home-vram-tiles" width="18" height="18" patternUnits="userSpaceOnUse"><rect class="tile" x="1" y="1" width="16" height="16"/></pattern></defs>
+                <rect class="sch__tiles" x="10" y="22" width="54" height="72" fill="url(#home-vram-tiles)" stroke="none"/>
+                <rect x="70" y="22" width="8" height="72"/>
+                <rect class="sch__bar-fill" x="70" y="22" width="8" height="72"/>
+                <path class="sch__scan" d="M8 22h58"/>
+              </svg>
+
+              <!-- Netcode X-Ray Schematic -->
+              <svg class="sch" data-svg="netcode" viewBox="0 0 90 160" aria-hidden="true" hidden>
+                <defs><symbol id="home-rig" viewBox="0 0 40 60" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="8" r="4"/><path d="M20 12v20M20 16l8 4 8-3M20 16l-6 6 3 6M20 32l6 11-1 13M20 32l-7 12-4 12"/></symbol></defs>
+                <path d="M8 96h74"/>
+                <circle class="sch__gate" cx="45" cy="66" r="27"/>
+                <use class="sch__host" href="#home-rig" x="25" y="36" width="40" height="60"/>
+                <use class="sch__guest" href="#home-rig" x="25" y="36" width="40" height="60"/>
+                <path d="M10 112h70M10 120h70M10 128h70"/>
+                <circle class="pk" cx="10" cy="112" r="1.8"/><circle class="pk pk--80" cx="10" cy="120" r="1.8"/><circle class="pk pk--140" cx="10" cy="128" r="1.8"/>
+              </svg>
+
+              <p class="plate" data-for="before"><b>2.24 m</b><span>허공에서 난 판정</span></p>
+              <p class="plate" data-for="how"><b>99 기술</b><span>화면 없이 자동 스윕</span></p>
+              <p class="plate" data-for="after"><b>99/99</b><span>허공 판정 0.30m 이하</span></p>
+              <button class="short__play" type="button" aria-label="Combat X-Ray 시연 영상 재생">
+                <span><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2l12 7-12 7z"/></svg></span>
+              </button>
+              <p class="short__error">영상을 불러오지 못했습니다. 새로고침 후 다시 눌러 주세요.</p>
+            </div>
+            <figcaption class="short__meta mono">
+              <b data-spot-meta-title>9:16 쇼츠 · 25.9초 · 소리 있음</b>
+              <span data-spot-meta-sub>1080×1920 · 30FPS</span>
+            </figcaption>
+          </figure>
+
+          <div class="spotlight__rail">
+            <div class="skill-switcher" role="group" aria-label="5대 검증 스킬 선택">
+              <button class="skill-pill" type="button" data-skill-idx="0" aria-selected="true"><b>01</b>Combat X-Ray</button>
+              <button class="skill-pill" type="button" data-skill-idx="1" aria-selected="false"><b>02</b>VRAM Diet</button>
+              <button class="skill-pill" type="button" data-skill-idx="2" aria-selected="false"><b>03</b>Combat Kinematics</button>
+              <button class="skill-pill" type="button" data-skill-idx="3" aria-selected="false"><b>04</b>Netcode X-Ray</button>
+              <button class="skill-pill" type="button" data-skill-idx="4" aria-selected="false"><b>05</b>Motion Choreography</button>
+            </div>
+
+            <div class="spotlight__head">
+              <p class="exhibit__no mono" data-spot-no>Skill 01</p>
+              <h3 class="spotlight__name" data-spot-name>Combat X-Ray</h3>
+              <p class="spotlight__tag" data-spot-tag>전투 판정 투시경 · 99기술 0원 자동 스윕</p>
+            </div>
+
+            <div class="tabs" role="tablist" aria-label="선택된 스킬 단계">
+              <button class="tab" type="button" role="tab" id="spot-t-before" aria-controls="spot-before" data-tab="before" aria-selected="true"><span class="tab__k">Before</span><span class="tab__v">원래 문제</span></button>
+              <button class="tab" type="button" role="tab" id="spot-t-how" aria-controls="spot-how" data-tab="how" aria-selected="false"><span class="tab__k">원리</span><span class="tab__v">30초 설명</span></button>
+              <button class="tab" type="button" role="tab" id="spot-t-after" aria-controls="spot-after" data-tab="after" aria-selected="false"><span class="tab__k">After</span><span class="tab__v">해결 결과</span></button>
+            </div>
+
+            <div class="panel" role="tabpanel" id="spot-before" aria-labelledby="spot-t-before">
+              <h4>Before · 원래 문제</h4>
+              <p>발이 닿지도 않았는데 상대가 맞는 “유령 타격”. 60프레임으로 지나가면 눈으로는 안 보이지만, 실측해 보니 판정이 실제 타격점에서 2.24m 떨어진 허공에 있었습니다.</p>
+            </div>
+            <div class="panel" role="tabpanel" id="spot-how" aria-labelledby="spot-t-how" hidden>
+              <h4>원리 · 30초 설명</h4>
+              <p>게임을 화면 없이 돌려 99개 기술을 전부 자동으로 휘둘러 봅니다. 실제 관절 위치와 판정 위치의 거리를 재고, 0.30m를 넘는 기술만 직각 X-Ray 이미지로 투시합니다. 1단계는 AI 비용 0원으로 돕니다.</p>
+            </div>
+            <div class="panel" role="tabpanel" id="spot-after" aria-labelledby="spot-t-after" hidden>
+              <h4>After · 해결 결과</h4>
+              <p>99/99 전 기술이 허공 판정 0.30m 이하로 정렬됐고, v2.0.0 납품에서도 캡처 198장에 오류 0건. 3D XYZ 치트 차단기 자체 검증 34/34 PASS를 통과했습니다.</p>
+            </div>
+
+            <p class="evidence mono" data-spot-evidence>측정 근거 · v2.0.0 납품 기록, 차단기 self-test 34/34</p>
+          </div>
+        </div>
+
+        <div class="outlinks">
+          <a class="outlink" href="./learning/wiki/index.html">
+            <strong>BioForge Wiki (Quartz 4)</strong>
+            <i aria-hidden="true">→</i>
+            <span>리서치 노트, 실전 오답노트, 게임공학·AI 논문 리뷰</span>
           </a>
-          <a class="door door--game" href="./herocraft/index.html">
-            <div class="door__media"><img src="assets/media/v200_ls_bounce_5s.jpg" alt="HeroCraft 실제 전투 화면. 보통 체형이 상대를 가슴 높이로 띄워 5연타를 넣는 장면." width="960" height="540" loading="lazy"></div>
-            <div class="door__top"><span class="label">우리 게임</span><span class="door__go" aria-hidden="true">→</span></div>
-            <span></span>
-            <div>
-              <h3 class="door__title">BioForge HeroCraft</h3>
-              <p class="door__desc">최신 PC 빌드 다운로드 · 1.00× 정속 플레이 · 개발·검수 포털</p>
-              <dl class="door__ledger">
-                <div><dt>v2.1.4</dt><dd>2026-12-10 납품</dd></div>
-                <div><dt>1.00×</dt><dd>정속 실플레이 5.80초</dd></div>
-                <div><dt>6</dt><dd>바디 (체형 3 × 남·여)</dd></div>
-              </dl>
-            </div>
+          <a class="outlink" href="./intelligence/index.html">
+            <strong>5대 스킬 전체 아카이브</strong>
+            <i aria-hidden="true">→</i>
+            <span>Combat X-Ray부터 Motion Choreography까지 한 페이지에서 비교</span>
           </a>
         </div>
       </div>
     </section>
   </main>
 
+  <!-- ══════════════════════════════════════════════════════════════════════
+       FOOTER · [DARK #0C0D10]
+       ══════════════════════════════════════════════════════════════════════ -->
   <footer class="footer">
     <div class="container footer__in">
-      <span class="wordmark">BioForge</span>
-      <span class="footer__names">임정혁 · 우정원 · Co-Founders, BioForge</span>
+      <div class="footer__brand">
+        <span class="wordmark">
+          <svg class="wordmark__glyph" viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M4 1h9l6 6v9l-3 3H4l-3-3V4z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <path class="wordmark__slash" d="M6 14l8-8" stroke-width="2"/>
+          </svg>
+          BioForge
+        </span>
+        <span class="footer__names">임정혁 · 우정원 · Co-Founders, BioForge</span>
+      </div>
+      <nav class="footer__links mono" aria-label="하단 링크">
+        <a href="./herocraft/index.html">HeroCraft 상세</a>
+        <a href="./intelligence/index.html">Intelligence 스킬관</a>
+        <a href="./learning/wiki/index.html">Wiki</a>
+        <a href="./studio/index.html">Studio Ops</a>
+      </nav>
     </div>
   </footer>
 </body>

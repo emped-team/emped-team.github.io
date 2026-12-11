@@ -4,209 +4,30 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>BioForge · HeroCraft 납품 보고서 · 2026-12-10 09:15</title>
-    <meta name="theme-color" content="#F5F3EE" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0C0D10" />
+    <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css"
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
     />
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
     />
     <link rel="stylesheet" href="../report.css" />
-    <style>
-      /* BioForge × HeroCraft — Frontend Slides Anti-AI-Slop Editorial Refinement */
-      html, body {
-        overflow-x: clip;
-        word-break: keep-all;
-        -moz-osx-font-smoothing: grayscale;
-      }
-      .mono {
-        font-variant-numeric: tabular-nums;
-      }
-      .deck-topbar {
-        height: 52px;
-        border-bottom: 1px solid var(--hairline-strong);
-        background: rgba(245, 243, 238, 0.96);
-      }
-      .deck-brand {
-        font-family: var(--font-display);
-        font-size: 13px;
-        letter-spacing: 0.05em;
-      }
-      .deck-back-link,
-      .btn-primary,
-      .btn-outline,
-      .deck-step-btn,
-      .deck-dot {
-        transition: background-color 0.15s cubic-bezier(0.2, 0, 0, 1),
-          color 0.15s cubic-bezier(0.2, 0, 0, 1),
-          border-color 0.15s cubic-bezier(0.2, 0, 0, 1),
-          transform 0.14s cubic-bezier(0.2, 0, 0, 1);
-      }
-      .deck-back-link:focus-visible,
-      .btn-primary:focus-visible,
-      .btn-outline:focus-visible,
-      .deck-step-btn:focus-visible,
-      .deck-dot:focus-visible {
-        outline: 2px solid var(--vermilion);
-        outline-offset: 2px;
-      }
-      .btn-primary:not(:disabled):active,
-      .btn-outline:not(:disabled):active,
-      .deck-step-btn:not(:disabled):active {
-        transform: scale(0.97);
-      }
-      .slide {
-        padding: 68px 20px 68px;
-      }
-      .slide-inner {
-        max-width: 1080px;
-        gap: 18px;
-      }
-      .slide-title {
-        font-size: clamp(24px, 4.2vw, 40px);
-        line-height: 1.16;
-        letter-spacing: -0.028em;
-        text-wrap: balance;
-      }
-      .cover-card {
-        background: var(--paper-card);
-        color: var(--ink);
-        border: 1px solid var(--ink);
-        border-top: 3px solid var(--vermilion);
-        border-left: 1px solid var(--ink);
-        border-radius: 2px;
-        padding: clamp(24px, 4.5vw, 44px);
-        gap: 18px;
-        box-shadow: 0 1px 2px rgba(20, 21, 26, 0.05), 0 16px 36px rgba(20, 21, 26, 0.07);
-      }
-      .cover-id {
-        color: var(--ink-soft);
-        font-weight: 600;
-      }
-      .verdict-badge {
-        background: var(--obsidian);
-        color: #FFFFFF;
-        border-width: 1px;
-        font-size: 12px;
-        padding: 5px 12px;
-      }
-      .cover-title {
-        color: var(--ink);
-        font-size: clamp(26px, 5vw, 44px);
-        line-height: 1.14;
-        letter-spacing: -0.03em;
-        text-wrap: balance;
-      }
-      .cover-summary {
-        color: var(--ink-muted);
-        font-size: clamp(15px, 2.2vw, 18px);
-        line-height: 1.62;
-        max-width: 66ch;
-        text-wrap: pretty;
-      }
-      .cover-meta-row {
-        padding-top: 14px;
-        border-top: 1px solid var(--hairline);
-        color: var(--ink-muted);
-      }
-      .meta-chip {
-        background: var(--paper);
-        border: 1px solid var(--hairline-strong);
-        color: var(--ink);
-        font-weight: 600;
-      }
-      .change-card,
-      .showcase-card {
-        border: 1px solid var(--hairline-strong);
-        box-shadow: 0 1px 2px rgba(20, 21, 26, 0.04);
-      }
-      .slide-dark .showcase-card {
-        border-color: var(--obsidian-border);
-      }
-      .video-pane {
-        outline: 1px solid oklch(0 0 0 / 0.1);
-        outline-offset: -1px;
-      }
-      .slide-dark .video-pane {
-        outline-color: oklch(1 0 0 / 0.1);
-      }
-      .key-card {
-        border: 1px solid var(--hairline-strong);
-        box-shadow: none;
-        padding: 12px 14px;
-        gap: 6px;
-      }
-      .gate-row {
-        padding: 12px 16px;
-        border-left: 2px solid var(--obsidian-border);
-      }
-      .gate-row.is-pass {
-        border-left-color: var(--led-pass);
-      }
-      .gate-row.is-fail {
-        border-left-color: var(--vermilion);
-      }
-      @media (prefers-reduced-motion: no-preference) {
-        @keyframes bioforgeSlideIn {
-          from { opacity: 0; transform: translateY(10px); }
-          to { opacity: 1; transform: translateY(0); }
-        }
-        .slide-inner > * {
-          animation: bioforgeSlideIn 0.28s cubic-bezier(0.2, 0, 0, 1) both;
-        }
-        .slide-inner > *:nth-child(2) { animation-delay: 45ms; }
-        .slide-inner > *:nth-child(3) { animation-delay: 90ms; }
-        .slide-inner > *:nth-child(4) { animation-delay: 135ms; }
-      }
-      .cover-layout {
-        display: grid;
-        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-        gap: 22px;
-        align-items: center;
-      }
-      .cover-copy-col {
-        display: flex;
-        flex-direction: column;
-        gap: 14px;
-        min-width: 0;
-      }
-      .cover-clip-card {
-        display: flex;
-        flex-direction: column;
-        gap: 6px;
-        min-width: 0;
-      }
-      .cover-clip-caption {
-        margin: 0;
-        font-size: 11.5px;
-        line-height: 1.45;
-        color: var(--ink-soft);
-      }
-      @media (max-width: 860px) {
-        .cover-layout {
-          grid-template-columns: minmax(0, 1fr);
-          gap: 16px;
-        }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .slide-inner > * { animation: none; }
-        .deck-back-link, .btn-primary, .btn-outline, .deck-step-btn, .deck-dot { transition: none; }
-      }
-    </style>
   </head>
   <body>
     <header class="deck-topbar">
-      <a class="deck-brand mono" href="../../#deliveries">
+      <a class="deck-brand mono" href="../../studio/">
         <span class="deck-brand-dot" aria-hidden="true"></span>
         <span>BIOFORGE // DELIVERY</span>
       </a>
       <span class="deck-counter mono" id="deck-counter">01 / 06</span>
-      <a class="deck-back-link mono" href="../../#deliveries">캘린더 ←</a>
+      <a class="deck-back-link mono" href="../../studio/">Studio Ops ←</a>
     </header>
 
     <main class="deck-scroller" id="deck-scroller">
@@ -221,9 +42,9 @@
             <div class="cover-layout">
               <div class="cover-copy-col">
                 <h1 class="cover-title">HeroCraft v1.6.1 · 브랜드 단일 통일 · ZIP support/ 정리 &amp; .pck 77.6% 다이어트(229MB) · 루트 2종 런처 · HeroCraft Studio 대청소</h1>
-                <p class="cover-summary">BioForge × HeroCraft v1.6.1(40403fd) 긴급 P0 대청소 릴리즈! (1) 공식 게임명 HeroCraft 단일 통일(project.godot config/name=&#x27;HeroCraft&#x27; · main.gd 창제목 · 로비 좌상단 ▌ HEROCRAFT 단일 로고 · AGENTS.md · doc_guardian PASS), (2) HeroCraft.pck 77.56% 다이어트(1,020.63 MB → 229.01 MB, godot_test/*·outfits/*·avatar_v4_direct/* 익스포트 제외 + 정원 락 0-diff) &amp; HeroCraft-win64.zip 75.42% 감량(1,020.77 MB → 250.93 MB, 루트에는 HeroCraft.exe + HeroCraft.pck만 노출, 호환/업데이트/매니페스트는 support/ 하위 격리 · --main-pack 8/8 리소스 누락 0건 · 구형 build/ 2.97 GB 정리), (3) 루트 .bat 4종 → HeroCraft_실행.bat / HeroCraft_스튜디오.bat 2종 통합(7/7 --smoke PASS), (4) HeroCraft Studio 대청소(상단 &#x27;HeroCraft Studio&#x27; + 단일 [초기화] · ① 모션 브라우저 슬롯 맞춤 스마트 필터 C1 58종·CCX 77종·VC 27종 + [전체 모션 보기] 토글 · [즉시] 및 영문 본명 제거 → &#x27;왼손/오른손/오른발&#x27; 한국어 표기), (5) 전체 병렬 QA 38/38(374s FAILED=0 EXIT=0) · ui_slop_critic(백화/네온 0.0%) · Dual Carbon Auditors 동반 APPROVE! [토큰 원장] 13.01M / 15.0M OK (총괄 6.43M · 병렬/감사 5.80M · 비서 776.9K · 활성 262.3m).</p>
+                <p class="cover-summary">BioForge × HeroCraft v1.6.1(40403fd) 긴급 P0 대청소 릴리즈! (1) 공식 게임명 HeroCraft 단일 통일(project.godot config/name=&#x27;HeroCraft&#x27; · 내부 모듈 창제목 · 로비 좌상단 ▌ HEROCRAFT 단일 로고 · AGENTS.md · doc_guardian PASS), (2) HeroCraft.pck 77.56% 다이어트(1,020.63 MB → 229.01 MB, 내부 영역·outfits/*·avatar_v4_direct/* 익스포트 제외 + 정원 락 0-diff) &amp; HeroCraft-win64.zip 75.42% 감량(1,020.77 MB → 250.93 MB, 루트에는 HeroCraft.exe + HeroCraft.pck만 노출, 호환/업데이트/매니페스트는 support/ 하위 격리 · --main-pack 8/8 리소스 누락 0건 · 구형 build/ 2.97 GB 정리), (3) 루트 .bat 4종 → HeroCraft_실행.bat / HeroCraft_스튜디오.bat 2종 통합(7/7 --smoke PASS), (4) HeroCraft Studio 대청소(상단 &#x27;HeroCraft Studio&#x27; + 단일 [초기화] · ① 모션 브라우저 슬롯 맞춤 스마트 필터 C1 58종·CCX 77종·VC 27종 + [전체 모션 보기] 토글 · [즉시] 및 영문 본명 제거 → &#x27;왼손/오른손/오른발&#x27; 한국어 표기), (5) 전체 병렬 QA 38/38(374s FAILED=0 EXIT=0) · ui_slop_critic(백화/네온 0.0%) · Dual Carbon Auditors 동반 APPROVE! [토큰 원장] 13.01M / 15.0M OK (총괄 6.43M · 병렬/감사 5.80M · 비서 776.9K · 활성 262.3m).</p>
               </div>
-              <div class="cover-clip-card"><div class="video-pane"><span class="video-pane-label mono is-after">HEROCRAFT V1.6.1 · 1.00× REAL-TIME (5.80S)</span><video autoplay muted loop playsinline preload="metadata" poster="../../assets/clips/v160_ls_bounce_3s.jpg"><source src="../../assets/clips/v160_ls_bounce_3s.mp4" type="video/mp4" /></video><div class="video-placeholder mono" hidden><span>영상은 배포본에서 재생</span><span>v160_ls_bounce_3s.mp4</span></div></div><p class="cover-clip-caption mono">HeroCraft v1.6.1 · 250.93MB 초경량 패키지로 바로 즐기는 1.00× 리얼타임 정속 4단계 바운드 &amp; 전투 제작 스튜디오</p></div>
+              <div class="cover-clip-card"><div class="video-pane"><span class="video-pane-label mono is-after">HEROCRAFT V1.6.1 · 1.00× REAL-TIME (5.80S)</span><video autoplay muted loop playsinline preload="metadata" poster="../../assets/media/v200_ls_bounce_5s.jpg"><source src="../../assets/media/v200_ls_bounce_5s.mp4" type="video/mp4" /></video><div class="video-placeholder mono" hidden><span>영상은 배포본에서 재생</span><span>v200_ls_bounce_5s.mp4</span></div></div><p class="cover-clip-caption mono">HeroCraft v1.6.1 · 250.93MB 초경량 패키지로 바로 즐기는 1.00× 리얼타임 정속 4단계 바운드 &amp; 전투 제작 스튜디오</p></div>
             </div>
             <div class="cover-meta-row mono">
               <span class="meta-chip">STUDIO BioForge</span>
@@ -231,44 +52,44 @@
               <span class="meta-chip">SLOT 09:15 KST</span>
               <span class="meta-chip">BUILT 2026-12-10 09:18 KST</span>
             </div>
-            <div class="cta-row" style="margin-top:14px;"><a class="btn-primary" href="https://github.com/emped-team/emped-team.github.io/releases/download/v1.6.1/HeroCraft-win64.zip" target="_blank" rel="noopener">Windows PC 다운로드 (HeroCraft.exe · Forward+) ↓</a><a class="btn-outline" href="https://emped-team.github.io/emped/studio/review/" target="_blank" rel="noopener">웹 빠른 확인 (Preview) ↗</a></div>
+            <div class="cta-row"><a class="btn-primary" href="https://github.com/emped-team/emped-team.github.io/releases/download/v1.6.1/HeroCraft-win64.zip" target="_blank" rel="noopener">Windows PC 다운로드 (HeroCraft) ↓</a><a class="btn-outline" href="../../herocraft/">HeroCraft 포털 보기</a></div>
           </div>
-          <p class="slide-lead mono">아래로 스와이프하거나 → 키로 슬라이드를 넘기세요.</p>
+          <p class="slide-lead mono">아래로 스크롤하거나 → 키로 슬라이드를 넘기세요.</p>
         </div>
       </section>
 
-      <!-- Slide 2: Top 3 Changes (Before / After Video) -->
-      <section class="slide" aria-label="핵심 변경 3장">
+      <!-- Slide 2: Top 3 Changes -->
+      <section class="slide slide-alt" aria-label="핵심 변경 3장">
         <div class="slide-inner">
-          <span class="slide-kicker mono">02 / CORE CHANGES (BEFORE · AFTER)</span>
+          <span class="slide-kicker mono">02 / CORE CHANGES</span>
           <h2 class="slide-title">핵심 변경 3장</h2>
           <div class="changes-grid">
-            <article class="change-card"><div class="card-head"><span>[대청소 #1] HeroCraft 단일 명칭 통일 &amp; 루트 실행기 2종 심플 통합</span><span class="card-tag mono">HEROCRAFT UNIFIED · 2 ROOT LAUNCHERS · 7/7 SMOKE</span></div><div class="split-videos is-single"><div class="video-pane"><span class="video-pane-label mono is-after">AFTER</span><video autoplay muted loop playsinline preload="metadata" poster="./media/v160_ls_bounce_3s.jpg"><source src="./media/v160_ls_bounce_3s.mp4" type="video/mp4" /></video><div class="video-placeholder mono" hidden><span>영상은 배포본에서 재생</span><span>v160_ls_bounce_3s.mp4</span></div></div></div><p class="card-caption">project.godot config/name=&#x27;HeroCraft&#x27;, 로비 좌상단 ▌ HEROCRAFT 단일 lockup, 창 제목 &#x27;HeroCraft&#x27;로 통일했습니다. 루트 .bat도 HeroCraft_실행.bat(1. 바로 실행 / 2. 1인 멀티 스파링 / 3. 1PC 2인 로컬 멀티)과 HeroCraft_스튜디오.bat 딱 2종으로 합치고 7/7 --smoke 검증을 통과했습니다.</p><p class="before-note mono">이전: project.godot/로비/스튜디오 제목 혼재 및 루트에 실행_*.bat 4개 난립</p></article>
-<article class="change-card"><div class="card-head"><span>[대청소 #2] .pck 77.6% 다이어트(229MB) &amp; .zip 루트 2파일 + support/ 격리</span><span class="card-tag mono">229MB PCK (-77.6%) · 250.9MB ZIP · SUPPORT/ SUBDIR</span></div><div class="split-videos is-single"><div class="video-pane"><span class="video-pane-label mono is-after">AFTER</span><video autoplay muted loop playsinline preload="metadata" poster="./media/v160_studio_browser_3s.jpg"><source src="./media/v160_studio_browser_3s.mp4" type="video/mp4" /></video><div class="video-placeholder mono" hidden><span>영상은 배포본에서 재생</span><span>v160_studio_browser_3s.mp4</span></div></div></div><p class="card-caption">export_presets.cfg에서 중복 godot_test/*와 미사용 outfits/*/avatar_v4_direct/*를 제외해 .pck 1,020.63→229.01 MB(-77.56%), .zip 250.93 MB(-75.42%)로 감량하고, 구형 build/ 2.97 GB를 정리했습니다. 압축 루트에는 HeroCraft.exe + HeroCraft.pck만 노출하고 보조 스크립트·매니페스트는 support/ 안으로 숨겼으며, --main-pack 8/8 실부팅 리소스 누락 0건 및 핫패처 5단계 셀프테스트를 통과했습니다.</p><p class="before-note mono">이전: 1,020MB 중복 에셋 패킹 및 압축 해제 시 루트에 6개 잡파일(.ps1/.json/.bat) 노출</p></article>
-<article class="change-card"><div class="card-head"><span>[대청소 #3] HeroCraft Studio UI 군더더기 제거 · 스마트 필터 &amp; 한국어 본명</span><span class="card-tag mono">HEROCRAFT STUDIO · 1-BTN RESET · SMART FILTER</span></div><div class="split-videos is-single"><div class="video-pane"><span class="video-pane-label mono is-after">AFTER</span><video autoplay muted loop playsinline preload="metadata" poster="./media/v160_studio_vfx_3s.jpg"><source src="./media/v160_studio_vfx_3s.mp4" type="video/mp4" /></video><div class="video-placeholder mono" hidden><span>영상은 배포본에서 재생</span><span>v160_studio_vfx_3s.mp4</span></div></div></div><p class="card-caption">상단 타이틀을 &#x27;HeroCraft Studio&#x27;로 정돈하고 [초기화] 버튼 1개로 통합했습니다. ① 모션 브라우저는 슬롯·체형·무기 맞춤 공격 모션만 기본 표시(C1 58종·CCX 77종·VC 27종 + [전체 모션 보기] 토글)하며, [즉시] 접두사와 영문 본명을 제거해 &#x27;[보통] C1 정통 왼손 잽 (0.73초 · 왼손)&#x27;처럼 깔끔한 한국어로 정리했습니다.</p><p class="before-note mono">이전: &#x27;BIOFORGE // COMBAT AUTHORING STUDIO&#x27;, 리셋 버튼 2개 중복, 371줄 전부/영어 본명/[즉시] 노출</p></article>
+            <article class="change-card"><div class="card-head"><span>[대청소 #1] HeroCraft 단일 명칭 통일 &amp; 루트 실행기 2종 심플 통합</span><span class="card-tag mono">HEROCRAFT UNIFIED · 2 ROOT LAUNCHERS · 7/7 SMOKE</span></div><div class="split-videos is-single"><div class="video-pane"><span class="video-pane-label mono is-after">AFTER</span><video autoplay muted loop playsinline preload="metadata" poster="../../assets/media/v200_ls_bounce_5s.jpg"><source src="../../assets/media/v200_ls_bounce_5s.mp4" type="video/mp4" /></video><div class="video-placeholder mono" hidden><span>영상은 배포본에서 재생</span><span>v200_ls_bounce_5s.mp4</span></div></div></div><p class="card-caption">project.godot config/name=&#x27;HeroCraft&#x27;, 로비 좌상단 ▌ HEROCRAFT 단일 lockup, 창 제목 &#x27;HeroCraft&#x27;로 통일했습니다. 루트 .bat도 HeroCraft_실행.bat(1. 바로 실행 / 2. 1인 멀티 스파링 / 3. 1PC 2인 로컬 멀티)과 HeroCraft_스튜디오.bat 딱 2종으로 합치고 7/7 --smoke 검증을 통과했습니다.</p><p class="before-note mono">이전: project.godot/로비/스튜디오 제목 혼재 및 루트에 실행_*.bat 4개 난립</p></article>
+<article class="change-card"><div class="card-head"><span>[대청소 #2] .pck 77.6% 다이어트(229MB) &amp; .zip 루트 2파일 + support/ 격리</span><span class="card-tag mono">229MB PCK (-77.6%) · 250.9MB ZIP · SUPPORT/ SUBDIR</span></div><div class="split-videos is-single"><div class="video-pane"><span class="video-pane-label mono is-after">AFTER</span><video autoplay muted loop playsinline preload="metadata" poster="../../assets/media/v200_studio_browser_5s.jpg"><source src="../../assets/media/v200_studio_browser_5s.mp4" type="video/mp4" /></video><div class="video-placeholder mono" hidden><span>영상은 배포본에서 재생</span><span>v200_studio_browser_5s.mp4</span></div></div></div><p class="card-caption">export_presets.cfg에서 중복 내부 영역와 미사용 outfits/*/avatar_v4_direct/*를 제외해 .pck 1,020.63→229.01 MB(-77.56%), .zip 250.93 MB(-75.42%)로 감량하고, 구형 build/ 2.97 GB를 정리했습니다. 압축 루트에는 HeroCraft.exe + HeroCraft.pck만 노출하고 보조 스크립트·매니페스트는 support/ 안으로 숨겼으며, --main-pack 8/8 실부팅 리소스 누락 0건 및 핫패처 5단계 셀프테스트를 통과했습니다.</p><p class="before-note mono">이전: 1,020MB 중복 에셋 패킹 및 압축 해제 시 루트에 6개 잡파일(.ps1/.json/.bat) 노출</p></article>
+<article class="change-card"><div class="card-head"><span>[대청소 #3] HeroCraft Studio UI 군더더기 제거 · 스마트 필터 &amp; 한국어 본명</span><span class="card-tag mono">HEROCRAFT STUDIO · 1-BTN RESET · SMART FILTER</span></div><div class="split-videos is-single"><div class="video-pane"><span class="video-pane-label mono is-after">AFTER</span><video autoplay muted loop playsinline preload="metadata" poster="../../assets/media/v200_studio_vfx_5s.jpg"><source src="../../assets/media/v200_studio_vfx_5s.mp4" type="video/mp4" /></video><div class="video-placeholder mono" hidden><span>영상은 배포본에서 재생</span><span>v200_studio_vfx_5s.mp4</span></div></div></div><p class="card-caption">상단 타이틀을 &#x27;HeroCraft Studio&#x27;로 정돈하고 [초기화] 버튼 1개로 통합했습니다. ① 모션 브라우저는 슬롯·체형·무기 맞춤 공격 모션만 기본 표시(C1 58종·CCX 77종·VC 27종 + [전체 모션 보기] 토글)하며, [즉시] 접두사와 영문 본명을 제거해 &#x27;[보통] C1 정통 왼손 잽 (0.73초 · 왼손)&#x27;처럼 깔끔한 한국어로 정리했습니다.</p><p class="before-note mono">이전: &#x27;BIOFORGE // COMBAT AUTHORING STUDIO&#x27;, 리셋 버튼 2개 중복, 371줄 전부/영어 본명/[즉시] 노출</p></article>
           </div>
         </div>
       </section>
 
       <!-- Slide 3: 3-Body Motion Showcase -->
-      <section class="slide slide-dark" aria-label="모션 쇼케이스">
+      <section class="slide" aria-label="모션 쇼케이스">
         <div class="slide-inner">
-          <span class="slide-kicker mono">03 / 3-BODY MOTION SHOWCASE</span>
-          <h2 class="slide-title">3체형 공격→피격→복귀 루프</h2>
+          <span class="slide-kicker mono">03 / 1.00× PLAY SHOWCASE</span>
+          <h2 class="slide-title">1.00× 정속 실플레이 · 스튜디오 캡처</h2>
           <div class="showcase-grid">
-            <article class="showcase-card"><div class="card-head"><span>HeroCraft v1.6.1 1.00× 정속 로스트사가 4단계 고바운드 (229MB 다이어트 패키지)</span><span class="card-tag mono">v160_ls_bounce_3s · 1280×720 30fps · 5.80s (1.42 MiB)</span></div><div class="split-videos is-single"><div class="video-pane"><span class="video-pane-label mono is-after">LOOP 30FPS</span><video autoplay muted loop playsinline preload="metadata" poster="./media/v160_ls_bounce_3s.jpg"><source src="./media/v160_ls_bounce_3s.mp4" type="video/mp4" /></video><div class="video-placeholder mono" hidden><span>영상은 배포본에서 재생</span><span>v160_ls_bounce_3s.mp4</span></div></div></div><p class="card-caption">전투/물리/모션 0-diff 무결성 아래 77.6% 감량된 HeroCraft.pck에서도 동일하게 동작하는 5.80초 1.00× 정속 실플레이 클립입니다.</p></article>
-<article class="showcase-card"><div class="card-head"><span>HeroCraft Studio — 2,000종 카탈로그 &amp; FK 자동 배속 (1.00× 정속)</span><span class="card-tag mono">v160_studio_browser_3s · 1280×720 30fps · 5.80s (879 KiB)</span></div><div class="split-videos is-single"><div class="video-pane"><span class="video-pane-label mono is-after">LOOP 30FPS</span><video autoplay muted loop playsinline preload="metadata" poster="./media/v160_studio_browser_3s.jpg"><source src="./media/v160_studio_browser_3s.mp4" type="video/mp4" /></video><div class="video-placeholder mono" hidden><span>영상은 배포본에서 재생</span><span>v160_studio_browser_3s.mp4</span></div></div></div><p class="card-caption">대청소 전후 스튜디오 핵심 기능을 1.00× 정속으로 담은 5.80초 클립입니다.</p></article>
-<article class="showcase-card"><div class="card-head"><span>HeroCraft Studio — 비형광 VFX 8종 &amp; CC0 SFX 피커 · 즉시 저장 (1.00× 정속)</span><span class="card-tag mono">v160_studio_vfx_3s · 1280×720 30fps · 5.80s (926 KiB)</span></div><div class="split-videos is-single"><div class="video-pane"><span class="video-pane-label mono is-after">LOOP 30FPS</span><video autoplay muted loop playsinline preload="metadata" poster="./media/v160_studio_vfx_3s.jpg"><source src="./media/v160_studio_vfx_3s.mp4" type="video/mp4" /></video><div class="video-placeholder mono" hidden><span>영상은 배포본에서 재생</span><span>v160_studio_vfx_3s.mp4</span></div></div></div><p class="card-caption">비형광 돌 크레이터·충격파 8 VFX &amp; 6 CC0 SFX 1.00× 정속 적용 클립입니다.</p></article>
+            <article class="showcase-card"><div class="card-head"><span>HeroCraft v1.6.1 1.00× 정속 로스트사가 4단계 고바운드 (229MB 다이어트 패키지)</span><span class="card-tag mono">v160_ls_bounce_3s · 1280×720 30fps · 5.80s (1.42 MiB)</span></div><div class="split-videos is-single"><div class="video-pane"><span class="video-pane-label mono is-after">LOOP 30FPS</span><video autoplay muted loop playsinline preload="metadata" poster="../../assets/media/v200_ls_bounce_5s.jpg"><source src="../../assets/media/v200_ls_bounce_5s.mp4" type="video/mp4" /></video><div class="video-placeholder mono" hidden><span>영상은 배포본에서 재생</span><span>v200_ls_bounce_5s.mp4</span></div></div></div><p class="card-caption">전투/물리/모션 0-diff 무결성 아래 77.6% 감량된 HeroCraft.pck에서도 동일하게 동작하는 5.80초 1.00× 정속 실플레이 클립입니다.</p></article>
+<article class="showcase-card"><div class="card-head"><span>HeroCraft Studio — 2,000종 카탈로그 &amp; FK 자동 배속 (1.00× 정속)</span><span class="card-tag mono">v160_studio_browser_3s · 1280×720 30fps · 5.80s (879 KiB)</span></div><div class="split-videos is-single"><div class="video-pane"><span class="video-pane-label mono is-after">LOOP 30FPS</span><video autoplay muted loop playsinline preload="metadata" poster="../../assets/media/v200_studio_browser_5s.jpg"><source src="../../assets/media/v200_studio_browser_5s.mp4" type="video/mp4" /></video><div class="video-placeholder mono" hidden><span>영상은 배포본에서 재생</span><span>v200_studio_browser_5s.mp4</span></div></div></div><p class="card-caption">대청소 전후 스튜디오 핵심 기능을 1.00× 정속으로 담은 5.80초 클립입니다.</p></article>
+<article class="showcase-card"><div class="card-head"><span>HeroCraft Studio — 비형광 VFX 8종 &amp; CC0 SFX 피커 · 즉시 저장 (1.00× 정속)</span><span class="card-tag mono">v160_studio_vfx_3s · 1280×720 30fps · 5.80s (926 KiB)</span></div><div class="split-videos is-single"><div class="video-pane"><span class="video-pane-label mono is-after">LOOP 30FPS</span><video autoplay muted loop playsinline preload="metadata" poster="../../assets/media/v200_studio_vfx_5s.jpg"><source src="../../assets/media/v200_studio_vfx_5s.mp4" type="video/mp4" /></video><div class="video-placeholder mono" hidden><span>영상은 배포본에서 재생</span><span>v200_studio_vfx_5s.mp4</span></div></div></div><p class="card-caption">비형광 돌 크레이터·충격파 8 VFX &amp; 6 CC0 SFX 1.00× 정속 적용 클립입니다.</p></article>
           </div>
         </div>
       </section>
 
-      <!-- Slide 4: 5 Gates + Independent Auditor -->
-      <section class="slide slide-dark" aria-label="납품 관문 현황">
+      <!-- Slide 4: Gates + Independent Auditor -->
+      <section class="slide slide-alt" aria-label="납품 관문 현황">
         <div class="slide-inner">
-          <span class="slide-kicker mono">04 / 5-GATE CHECK &amp; INDEPENDENT AUDITOR</span>
-          <h2 class="slide-title">납품 관문 5개 현황</h2>
-          <div class="gates-list"><div class="gate-row is-pass"><span class="gate-icon mono" aria-hidden="true">✓</span><div class="gate-body"><div class="gate-name">1. 38/38 전체 병렬 QA (최종 통합 코드 40403fd 완주)</div><div class="gate-note">tools/run_qa_parallel.ps1 -SuiteTimeoutSec 420: 38/38 SUITES in 374s | FAILED=0 MISSING=0 | EXIT=0 (verify_solo_sparring_bench 9/0 · verify_v160_lostsaga_bound_and_combat_studio 9/0 · verify_jungwon_92motions_integration 5/0 · godot_test 0-diff).</div></div></div><div class="gate-row is-pass"><span class="gate-icon mono" aria-hidden="true">✓</span><div class="gate-body"><div class="gate-name">2. 229MB 다이어트 .pck / 250.9MB ZIP · support/ 핫패처 &amp; 실부팅 검증</div><div class="gate-note">HeroCraft.pck 1,020.63→229.01 MB(-77.56%, 999 entries, 제외폴더 0건 · jungwon_mount 159건 온전), ZIP 250.93 MB(루트 HeroCraft.exe+HeroCraft.pck 2파일 · support/ 4파일), --main-pack 8/8 PASS(리소스 누락 0), herocraft_patch_launcher -SelfTest 5/5 PASS, 루트 2종 .bat 7/7 --smoke PASS.</div></div></div><div class="gate-row is-pass"><span class="gate-icon mono" aria-hidden="true">✓</span><div class="gate-body"><div class="gate-name">3. v1.6.1 1920×1080 실GPU UI · ui_slop_critic &amp; Dual Carbon Auditors APPROVE</div><div class="gate-note">로비(▌ HEROCRAFT) · HeroCraft Studio Tab1(스마트 필터/단일 초기화/한국어 본명) · Tab2 3종 ui_slop_critic PASS(whiteout=0.0%, neon=0.0%) · [3D-ART-AUDITOR] &amp; [COMBAT-PHYSICS-AUDITOR] 동반 APPROVE (P0=0, P1=0).</div></div></div><div class="gate-row is-pass"><span class="gate-icon mono" aria-hidden="true">✓</span><div class="gate-body"><div class="gate-name">4. 무결성 · 릴스 공유 · 토큰 원장(13.01M / 15.0M OK)</div><div class="gate-note">doc_guardian PASS (public_files=229) · studio_command_bridge --self-test 7/7 EXIT=0 · 정원님 소유 락 diff=0 · 1.00× +0% 릴스 v1.6.0 시사본 연동 유지 · 금일 누적 토큰 13.01M / 15.0M OK (총괄 6.43M · 병렬/감사 5.80M · 비서 776.9K).</div></div></div></div>
+          <span class="slide-kicker mono">04 / QUALITY GATES &amp; INDEPENDENT AUDITOR</span>
+          <h2 class="slide-title">납품 관문 현황</h2>
+          <div class="gates-list"><div class="gate-row is-pass"><span class="gate-icon mono" aria-hidden="true">✓</span><div class="gate-body"><div class="gate-name">1. 38/38 전체 병렬 QA (최종 통합 코드 40403fd 완주)</div><div class="gate-note">내부 모듈 -SuiteTimeoutSec 420: 38/38 SUITES in 374s | FAILED=0 MISSING=0 | EXIT=0 (verify_solo_sparring_bench 9/0 · verify_v160_lostsaga_bound_and_combat_studio 9/0 · verify_jungwon_92motions_integration 5/0 · 공동창업자 샌드박스 0-diff).</div></div></div><div class="gate-row is-pass"><span class="gate-icon mono" aria-hidden="true">✓</span><div class="gate-body"><div class="gate-name">2. 229MB 다이어트 .pck / 250.9MB ZIP · support/ 핫패처 &amp; 실부팅 검증</div><div class="gate-note">HeroCraft.pck 1,020.63→229.01 MB(-77.56%, 999 entries, 제외폴더 0건 · jungwon_mount 159건 온전), ZIP 250.93 MB(루트 HeroCraft.exe+HeroCraft.pck 2파일 · support/ 4파일), --main-pack 8/8 PASS(리소스 누락 0), herocraft_patch_launcher -SelfTest 5/5 PASS, 루트 2종 .bat 7/7 --smoke PASS.</div></div></div><div class="gate-row is-pass"><span class="gate-icon mono" aria-hidden="true">✓</span><div class="gate-body"><div class="gate-name">3. v1.6.1 1920×1080 실GPU UI · ui_slop_critic &amp; Dual Carbon Auditors APPROVE</div><div class="gate-note">로비(▌ HEROCRAFT) · HeroCraft Studio Tab1(스마트 필터/단일 초기화/한국어 본명) · Tab2 3종 ui_slop_critic PASS(whiteout=0.0%, neon=0.0%) · [3D-ART-AUDITOR] &amp; [COMBAT-PHYSICS-AUDITOR] 동반 APPROVE (P0=0, P1=0).</div></div></div><div class="gate-row is-pass"><span class="gate-icon mono" aria-hidden="true">✓</span><div class="gate-body"><div class="gate-name">4. 무결성 · 릴스 공유 · 토큰 원장(13.01M / 15.0M OK)</div><div class="gate-note">doc_guardian PASS (public_files=229) · studio_command_bridge --self-test 7/7 EXIT=0 · 정원님 소유 락 diff=0 · 1.00× +0% 릴스 v1.6.0 시사본 연동 유지 · 금일 누적 토큰 13.01M / 15.0M OK (총괄 6.43M · 병렬/감사 5.80M · 비서 776.9K).</div></div></div></div>
 <div class="auditor-box is-pass"><div class="auditor-label mono">DUAL INDEPENDENT CARBON AUDITORS ([3D-ART-AUDITOR] + [COMBAT-PHYSICS-AUDITOR] · P0=0 P1=0) VERDICT // APPROVE</div><p class="auditor-line">[3D-ART-AUDITOR &amp; COMBAT-PHYSICS-AUDITOR] DUAL APPROVE (P0=0 · P1=0 · 40403fd · 38/38 병렬 QA 374s EXIT=0 · 229.01MB PCK(-77.6%) / 250.93MB ZIP support/ 8/8 실부팅 PASS · ui_slop_critic 0.0% · 7/7 .bat 스모크 PASS).</p></div>
         </div>
       </section>
@@ -280,7 +101,7 @@
           <h2 class="slide-title">3분 테스트 가이드</h2>
           <div class="key-grid">
             <div class="key-card"><span class="key-cap mono">C</span><span class="key-desc">약공격 / 연타 콤보 (C→C→C)</span></div>
-<div class="key-card"><span class="key-cap mono">X</span><span class="key-desc">강공격 (즉발 강타 · 콤보/바운드/OTG)</span></div>
+<div class="key-card"><span class="key-cap mono">X</span><span class="key-desc">강공격 (즉발 강타 · 바운드/OTG)</span></div>
 <div class="key-card"><span class="key-cap mono">X+C</span><span class="key-desc">전방 180° 가드 · 반격</span></div>
 <div class="key-card"><span class="key-cap mono">V</span><span class="key-desc">점프 · 착지 직전 낙법</span></div>
 <div class="key-card"><span class="key-cap mono">Z+C</span><span class="key-desc">조준 약기술 · 견제</span></div>
@@ -289,15 +110,15 @@
           </div>
           <div class="mobile-pad-note">[HeroCraft v1.6.1 대청소 릴리즈] 이제 압축을 풀면 HeroCraft.exe와 HeroCraft.pck(229MB) 딱 2개만 보이며, 배포 용량도 1,020MB → 250.9MB로 75% 줄었습니다. Private 루트도 HeroCraft_실행.bat · HeroCraft_스튜디오.bat 2개로 깔끔히 정리되었습니다.</div>
           <div class="cta-row">
-            <a class="btn-primary" href="https://github.com/emped-team/emped-team.github.io/releases/download/v1.6.1/HeroCraft-win64.zip" target="_blank" rel="noopener">Windows PC 다운로드 (HeroCraft.exe) ↓</a>
-            <a class="btn-outline" href="https://emped-team.github.io/emped/studio/review/" target="_blank" rel="noopener">웹 빠른 확인 (Preview) ↗</a>
-            <a class="btn-outline" href="../../#deliveries">납품 캘린더로</a>
+            <a class="btn-primary" href="https://github.com/emped-team/emped-team.github.io/releases/download/v1.6.1/HeroCraft-win64.zip" target="_blank" rel="noopener">Windows PC 다운로드 ↓</a>
+            <a class="btn-outline" href="../../herocraft/">HeroCraft 포털 보기</a>
+            <a class="btn-outline" href="../../studio/">Studio Ops로 이동</a>
           </div>
         </div>
       </section>
 
       <!-- Slide 6: Remaining Issues & Next Delivery -->
-      <section class="slide slide-dark" aria-label="남은 문제와 다음 납품 예고">
+      <section class="slide slide-alt" aria-label="남은 문제와 다음 납품 예고">
         <div class="slide-inner">
           <span class="slide-kicker mono">06 / REMAINING &amp; NEXT SLOT</span>
           <h2 class="slide-title">남은 문제 · 다음 납품 예고</h2>
@@ -306,8 +127,8 @@
           </ul>
           <div class="next-slot-box mono">NEXT // 대표님 HeroCraft v1.6.1 250MB 경량 패키지 &amp; 정돈된 스튜디오/루트 런처 실플레이 피드백 반영</div>
           <div class="cta-row">
-            <a class="btn-primary" href="https://github.com/emped-team/emped-team.github.io/releases/download/v1.6.1/HeroCraft-win64.zip" target="_blank" rel="noopener">Windows PC 다운로드 (HeroCraft.exe) ↓</a>
-            <a class="btn-outline" href="../../#deliveries">납품 캘린더로 돌아가기 ←</a>
+            <a class="btn-primary" href="https://github.com/emped-team/emped-team.github.io/releases/download/v1.6.1/HeroCraft-win64.zip" target="_blank" rel="noopener">Windows PC 다운로드 ↓</a>
+            <a class="btn-outline" href="../../studio/">Studio Ops로 돌아가기 ←</a>
           </div>
         </div>
       </section>

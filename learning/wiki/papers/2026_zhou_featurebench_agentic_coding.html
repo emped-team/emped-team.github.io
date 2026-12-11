@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ko" dir="ltr"><head><title>[평가·코딩] FeatureBench · 멀티파일 기능 개발 에이전트 붕괴 (2026) · BioForge Intelligence</title><meta charset="utf-8"/><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source Serif 4:wght@400;700&amp;family=Inter:ital,wght@0,400;0,600;1,400;1,600&amp;family=JetBrains Mono:wght@400;600&amp;display=swap"/><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin="anonymous"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="og:site_name" content="BioForge Intelligence"/><meta property="og:title" content="[평가·코딩] FeatureBench · 멀티파일 기능 개발 에이전트 붕괴 (2026) · BioForge Intelligence"/><meta property="og:type" content="website"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="[평가·코딩] FeatureBench · 멀티파일 기능 개발 에이전트 붕괴 (2026) · BioForge Intelligence"/><meta name="twitter:description" content="Zhou et al."/><meta property="og:description" content="Zhou et al."/><meta property="og:image:alt" content="Zhou et al."/><meta property="og:image" content="https://emped-team.github.io/emped/learning/wiki/static/og-image.png"/><meta property="og:image:url" content="https://emped-team.github.io/emped/learning/wiki/static/og-image.png"/><meta name="twitter:image" content="https://emped-team.github.io/emped/learning/wiki/static/og-image.png"/><meta property="og:image:type" content="image/.png"/><meta property="twitter:domain" content="emped-team.github.io/emped/learning/wiki"/><meta property="og:url" content="https://emped-team.github.io/emped/learning/wiki/papers/2026_zhou_featurebench_agentic_coding"/><meta property="twitter:url" content="https://emped-team.github.io/emped/learning/wiki/papers/2026_zhou_featurebench_agentic_coding"/><link rel="icon" type="image/svg+xml" href="../static/bioforge_mark.svg"/><link rel="icon" type="image/png" href="../static/icon.png"/><link rel="apple-touch-icon" href="../static/icon.png"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,500..700;1,8..60,400&amp;display=swap"/><link rel="stylesheet" as="style" crossorigin="anonymous" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"/><meta name="description" content="Zhou et al."/><meta name="generator" content="Quartz"/><link href="../index.css" rel="stylesheet" type="text/css" data-persist="true"/><style>.expand-button {
+  position: absolute;
+  display: flex;
+  float: right;
+  padding: 0.4rem;
+  margin: 0.3rem;
+  right: 0;
+  color: var(--gray);
+  border-color: var(--dark);
+  background-color: var(--light);
+  border: 1px solid;
+  border-radius: 5px;
+  opacity: 0;
+  transition: 0.2s;
+}
+.expand-button > svg {
+  fill: var(--light);
+  filter: contrast(0.3);
+}
+.expand-button:hover {
+  cursor: pointer;
+  border-color: var(--secondary);
+}
+.expand-button:focus {
+  outline: 0;
+}
+
+pre:hover > .expand-button {
+  opacity: 1;
+  transition: 0.2s;
+}
+
+#mermaid-container {
+  position: fixed;
+  contain: layout;
+  z-index: 999;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  display: none;
+  backdrop-filter: blur(4px);
+  background: rgba(0, 0, 0, 0.5);
+}
+#mermaid-container.active {
+  display: inline-block;
+}
+#mermaid-container > #mermaid-space {
+  border: 1px solid var(--lightgray);
+  background-color: var(--light);
+  border-radius: 5px;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  height: 80vh;
+  width: 80vw;
+  overflow: hidden;
+}
+#mermaid-container > #mermaid-space > .mermaid-content {
+  position: relative;
+  transform-origin: 0 0;
+  transition: transform 0.1s ease;
+  overflow: visible;
+  min-height: 200px;
+  min-width: 200px;
+}
+#mermaid-container > #mermaid-space > .mermaid-content pre {
+  margin: 0;
+  border: none;
+}
+#mermaid-container > #mermaid-space > .mermaid-content svg {
+  max-width: none;
+  height: auto;
+}
+#mermaid-container > #mermaid-space > .mermaid-controls {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  display: flex;
+  gap: 8px;
+  padding: 8px;
+  background: var(--light);
+  border: 1px solid var(--lightgray);
+  border-radius: 6px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  z-index: 2;
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--lightgray);
+  background: var(--light);
+  color: var(--dark);
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  font-family: var(--bodyFont);
+  transition: all 0.2s ease;
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button:hover {
+  background: var(--lightgray);
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button:active {
+  transform: translateY(1px);
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button:nth-child(2) {
+  width: auto;
+  padding: 0 12px;
+  font-size: 14px;
+}
+/*# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VSb290IjoiQzpcXGRldlxcYmlvZm9yZ2VcXGludGVsbGlnZW5jZVxcd2lraVxccXVhcnR6XFxxdWFydHpcXGNvbXBvbmVudHNcXHN0eWxlcyIsInNvdXJjZXMiOlsibWVybWFpZC5pbmxpbmUuc2NzcyJdLCJuYW1lcyI6W10sIm1hcHBpbmdzIjoiQUFBQTtFQUNFO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBOztBQUVBO0VBQ0U7RUFDQTs7QUFHRjtFQUNFO0VBQ0E7O0FBR0Y7RUFDRTs7O0FBS0Y7RUFDRTtFQUNBOzs7QUFJSjtFQUNFO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7O0FBRUE7RUFDRTs7QUFHRjtFQUNFO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBOztBQUVBO0VBQ0U7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBOztBQUVBO0VBQ0U7RUFDQTs7QUFHRjtFQUNFO0VBQ0E7O0FBSUo7RUFDRTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBOztBQUVBO0VBQ0U7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTs7QUFFQTtFQUNFOztBQUdGO0VBQ0U7O0FBSUY7RUFDRTtFQUNBO0VBQ0EiLCJzb3VyY2VzQ29udGVudCI6WyIuZXhwYW5kLWJ1dHRvbiB7XG4gIHBvc2l0aW9uOiBhYnNvbHV0ZTtcbiAgZGlzcGxheTogZmxleDtcbiAgZmxvYXQ6IHJpZ2h0O1xuICBwYWRkaW5nOiAwLjRyZW07XG4gIG1hcmdpbjogMC4zcmVtO1xuICByaWdodDogMDsgLy8gTk9URTogcmlnaHQgd2lsbCBiZSBzZXQgaW4gbWVybWFpZC5pbmxpbmUudHNcbiAgY29sb3I6IHZhcigtLWdyYXkpO1xuICBib3JkZXItY29sb3I6IHZhcigtLWRhcmspO1xuICBiYWNrZ3JvdW5kLWNvbG9yOiB2YXIoLS1saWdodCk7XG4gIGJvcmRlcjogMXB4IHNvbGlkO1xuICBib3JkZXItcmFkaXVzOiA1cHg7XG4gIG9wYWNpdHk6IDA7XG4gIHRyYW5zaXRpb246IDAuMnM7XG5cbiAgJiA+IHN2ZyB7XG4gICAgZmlsbDogdmFyKC0tbGlnaHQpO1xuICAgIGZpbHRlcjogY29udHJhc3QoMC4zKTtcbiAgfVxuXG4gICY6aG92ZXIge1xuICAgIGN1cnNvcjogcG9pbnRlcjtcbiAgICBib3JkZXItY29sb3I6IHZhcigtLXNlY29uZGFyeSk7XG4gIH1cblxuICAmOmZvY3VzIHtcbiAgICBvdXRsaW5lOiAwO1xuICB9XG59XG5cbnByZSB7XG4gICY6aG92ZXIgPiAuZXhwYW5kLWJ1dHRvbiB7XG4gICAgb3BhY2l0eTogMTtcbiAgICB0cmFuc2l0aW9uOiAwLjJzO1xuICB9XG59XG5cbiNtZXJtYWlkLWNvbnRhaW5lciB7XG4gIHBvc2l0aW9uOiBmaXhlZDtcbiAgY29udGFpbjogbGF5b3V0O1xuICB6LWluZGV4OiA5OTk7XG4gIGxlZnQ6IDA7XG4gIHRvcDogMDtcbiAgd2lkdGg6IDEwMHZ3O1xuICBoZWlnaHQ6IDEwMHZoO1xuICBvdmVyZmxvdzogaGlkZGVuO1xuICBkaXNwbGF5OiBub25lO1xuICBiYWNrZHJvcC1maWx0ZXI6IGJsdXIoNHB4KTtcbiAgYmFja2dyb3VuZDogcmdiYSgwLCAwLCAwLCAwLjUpO1xuXG4gICYuYWN0aXZlIHtcbiAgICBkaXNwbGF5OiBpbmxpbmUtYmxvY2s7XG4gIH1cblxuICAmID4gI21lcm1haWQtc3BhY2Uge1xuICAgIGJvcmRlcjogMXB4IHNvbGlkIHZhcigtLWxpZ2h0Z3JheSk7XG4gICAgYmFja2dyb3VuZC1jb2xvcjogdmFyKC0tbGlnaHQpO1xuICAgIGJvcmRlci1yYWRpdXM6IDVweDtcbiAgICBwb3NpdGlvbjogZml4ZWQ7XG4gICAgdG9wOiA1MCU7XG4gICAgbGVmdDogNTAlO1xuICAgIHRyYW5zZm9ybTogdHJhbnNsYXRlKC01MCUsIC01MCUpO1xuICAgIGhlaWdodDogODB2aDtcbiAgICB3aWR0aDogODB2dztcbiAgICBvdmVyZmxvdzogaGlkZGVuO1xuXG4gICAgJiA+IC5tZXJtYWlkLWNvbnRlbnQge1xuICAgICAgcG9zaXRpb246IHJlbGF0aXZlO1xuICAgICAgdHJhbnNmb3JtLW9yaWdpbjogMCAwO1xuICAgICAgdHJhbnNpdGlvbjogdHJhbnNmb3JtIDAuMXMgZWFzZTtcbiAgICAgIG92ZXJmbG93OiB2aXNpYmxlO1xuICAgICAgbWluLWhlaWdodDogMjAwcHg7XG4gICAgICBtaW4td2lkdGg6IDIwMHB4O1xuXG4gICAgICBwcmUge1xuICAgICAgICBtYXJnaW46IDA7XG4gICAgICAgIGJvcmRlcjogbm9uZTtcbiAgICAgIH1cblxuICAgICAgc3ZnIHtcbiAgICAgICAgbWF4LXdpZHRoOiBub25lO1xuICAgICAgICBoZWlnaHQ6IGF1dG87XG4gICAgICB9XG4gICAgfVxuXG4gICAgJiA+IC5tZXJtYWlkLWNvbnRyb2xzIHtcbiAgICAgIHBvc2l0aW9uOiBhYnNvbHV0ZTtcbiAgICAgIGJvdHRvbTogMjBweDtcbiAgICAgIHJpZ2h0OiAyMHB4O1xuICAgICAgZGlzcGxheTogZmxleDtcbiAgICAgIGdhcDogOHB4O1xuICAgICAgcGFkZGluZzogOHB4O1xuICAgICAgYmFja2dyb3VuZDogdmFyKC0tbGlnaHQpO1xuICAgICAgYm9yZGVyOiAxcHggc29saWQgdmFyKC0tbGlnaHRncmF5KTtcbiAgICAgIGJvcmRlci1yYWRpdXM6IDZweDtcbiAgICAgIGJveC1zaGFkb3c6IDAgMnB4IDRweCByZ2JhKDAsIDAsIDAsIDAuMSk7XG4gICAgICB6LWluZGV4OiAyO1xuXG4gICAgICAubWVybWFpZC1jb250cm9sLWJ1dHRvbiB7XG4gICAgICAgIGRpc3BsYXk6IGZsZXg7XG4gICAgICAgIGFsaWduLWl0ZW1zOiBjZW50ZXI7XG4gICAgICAgIGp1c3RpZnktY29udGVudDogY2VudGVyO1xuICAgICAgICB3aWR0aDogMzJweDtcbiAgICAgICAgaGVpZ2h0OiAzMnB4O1xuICAgICAgICBwYWRkaW5nOiAwO1xuICAgICAgICBib3JkZXI6IDFweCBzb2xpZCB2YXIoLS1saWdodGdyYXkpO1xuICAgICAgICBiYWNrZ3JvdW5kOiB2YXIoLS1saWdodCk7XG4gICAgICAgIGNvbG9yOiB2YXIoLS1kYXJrKTtcbiAgICAgICAgYm9yZGVyLXJhZGl1czogNHB4O1xuICAgICAgICBjdXJzb3I6IHBvaW50ZXI7XG4gICAgICAgIGZvbnQtc2l6ZTogMTZweDtcbiAgICAgICAgZm9udC1mYW1pbHk6IHZhcigtLWJvZHlGb250KTtcbiAgICAgICAgdHJhbnNpdGlvbjogYWxsIDAuMnMgZWFzZTtcblxuICAgICAgICAmOmhvdmVyIHtcbiAgICAgICAgICBiYWNrZ3JvdW5kOiB2YXIoLS1saWdodGdyYXkpO1xuICAgICAgICB9XG5cbiAgICAgICAgJjphY3RpdmUge1xuICAgICAgICAgIHRyYW5zZm9ybTogdHJhbnNsYXRlWSgxcHgpO1xuICAgICAgICB9XG5cbiAgICAgICAgLy8gU3R5bGUgdGhlIHJlc2V0IGJ1dHRvbiBkaWZmZXJlbnRseVxuICAgICAgICAmOm50aC1jaGlsZCgyKSB7XG4gICAgICAgICAgd2lkdGg6IGF1dG87XG4gICAgICAgICAgcGFkZGluZzogMCAxMnB4O1xuICAgICAgICAgIGZvbnQtc2l6ZTogMTRweDtcbiAgICAgICAgfVxuICAgICAgfVxuICAgIH1cbiAgfVxufVxuIl19 */</style><link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet" type="text/css" data-persist="true"/><script src="../prescript.js" type="application/javascript" data-persist="true"></script><script type="application/javascript" data-persist="true">const fetchData = fetch("../static/contentIndex.json").then(data => data.json())</script></head><body data-slug="papers/2026_zhou_featurebench_agentic_coding"><div id="quartz-root" class="page"><div class="inst-topbar-slot"><header><div class="inst-masthead" role="banner"><div class="inst-masthead-inner"><div class="inst-masthead-left"><button type="button" class="inst-mobile-index-btn" aria-label="Open research index" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><line x1="3" y1="5" x2="17" y2="5"></line><line x1="3" y1="10" x2="17" y2="10"></line><line x1="3" y1="15" x2="17" y2="15"></line></svg><span class="inst-mobile-index-label">Index</span></button><a href=".." class="inst-brand internal" aria-label="BioForge Intelligence Home"><img class="inst-mark inst-mark-light" src="../static/bioforge_mark.svg" alt width="26" height="26"/><img class="inst-mark inst-mark-dark" src="../static/bioforge_mark_dark.svg" alt width="26" height="26"/><span class="inst-brand-text"><span class="inst-wordmark">BioForge Intelligence</span><span class="inst-division-tag">RESEARCH ARCHIVE</span></span></a></div><div class="inst-masthead-actions"><div class="inst-masthead-search"><div class="search"><button class="search-button"><svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19.9 19.7"><title>Search</title><g class="search-path" fill="none"><path stroke-linecap="square" d="M18.5 18.3l-5.4-5.4"></path><circle cx="8" cy="8" r="7"></circle></g></svg><p>검색</p></button><div class="search-container"><div class="search-space"><input autocomplete="off" class="search-bar" name="search" type="text" aria-label="검색어를 입력하세요" placeholder="검색어를 입력하세요"/><div class="search-layout" data-preview="true"></div></div></div></div></div><button type="button" class="inst-nav-btn global-graph-icon" aria-label="Open interactive knowledge graph" title="Knowledge Graph (Ctrl+G)"><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="5" cy="6" r="2.2"></circle><circle cx="15" cy="5.5" r="2.2"></circle><circle cx="10" cy="14.5" r="2.4"></circle><line x1="6.9" y1="7.3" x2="8.8" y2="12.5"></line><line x1="13.5" y1="7.3" x2="11.3" y2="12.5"></line><line x1="7.2" y1="5.9" x2="12.8" y2="5.6"></line></svg><span class="inst-nav-btn-label">Graph</span></button><div class="inst-masthead-theme"><button class="darkmode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="dayIcon" x="0px" y="0px" viewBox="0 0 35 35" style="enable-background:new 0 0 35 35" xml:space="preserve" aria-label="다크 모드"><title>다크 모드</title><path d="M6,17.5C6,16.672,5.328,16,4.5,16h-3C0.672,16,0,16.672,0,17.5    S0.672,19,1.5,19h3C5.328,19,6,18.328,6,17.5z M7.5,26c-0.414,0-0.789,0.168-1.061,0.439l-2,2C4.168,28.711,4,29.086,4,29.5    C4,30.328,4.671,31,5.5,31c0.414,0,0.789-0.168,1.06-0.44l2-2C8.832,28.289,9,27.914,9,27.5C9,26.672,8.329,26,7.5,26z M17.5,6    C18.329,6,19,5.328,19,4.5v-3C19,0.672,18.329,0,17.5,0S16,0.672,16,1.5v3C16,5.328,16.671,6,17.5,6z M27.5,9    c0.414,0,0.789-0.168,1.06-0.439l2-2C30.832,6.289,31,5.914,31,5.5C31,4.672,30.329,4,29.5,4c-0.414,0-0.789,0.168-1.061,0.44    l-2,2C26.168,6.711,26,7.086,26,7.5C26,8.328,26.671,9,27.5,9z M6.439,8.561C6.711,8.832,7.086,9,7.5,9C8.328,9,9,8.328,9,7.5    c0-0.414-0.168-0.789-0.439-1.061l-2-2C6.289,4.168,5.914,4,5.5,4C4.672,4,4,4.672,4,5.5c0,0.414,0.168,0.789,0.439,1.06    L6.439,8.561z M33.5,16h-3c-0.828,0-1.5,0.672-1.5,1.5s0.672,1.5,1.5,1.5h3c0.828,0,1.5-0.672,1.5-1.5S34.328,16,33.5,16z     M28.561,26.439C28.289,26.168,27.914,26,27.5,26c-0.828,0-1.5,0.672-1.5,1.5c0,0.414,0.168,0.789,0.439,1.06l2,2    C28.711,30.832,29.086,31,29.5,31c0.828,0,1.5-0.672,1.5-1.5c0-0.414-0.168-0.789-0.439-1.061L28.561,26.439z M17.5,29    c-0.829,0-1.5,0.672-1.5,1.5v3c0,0.828,0.671,1.5,1.5,1.5s1.5-0.672,1.5-1.5v-3C19,29.672,18.329,29,17.5,29z M17.5,7    C11.71,7,7,11.71,7,17.5S11.71,28,17.5,28S28,23.29,28,17.5S23.29,7,17.5,7z M17.5,25c-4.136,0-7.5-3.364-7.5-7.5    c0-4.136,3.364-7.5,7.5-7.5c4.136,0,7.5,3.364,7.5,7.5C25,21.636,21.636,25,17.5,25z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="nightIcon" x="0px" y="0px" viewBox="0 0 100 100" style="enable-background:new 0 0 100 100" xml:space="preserve" aria-label="라이트 모드"><title>라이트 모드</title><path d="M96.76,66.458c-0.853-0.852-2.15-1.064-3.23-0.534c-6.063,2.991-12.858,4.571-19.655,4.571  C62.022,70.495,50.88,65.88,42.5,57.5C29.043,44.043,25.658,23.536,34.076,6.47c0.532-1.08,0.318-2.379-0.534-3.23  c-0.851-0.852-2.15-1.064-3.23-0.534c-4.918,2.427-9.375,5.619-13.246,9.491c-9.447,9.447-14.65,22.008-14.65,35.369  c0,13.36,5.203,25.921,14.65,35.368s22.008,14.65,35.368,14.65c13.361,0,25.921-5.203,35.369-14.65  c3.872-3.871,7.064-8.328,9.491-13.246C97.826,68.608,97.611,67.309,96.76,66.458z"></path></svg></button></div><span class="inst-masthead-divider" aria-hidden="true"></span><a href="https://emped-team.github.io/emped/studio/review/" class="inst-studio-link" target="_blank" rel="noopener noreferrer"><span>BioForge Studio</span><span class="inst-ext-arrow" aria-hidden="true">↗</span></a></div></div></div><div class="inst-drawer-backdrop" aria-hidden="true"></div></header></div><div id="quartz-body"><div class="left sidebar"><div class="explorer" data-behavior="collapse" data-collapsed="collapsed" data-savestate="true" data-data-fns="{&quot;order&quot;:[&quot;filter&quot;,&quot;map&quot;,&quot;sort&quot;],&quot;sortFn&quot;:&quot;(a,b)=>{let folderOrder={skills:1,reviews:2,algorithms:3,bio_ai:4,papers:5,troubleshooting:6},itemOrder={bioforge_signature_skills_showcase:1,rfc_004_skill_1_godot_combat_xray:2,rfc_005_skill_2_godot_vram_diet:3,rfc_007_skill_3_godot_move_showcase_ci:4,gamedev_skill_ecosystem_gap_analysis:5,ch0_ai_agent_empirical_review:20,ch1_context_window_physics:21,ch2_prompt_to_context_engineering:22,ch3_agent_loops_and_tool_interfaces:23,ch4_modern_harness_4_layers:24,ch5_memory_persistence_and_llm_wiki:25,ch6_workflows_vs_autonomous_agents:26,ch7_multi_agent_topology_and_modularity:27,ch8_critics_debate_and_physical_verifiers:28,ch9_eval_observability_and_token_economics:29,ch10_2026_frontier_living_chapter:30,harness_4_layers:31,multi_agent_scaling_and_failure:32,algo00_practical_cs_roadmap:40,algo01_big_o_and_data_structures:41,algo02_sorting_and_binary_search:42,algo03_trees_graphs_and_astar:43,algo04_aabb_sphere_bvh_collision:44,algo05_dp_edit_distance_sequence_alignment:45,algo06_fsm_behavior_trees_async_loops:46,critic_and_physical_verifiers:50,\&quot;2025_swanson_virtual_lab\&quot;:51,\&quot;2026_gottweis_ai_coscientist\&quot;:52,\&quot;2026_huang_biomni\&quot;:53,\&quot;2024_abramson_alphafold3_biomolecular_interactions\&quot;:54,\&quot;2026_brixi_evo2_genome_foundation_model\&quot;:55,rfc_008_action_boss_and_stage_design:59,combat_moveset_pattern_db:59.5,rfc_002_herocraft_rule_hygiene_and_godot_aci:60,rfc_003_herocraft_verified_godot_skills:61,rfc_009_godot_netcode_ui_audio_skills_wave2:61.5,herocraft_asset_sourcing_catalog:62,rfc_006_herocraft_free_vfx_motion_sfx_pilot:63,rfc_001_studio_4plus1_architecture:64,\&quot;2024_liu_lost_in_the_middle\&quot;:71,\&quot;2025_modarressi_nolima\&quot;:72,\&quot;2022_wei_chain_of_thought\&quot;:73,\&quot;2024_zheng_personas_system_prompts\&quot;:74,\&quot;2024_tam_speak_freely_format_restrictions\&quot;:75,\&quot;2023_yao_react\&quot;:76,\&quot;2024_yang_swe_agent_aci\&quot;:77,\&quot;2024_wang_codeact\&quot;:78,\&quot;2026_kassis_scientific_agent_skills\&quot;:79,\&quot;2025_gan_rag_mcp_prompt_bloat\&quot;:80,\&quot;2025_xu_amem_agentic_memory\&quot;:81,\&quot;2025_chhikara_mem0_scalable_memory\&quot;:82,\&quot;2024_xia_agentless\&quot;:83,\&quot;2025_xia_live_swe_agent\&quot;:84,\&quot;2025_cemri_mast_multi_agent_failure\&quot;:85,\&quot;2025_kim_scaling_agent_systems\&quot;:86,\&quot;2025_cui_free_mad\&quot;:87,\&quot;2025_zhang_swebench_live\&quot;:88,\&quot;2025_yang_swebench_multimodal\&quot;:88.5,\&quot;2025_si_design2code_frontend\&quot;:88.7,\&quot;2024_xie_osworld_computer_agents\&quot;:88.8,\&quot;2025_snell_test_time_compute\&quot;:89,\&quot;2025_guo_deepseek_r1\&quot;:90,\&quot;2026_guo_underpar_budget_harness\&quot;:91,\&quot;2026_zhou_joytwin_realtime_3d_games\&quot;:92,\&quot;2025_lindenbauer_complexity_trap_observation_masking\&quot;:93,\&quot;2026_zhou_featurebench_agentic_coding\&quot;:94,\&quot;2025_tevet_closd_simulation_diffusion_control\&quot;:95,case00_troubleshooting_compendium_hub:110,case01_multiplayer_guest_motion_drop:111,case02_lobby_background_combat_audio_leak:112,case03_intel_arc_d3d12_crash_and_vram_diet:113,case04_phantom_hitbox_224m_combat_xray:114,case05_heavy_winrate_skew_and_270match_convergence:115};if(a.isFolder&amp;&amp;b.isFolder){let oa=folderOrder[a.slugSegment]??99,ob=folderOrder[b.slugSegment]??99;return oa!==ob?oa-ob:a.displayName.localeCompare(b.displayName,\&quot;ko\&quot;,{numeric:!0,sensitivity:\&quot;base\&quot;})}if(!a.isFolder&amp;&amp;!b.isFolder){let ia=itemOrder[a.slugSegment]??999,ib=itemOrder[b.slugSegment]??999;return ia!==ib?ia-ib:a.displayName.localeCompare(b.displayName,\&quot;ko\&quot;,{numeric:!0,sensitivity:\&quot;base\&quot;})}return a.isFolder?-1:1}&quot;,&quot;filterFn&quot;:&quot;node=>node.slugSegment!==\&quot;tags\&quot;&amp;&amp;node.slugSegment!==\&quot;assets\&quot;&quot;,&quot;mapFn&quot;:&quot;node=>{if(node.isFolder){let folderNames={skills:\&quot;01 \\xB7 Signature Skills\&quot;,reviews:\&quot;02 \\xB7 Agent Architecture\&quot;,algorithms:\&quot;03 \\xB7 Practical CS &amp; Algorithms\&quot;,bio_ai:\&quot;04 \\xB7 Bio \\xD7 AI\&quot;,papers:\&quot;05 \\xB7 Papers &amp; Studio R&amp;D\&quot;,troubleshooting:\&quot;06 \\xB7 Troubleshooting\&quot;};folderNames[node.slugSegment]&amp;&amp;(node.displayName=folderNames[node.slugSegment])}}&quot;}"><button type="button" class="explorer-toggle mobile-explorer hide-until-loaded" data-mobile="true" aria-controls="explorer-48"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button><button type="button" class="title-button explorer-toggle desktop-explorer" data-mobile="false" aria-expanded="true"><h2>INDEX</h2><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><div id="explorer-48" class="explorer-content" aria-expanded="false" role="group"><ul class="explorer-ul overflow" id="list-0"><li class="overflow-end"></li></ul></div><template id="template-file"><li><a href="#"></a></li></template><template id="template-folder"><li><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div><button class="folder-button"><span class="folder-title"></span></button></div></div><div class="folder-outer"><ul class="content"></ul></div></li></template></div></div><div class="center"><div class="page-header"><div class="popover-hint"><div class="monograph-header"><div class="monograph-topbar"><a href="../papers" class="monograph-track-crumb internal">05 · Papers &amp; Studio R&amp;D</a><div class="monograph-actions"><button type="button" class="inst-slide-trigger-btn" data-slide-open="true" title="목차부터 슬라이드로 넘겨보기 (단축키: S)"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="9.5" rx="1"></rect><path d="M5.5 14.5h5M8 12v2.5"></path></svg><span>슬라이드 브리핑</span><span class="inst-slide-badge"></span></button><button type="button" class="inst-ghost-btn global-graph-icon">Knowledge Graph</button><a href=".." class="inst-ghost-btn internal">← All Publications</a></div></div><h1 class="article-title monograph-title">[평가·코딩] FeatureBench · 멀티파일 기능 개발 에이전트 붕괴 (2026)</h1><div class="monograph-meta-ledger"><div class="monograph-meta-item"><span class="monograph-meta-label">INSTITUTE</span><span class="monograph-meta-value">BioForge Intelligence</span></div><div class="monograph-meta-item"><span class="monograph-meta-label">UPDATED</span><span class="monograph-meta-value is-mono">2026.12.11</span></div><div class="monograph-meta-item"><span class="monograph-meta-label">READING</span><span class="monograph-meta-value is-mono">11 min</span></div><div class="monograph-meta-item"><span class="monograph-meta-label">STATUS</span><span class="inst-status is-verified">verified</span></div></div><details class="monograph-toc"><summary>Contents (5)</summary><ol class="monograph-toc-grid"><li class="d-1"><a href="#1-핵심-약어--어원-사전-abbreviation--왜-이렇게-부를까">1. 핵심 약어 · 어원 사전 (Abbreviation &amp; “왜 이렇게 부를까?“)</a></li><li class="d-1"><a href="#2-동적-추적-평가-파이프라인--2026-프론티어-실측">2. 동적 추적 평가 파이프라인 &amp; 2026 프론티어 실측</a></li><li class="d-2"><a href="#-swe-bench-vs-featurebench-복잡도-격차-table-3--공유-저장소-추락-table-4">① SWE-bench vs FeatureBench 복잡도 격차 (Table 3) &amp; 공유 저장소 추락 (Table 4)</a></li><li class="d-2"><a href="#-핵심-어블레이션--인터페이스-계약과-가시화된-단위-테스트의-위력-table-7-lite-set">② 핵심 어블레이션 — 인터페이스 계약과 가시화된 단위 테스트의 위력 (Table 7, Lite Set)</a></li><li class="d-1"><a href="#3-bioforge-hq--herocraft-하네스-직결-시사점">3. BioForge HQ · HeroCraft 하네스 직결 시사점</a></li></ol></details></div></div></div><article class="popover-hint"><h1 id="zhou-et-al-iclr-2026--featurebench-benchmarking-agentic-coding-for-complex-feature-development">Zhou et al. (ICLR 2026) — FeatureBench: Benchmarking Agentic Coding for Complex Feature Development<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#zhou-et-al-iclr-2026--featurebench-benchmarking-agentic-coding-for-complex-feature-development" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h1>
+<blockquote class="callout tip" data-callout="tip">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>IMPORTANT</p></div>
+                  
+                </div>
+<div class="callout-content">
+<p><strong>30초 핵심 발견 (<code>SWE-bench</code> <code>74.4%</code>의 착시 vs 실제 멀티파일 기능 구현 <code>11.0%</code>의 벽):</strong></p>
+<ul>
+<li><strong>단일 버그 수정에서 실제 기능 개발로 스케일 확장:</strong> <code>FeatureBench</code>는 단위 테스트에서 출발해 동적 추적(<strong>Dynamic Tracing</strong>) 의존성 그래프를 따라가며 여러 커밋·PR에 흩어진 기능 코드를 자동 분리해, <code>24</code>개 오픈소스 저장소에서 <strong><code>200</code>개 기능 개발 과제</strong>와 <strong><code>3,825</code>개 실행 가능 환경</strong>을 구축했다. 평균 정답 규모가 <code>SWE-bench</code>의 <code>1.7</code>개 파일·<code>32.8</code>줄에서 <strong><code>15.7</code>개 파일(<code>9.2×</code>) · <code>790.2</code>줄(<code>24.1×</code>)</strong> 로 치솟았다.</li>
+<li><strong>프론티어 코딩 에이전트의 충격적 급락:</strong> <code>SWE-bench Verified</code>에서 <strong><code>74.4%</code></strong> 를 푸는 <code>Claude Opus 4.5</code>가 <code>FeatureBench Full</code>에서는 <strong><code>11.0%</code></strong> (<code>Claude Code</code>) · <strong><code>10.5%</code></strong> (<code>OpenHands</code>)에 그쳤고, 최상위 <strong><code>Codex + GPT-5.1-Codex (medium)</code></strong> 도 <strong><code>12.5%</code></strong> 에 불과했다. 동일 저장소 공유 부분집합(<code>Table 4</code>)에서는 <code>Claude Opus 4.5</code>가 <strong><code>74.40% → 5.2%</code></strong>, <code>Gemini-3-Pro-Preview</code>는 <strong><code>74.20% → 0.0%</code></strong> 로 추락했다.</li>
+<li><strong>인터페이스 명세 &amp; 실행 테스트 가시화의 <code>6×</code> 반전 (<code>Table 7</code>):</strong> 기능 인터페이스 정의를 빼면 해결률이 <code>10.0% → 3.3%</code>로 떨어지는 반면, <strong>실행 가능한 단위 테스트를 에이전트에게 직접 열어 주자(<code>Visible Unit Tests</code>)</strong> <code>Gemini-3-Pro-Preview</code>는 <strong><code>10.0% → 60.0%</code> (<code>+50.0%p</code>, <code>6.0×</code>)</strong>, <code>GPT-5.1-Codex</code>는 <strong><code>20.0% → 63.3%</code> (<code>+43.3%p</code>, <code>3.2×</code>)</strong> 로 폭등했다.</li>
+</ul>
+</div>
+</blockquote>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th style="text-align:left;">항목</th><th style="text-align:left;">실측 메타데이터 (<code>2026-12-11</code> 검증)</th></tr></thead><tbody><tr><td style="text-align:left;"><strong>저자 / 학회</strong></td><td style="text-align:left;">Qixing Zhou, Jiacheng Zhang, Haiyang Wang, Rui Hao, …, Lue Fan, Dandan Tu, Zhaoxiang Zhang (12인) — <em><strong>ICLR 2026</strong></em> (<code>arXiv:2602.10975v1</code>, 제출 <code>2026-02-11</code> · OpenAlex <code>2026-04-20</code>) · <a href="https://arxiv.org/abs/2602.10975" class="external">원문 초록<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a></td></tr><tr><td style="text-align:left;"><strong>실측 모델 (<code>tested_models</code>)</strong></td><td style="text-align:left;"><code>GPT-5.1-Codex (medium)</code> (<code>Codex</code>) · <code>Claude Opus 4.5</code> (<code>Claude Code</code> / <code>OpenHands</code>) · <code>Gemini-3-Pro-Preview (low)</code> (<code>Gemini-CLI</code> / <code>OpenHands</code>) · <code>DeepSeek-V3.2</code> · <code>Qwen3-Coder-480B-A35B-Instruct</code></td></tr><tr><td style="text-align:left;"><strong>현재 유효성 (<code>validity</code>)</strong></td><td style="text-align:left;"><strong><code>current</code></strong> — <a href="../papers/2025_zhang_swebench_live" class="internal alias" data-slug="papers/2025_zhang_swebench_live">SWE-bench-Live (2025)</a>의 “3+파일 대형 수정 붕괴” 경고를 2026 최정상 모델(<code>Opus 4.5</code> · <code>GPT-5.1-Codex</code> · <code>Gemini 3 Pro</code>)과 <code>15.7</code>파일 기능 구현 단계로 확장 확증</td></tr><tr><td style="text-align:left;"><strong>OpenAlex 피인용수</strong></td><td style="text-align:left;"><strong><code>62</code>회</strong> (<code>as of 2026-12-11</code>, <a href="https://openalex.org/W7128715130" class="external">OpenAlex W7128715130<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a>)</td></tr></tbody></table></div>
+<hr/>
+<h2 id="1-핵심-약어--어원-사전-abbreviation--왜-이렇게-부를까">1. 핵심 약어 · 어원 사전 (<code>Abbreviation</code> &amp; “왜 이렇게 부를까?“)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#1-핵심-약어--어원-사전-abbreviation--왜-이렇게-부를까" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th style="text-align:left;">용어 (약어)</th><th style="text-align:left;">영어 원문 (Full Name)</th><th style="text-align:left;">왜 이렇게 부를까? (어원 · 직역)</th><th style="text-align:left;">실전 핵심 뜻</th></tr></thead><tbody><tr><td style="text-align:left;"><strong>FeatureBench</strong></td><td style="text-align:left;">Feature-Oriented Agentic Coding Benchmark</td><td style="text-align:left;">기존 <code>SWE-bench</code>의 80%가 작은 버그 수정(<code>Bug Fix</code>)인 데 비해, 실제 현업처럼 <strong>새로운 소프트웨어 기능(Feature) 전체를 끝까지(End-to-End) 짜는 능력</strong>을 재는 시험지이기 때문이다.</td><td style="text-align:left;">기존 저장소 확장(<code>Level 1</code>, <code>L1</code>)과 백지 상태 신규 모듈 구현(<code>Level 2</code>, <code>L2</code>) 2단 난이도로 구성되며, 평균 <code>790.2</code>줄·<code>15.7</code>개 파일을 작성해야 한다.</td></tr><tr><td style="text-align:left;"><strong>F2P &amp; P2P Tests</strong></td><td style="text-align:left;">Fail-to-Pass &amp; Pass-to-Pass Execution Tests</td><td style="text-align:left;">새 기능을 넣기 전엔 <strong>실패했다가 구현 후 통과(Fail-to-Pass)</strong> 해야 하는 테스트와, 새 기능을 넣어도 기존 기능이 깨지지 않고 <strong>계속 통과(Pass-to-Pass)</strong> 해야 하는 회귀 테스트 짝을 뜻한다.</td><td style="text-align:left;">AI 채점관(<code>LLM-as-a-Judge</code>)의 주관을 배제하고 100% 결정론 코드 실행으로만 합격(<code>Resolved</code>)을 판정한다.</td></tr><tr><td style="text-align:left;"><strong>Dynamic Tracing Dependency Graph</strong></td><td style="text-align:left;">Runtime Call-Graph Feature Extraction</td><td style="text-align:left;">여러 PR·커밋에 흩어진 기능 코드를 사람이 일일이 모으지 않고, <strong>단위 테스트를 실제 실행(Dynamic)하며 호출되는 함수 의존성 그래프를 자동 추적(Tracing)</strong> 해 해당 기능만 외과적으로 도려내기 때문이다.</td><td style="text-align:left;">과거 PR 이력에 묶이지 않으므로 학습 시점 이후 최신 저장소에서도 오염 없는 신규 평가 환경을 무한 자동 생성할 수 있다.</td></tr><tr><td style="text-align:left;"><strong>Passed vs Resolved</strong></td><td style="text-align:left;">Individual Test Pass Rate vs All-Tests-Pass Resolution</td><td style="text-align:left;"><code>Passed</code>는 개별 단위 테스트 항목을 통과한 부분 점수 비율이고, <code>Resolved</code>는 해당 기능의 <strong>모든 <code>F2P</code>·<code>P2P</code> 테스트를 100% 통과해 실전 배포 가능한 완결 상태</strong>로 끝낸 비율이다.</td><td style="text-align:left;"><code>Claude Opus 4.5</code>는 부분 테스트는 <code>43.29%</code> 통과하지만 전체 완결(<code>Resolved</code>)은 <code>11.0%</code>에 그쳐, “거의 다 짰는데 마지막 연결부에서 깨지는” 현업 병목을 드러낸다.</td></tr></tbody></table></div>
+<hr/>
+<h2 id="2-동적-추적-평가-파이프라인--2026-프론티어-실측">2. 동적 추적 평가 파이프라인 &amp; 2026 프론티어 실측<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#2-동적-추적-평가-파이프라인--2026-프론티어-실측" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<pre><button class="expand-button" aria-label="Expand mermaid diagram" data-view-component="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path fill-rule="evenodd" d="M3.72 3.72a.75.75 0 011.06 1.06L2.56 7h10.88l-2.22-2.22a.75.75 0 011.06-1.06l3.5 3.5a.75.75 0 010 1.06l-3.5 3.5a.75.75 0 11-1.06-1.06l2.22-2.22H2.56l2.22 2.22a.75.75 0 11-1.06 1.06l-3.5-3.5a.75.75 0 010-1.06l3.5-3.5z"></path></svg></button><code class="mermaid" data-clipboard="&quot;flowchart TD\n    REPO[\&quot;오픈소스 저장소 24종&lt;br/>F2P · P2P 단위 테스트 선정\&quot;] --> TRACE[\&quot;동적 실행 추적 (Dynamic Tracing)&lt;br/>기능 의존성 그래프 자동 추출\&quot;]\n    TRACE --> SEP[\&quot;기능 코드 외과 분리 + 인터페이스 명세 생성&lt;br/>평균 15.7파일 · 790.2줄 · 62.7 F2P 테스트\&quot;]\n    SEP --> AGENT[\&quot;2026 코딩 에이전트 투입&lt;br/>Codex · Claude Code · OpenHands · Gemini-CLI\&quot;]\n    AGENT --> EVAL[\&quot;결정론 Docker 실행 채점&lt;br/>Full Resolved 3.5% ~ 12.5%\&quot;]\n    SPEC[\&quot;인터페이스 명세 + 실행 테스트 가시화 (Table 7)\&quot;] -. \&quot;Lite 해결률 10~20% → 60.0~63.3% (3~6×)\&quot; .-> AGENT&quot;">flowchart TD
+    REPO[&quot;오픈소스 저장소 24종&lt;br/>F2P · P2P 단위 테스트 선정&quot;] --> TRACE[&quot;동적 실행 추적 (Dynamic Tracing)&lt;br/>기능 의존성 그래프 자동 추출&quot;]
+    TRACE --> SEP[&quot;기능 코드 외과 분리 + 인터페이스 명세 생성&lt;br/>평균 15.7파일 · 790.2줄 · 62.7 F2P 테스트&quot;]
+    SEP --> AGENT[&quot;2026 코딩 에이전트 투입&lt;br/>Codex · Claude Code · OpenHands · Gemini-CLI&quot;]
+    AGENT --> EVAL[&quot;결정론 Docker 실행 채점&lt;br/>Full Resolved 3.5% ~ 12.5%&quot;]
+    SPEC[&quot;인터페이스 명세 + 실행 테스트 가시화 (Table 7)&quot;] -. &quot;Lite 해결률 10~20% → 60.0~63.3% (3~6×)&quot; .-> AGENT
+</code><div id="mermaid-container" role="dialog"><div id="mermaid-space"><div class="mermaid-content"></div></div></div></pre>
+<p><em>도식 1. FeatureBench의 테스트 기반 동적 추적 구축 파이프라인과 검증 루프 — 막연한 기능 요청만 던지면 2026 프론티어 모델도 11–12.5%에 갇히지만, 명확한 인터페이스 계약과 실행 테스트를 열어 주면 해결률이 60%+로 폭등한다.</em></p>
+<h3 id="-swe-bench-vs-featurebench-복잡도-격차-table-3--공유-저장소-추락-table-4">① <code>SWE-bench</code> vs <code>FeatureBench</code> 복잡도 격차 (<code>Table 3</code>) &amp; 공유 저장소 추락 (<code>Table 4</code>)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#-swe-bench-vs-featurebench-복잡도-격차-table-3--공유-저장소-추락-table-4" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th style="text-align:left;">비교 축 / 평가 모델</th><th style="text-align:center;"><code>SWE-bench (Verified)</code></th><th style="text-align:center;"><code>FeatureBench (Full / 공유 부분집합)</code></th><th style="text-align:left;">격차 · 실측 의미</th></tr></thead><tbody><tr><td style="text-align:left;"><strong>과제 평균 규모 (<code>Table 3</code>, L1)</strong></td><td style="text-align:center;"><code>1.7</code>파일 · <code>32.8</code>줄 · <code>9.1</code> F2P</td><td style="text-align:center;"><strong><code>15.7</code>파일 · <code>790.2</code>줄 · <code>62.7</code> F2P</strong></td><td style="text-align:left;">파일 <strong><code>9.2×</code></strong>, 코드량 <strong><code>24.1×</code></strong>, 요구서 <code>195.1 → 4,818.0</code>단어</td></tr><tr><td style="text-align:left;"><strong><code>Codex + GPT-5.1-Codex (medium)</code></strong> (<code>Table 2</code>)</td><td style="text-align:center;">—</td><td style="text-align:center;">Full <strong><code>12.5%</code></strong> (<code>41.66%</code> Passed · <code>6.3M/39k</code>)</td><td style="text-align:left;">Full 200과제 1위 · Lite <code>20.0%</code> (<code>60.22%</code> Passed)</td></tr><tr><td style="text-align:left;"><strong><code>Claude Code + Claude Opus 4.5</code></strong> (<code>Table 2</code>·<code>4</code>)</td><td style="text-align:center;"><strong><code>74.40%</code></strong> (<code>mini-SWE-agent</code>)</td><td style="text-align:center;">Full <strong><code>11.0%</code></strong> / 공유 부분집합 <strong><code>5.2%</code></strong></td><td style="text-align:left;"><code>OpenHands</code> 조합 시 Full <code>10.5%</code> (<code>45.53%</code> Passed · <code>8.1M/29k</code>)</td></tr><tr><td style="text-align:left;"><strong><code>Gemini-3-Pro-Preview (low)</code></strong> (<code>Table 2</code>·<code>4</code>)</td><td style="text-align:center;"><strong><code>74.20%</code></strong> (<code>mini-SWE-agent</code>)</td><td style="text-align:center;">Full <strong><code>5.0%</code></strong> (<code>Gemini-CLI</code>) / 공유 <strong><code>0.0%</code></strong></td><td style="text-align:left;"><code>OpenHands</code> <code>4.5%</code> · 토큰 효율은 <code>Gemini-CLI</code> (<code>2.5M/12k</code>) 우위</td></tr><tr><td style="text-align:left;"><strong><code>DeepSeek-V3.2</code></strong> (<code>Table 2</code>·<code>4</code>)</td><td style="text-align:center;"><code>60.00%</code> (<code>mini-SWE-agent</code>)</td><td style="text-align:center;">Full <strong><code>5.5%</code></strong> / 공유 <strong><code>0.0%</code></strong></td><td style="text-align:left;"><code>OpenHands</code> <code>26.30%</code> Passed (<code>3.1M/23k</code>)</td></tr><tr><td style="text-align:left;"><strong><code>Qwen3-Coder-480B-A35B-Instruct</code></strong> (<code>Table 2</code>·<code>4</code>)</td><td style="text-align:center;"><code>55.40%</code> (<code>69.60%</code> OpenHands)</td><td style="text-align:center;">Full <strong><code>3.5%</code></strong> / 공유 <strong><code>0.0%</code></strong></td><td style="text-align:left;">단일 PR 버그 수정과 멀티파일 신규 기능 설계 사이의 깊은 단절</td></tr></tbody></table></div>
+<h3 id="-핵심-어블레이션--인터페이스-계약과-가시화된-단위-테스트의-위력-table-7-lite-set">② 핵심 어블레이션 — 인터페이스 계약과 가시화된 단위 테스트의 위력 (<code>Table 7</code>, Lite Set)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#-핵심-어블레이션--인터페이스-계약과-가시화된-단위-테스트의-위력-table-7-lite-set" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th style="text-align:left;">모델 (<code>Scaffold</code>)</th><th style="text-align:center;">기본 Lite (<code>% Resolved</code> / <code>% Passed</code>)</th><th style="text-align:center;">인터페이스 제거 (<code>Without Interface</code>)</th><th style="text-align:center;">단위 테스트 가시화 (<code>Visible Unit Tests</code>)</th></tr></thead><tbody><tr><td style="text-align:left;"><strong><code>Gemini-3-Pro-Preview (low)</code></strong></td><td style="text-align:center;"><code>10.0%</code> / <code>43.4%</code></td><td style="text-align:center;"><code>3.3%</code> (<strong><code>-6.7%p</code></strong>) / <code>25.3%</code> (<code>-18.1%p</code>)</td><td style="text-align:center;"><strong><code>60.0%</code> (<code>+50.0%p</code> · <code>6.0×</code>)</strong> / <strong><code>80.6%</code></strong></td></tr><tr><td style="text-align:left;"><strong><code>GPT-5.1-Codex (medium)</code></strong></td><td style="text-align:center;"><code>20.0%</code> / <code>60.2%</code></td><td style="text-align:center;"><code>16.7%</code> (<strong><code>-3.3%p</code></strong>) / <code>42.0%</code> (<code>-18.2%p</code>)</td><td style="text-align:center;"><strong><code>63.3%</code> (<code>+43.3%p</code> · <code>3.2×</code>)</strong> / <strong><code>80.9%</code></strong></td></tr></tbody></table></div>
+<hr/>
+<h2 id="3-bioforge-hq--herocraft-하네스-직결-시사점">3. BioForge HQ · HeroCraft 하네스 직결 시사점<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#3-bioforge-hq--herocraft-하네스-직결-시사점" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ol>
+<li><strong>“3줄 의도 확인 게이트 + 짝 파일 점검 + 선행 테스트 작성(TDD)“의 절대적 근거 (<code>Ch.07 · Ch.08 · Ch.09</code>):</strong> <code>Table 7</code>은 2026년 최정상 코딩 모델조차 명세·인터페이스가 흐리면 해결률이 <code>3.3%</code>로 곤두박질치지만, <strong>정확한 인터페이스 계약과 실행 가능한 합격 테스트(<code>F2P/P2P</code>)를 작업 시작 시점에 열어 주면 해결률이 <code>60.0%–63.3%</code>로 <code>3~6배</code> 폭등</strong>함을 입증한다. BioForge HQ가 구어체 요청을 받자마자 코드를 만지지 않고 <code>3-Line Intent Echo Gate</code>로 계약과 짝(<code>Counterparts</code>)을 먼저 확정한 뒤 <code>run_qa_parallel.ps1</code> / X-Ray 실행 테스트를 돌리는 헌법이 바로 이 <code>50%p</code> 격차를 회수하는 핵심 장치다.</li>
+<li><strong>멀티파일 대형 기능을 1번의 모놀리스 지시로 던지지 마라 (<code>Ch.07 N ≤ M</code>):</strong> <code>15.7</code>개 파일·<code>790</code>줄짜리 기능을 한꺼번에 던지면 <code>Table 4</code> 공유 저장소 부분집합 <code>Claude Opus 4.5</code> 기준 <code>9.7M</code> 토큰(전체 200과제 평균 <code>6.3M–8.1M</code>)을 태우고도 완결률이 <code>11–12.5%</code>에 묶인다. 기능을 독립 모듈(<code>N ≤ M</code>)과 검증 가능한 작은 마일스톤(예: <code>1~3</code>파일 단위 <code>P2P/F2P</code> 회귀 통과)으로 쪼개어 위임해야 한다.</li>
+<li><strong>BioForge Intelligence 오픈소스 스킬 R&amp;D 벤치마크 설계 지침 (<code>Ch.09 · RFC-007</code>):</strong> 앞으로 신규 게임개발 스킬(<code>Combat X-Ray</code>, <code>VRAM Diet</code>, <code>Move Showcase CI</code>)이나 바이오 파이프라인 에이전트를 평가할 때 “단일 버그 수정 점수”에 속지 말고, <code>FeatureBench</code>처럼 <strong>실행 가능한 <code>F2P</code>(새 기능 통과) + <code>P2P</code>(기존 기능 무파손) 동시 합격 기준</strong>을 의무화해야 한다.</li>
+</ol>
+<ul>
+<li><strong>연계 문서:</strong> <a href="../reviews/ch7_multi_agent_topology_and_modularity" class="internal alias" data-slug="reviews/ch7_multi_agent_topology_and_modularity">Ch.07 멀티에이전트 스케일링 &amp; 모듈화</a> · <a href="../reviews/ch8_critics_debate_and_physical_verifiers" class="internal alias" data-slug="reviews/ch8_critics_debate_and_physical_verifiers">Ch.08 비판자 · 물리 검증기</a> · <a href="../reviews/ch9_eval_observability_and_token_economics" class="internal alias" data-slug="reviews/ch9_eval_observability_and_token_economics">Ch.09 평가 · 토큰 경제학</a> · <a href="../reviews/ch10_2026_frontier_living_chapter" class="internal alias" data-slug="reviews/ch10_2026_frontier_living_chapter">Ch.10 2026+ 프론티어 Living Chapter</a> · <a href="../papers/2025_zhang_swebench_live" class="internal alias" data-slug="papers/2025_zhang_swebench_live">SWE-bench-Live · 오염 차단 평가</a> · <a href="../papers/2025_lindenbauer_complexity_trap_observation_masking" class="internal alias" data-slug="papers/2025_lindenbauer_complexity_trap_observation_masking">Complexity Trap · 단순 관측 마스킹</a> · <a href="../papers/2026_guo_underpar_budget_harness" class="internal alias" data-slug="papers/2026_guo_underpar_budget_harness">UnderPar · 0토큰 선행 탐색과 델타 캐시</a></li>
+</ul></article><hr/><div class="page-footer"><div class="graph"><div class="graph-header-row"><div class="graph-header-text"><h3>Knowledge Graph</h3><span class="graph-hint">7 Core Hubs labeled · Hover or zoom to reveal neighbors · Click to navigate</span></div><button type="button" class="global-graph-icon graph-expand-btn" aria-label="Open full-screen knowledge graph">Expand Full View ↗</button></div><div class="graph-legend" aria-label="Knowledge graph taxonomy legend"><span class="graph-legend-item"><span class="graph-legend-dot" style="background-color: var(--graph-hub);"></span>Index Hub</span><span class="graph-legend-item"><span class="graph-legend-dot" style="background-color: var(--graph-skills);"></span>01 · Skills</span><span class="graph-legend-item"><span class="graph-legend-dot" style="background-color: var(--graph-agents);"></span>02 · Agents</span><span class="graph-legend-item"><span class="graph-legend-dot" style="background-color: var(--graph-algos);"></span>03 · Algorithms</span><span class="graph-legend-item"><span class="graph-legend-dot" style="background-color: var(--graph-bio);"></span>04 · Bio × AI</span><span class="graph-legend-item"><span class="graph-legend-dot" style="background-color: var(--graph-papers);"></span>05 · Papers &amp; R&amp;D</span><span class="graph-legend-item"><span class="graph-legend-dot" style="background-color: var(--graph-trouble);"></span>06 · Troubleshooting</span></div><div class="graph-outer"><div class="graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:1,&quot;scale&quot;:0.85,&quot;repelForce&quot;:2.4,&quot;centerForce&quot;:0.1,&quot;linkDistance&quot;:105,&quot;fontSize&quot;:0.52,&quot;opacityScale&quot;:1.2,&quot;showTags&quot;:false,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:true,&quot;enableRadial&quot;:false}"></div></div><div class="global-graph-outer"><div class="global-graph-modal-bar"><div class="global-graph-modal-hint"><strong>BioForge Intelligence — Knowledge Graph</strong> · Hover/Zoom for neighbors · Click to open · <code>ESC</code> to close</div><div class="graph-legend is-modal"><span class="graph-legend-item"><span class="graph-legend-dot" style="background-color: var(--graph-hub);"></span>Index Hub</span><span class="graph-legend-item"><span class="graph-legend-dot" style="background-color: var(--graph-skills);"></span>01 · Skills</span><span class="graph-legend-item"><span class="graph-legend-dot" style="background-color: var(--graph-agents);"></span>02 · Agents</span><span class="graph-legend-item"><span class="graph-legend-dot" style="background-color: var(--graph-algos);"></span>03 · Algorithms</span><span class="graph-legend-item"><span class="graph-legend-dot" style="background-color: var(--graph-bio);"></span>04 · Bio × AI</span><span class="graph-legend-item"><span class="graph-legend-dot" style="background-color: var(--graph-papers);"></span>05 · Papers &amp; R&amp;D</span><span class="graph-legend-item"><span class="graph-legend-dot" style="background-color: var(--graph-trouble);"></span>06 · Troubleshooting</span></div></div><div class="global-graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:-1,&quot;scale&quot;:0.85,&quot;repelForce&quot;:2.4,&quot;centerForce&quot;:0.1,&quot;linkDistance&quot;:105,&quot;fontSize&quot;:0.52,&quot;opacityScale&quot;:1.2,&quot;showTags&quot;:false,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:true,&quot;enableRadial&quot;:false}"></div></div></div><section class="monograph-connections" aria-label="Connected Monographs"><div class="monograph-conn-head"><div class="monograph-conn-title-group"><h3>Referenced &amp; Connected Monographs</h3><span class="monograph-conn-count">7</span></div><div class="monograph-actions"><button type="button" class="inst-ghost-btn global-graph-icon">Open Knowledge Graph</button><a href=".." class="inst-ghost-btn internal">← Index</a></div></div><ul class="monograph-conn-list"><li><span class="monograph-conn-code">02 · Agents</span><a href="../reviews/ch7_multi_agent_topology_and_modularity" class="internal monograph-conn-link">Ch.07 · 멀티에이전트 스케일링 &amp; 모듈화</a><span class="inst-status is-verified">verified</span></li><li><span class="monograph-conn-code">02 · Agents</span><a href="../reviews/ch8_critics_debate_and_physical_verifiers" class="internal monograph-conn-link">Ch.08 · 비판자 · 토론 · 물리 검증기</a><span class="inst-status is-verified">verified</span></li><li><span class="monograph-conn-code">02 · Agents</span><a href="../reviews/ch9_eval_observability_and_token_economics" class="internal monograph-conn-link">Ch.09 · 평가 · 관측성 · 토큰 경제학</a><span class="inst-status is-verified">verified</span></li><li><span class="monograph-conn-code">02 · Agents</span><a href="../reviews/ch10_2026_frontier_living_chapter" class="internal monograph-conn-link">Ch.10 · 2026+ 프론티어 Living Chapter</a><span class="inst-status is-verified">verified</span></li><li><span class="monograph-conn-code">05 · Papers &amp; R&amp;D</span><a href="../papers/2025_zhang_swebench_live" class="internal monograph-conn-link">[평가] SWE-bench-Live · 오염 차단 (2025)</a><span class="inst-status is-verified">verified</span></li><li><span class="monograph-conn-code">05 · Papers &amp; R&amp;D</span><a href="../papers/2026_guo_underpar_budget_harness" class="internal monograph-conn-link">[하네스·예산] UnderPar · 0토큰 선행 탐색과 델타 캐시 하네스 (2026)</a><span class="inst-status is-verified">verified</span></li><li><span class="monograph-conn-code">05 · Papers &amp; R&amp;D</span><a href="../papers/2025_lindenbauer_complexity_trap_observation_masking" class="internal monograph-conn-link">[문맥·압축] Complexity Trap · 단순 관측 마스킹 vs LLM 요약 (2025)</a><span class="inst-status is-verified">verified</span></li></ul></section></div></div><div class="right sidebar"></div><footer class><p><strong>BioForge Intelligence</strong> · BioForge 산하 독립 지식·AI 연구소 · Powered by Quartz v4.5.2 © 2026</p><ul><li><a href="../">Index</a></li><li><a href="../skills/bioforge_signature_skills_showcase">01 · Signature Skills</a></li><li><a href="../reviews/ch0_ai_agent_empirical_review">02 · Agent Architecture</a></li><li><a href="../algorithms/algo00_practical_cs_roadmap">03 · Practical CS &amp; Algorithms</a></li><li><a href="../troubleshooting/case00_troubleshooting_compendium_hub">06 · Troubleshooting</a></li><li><a href="https://emped-team.github.io/emped/studio/review/">BioForge Studio ↗</a></li></ul></footer></div></div></body><script type="application/javascript" data-persist="true">function n(){let t=this.parentElement;t.classList.toggle("is-collapsed");let e=t.getElementsByClassName("callout-content")[0];if(!e)return;let l=t.classList.contains("is-collapsed");e.style.gridTemplateRows=l?"0fr":"1fr"}function c(){let t=document.getElementsByClassName("callout is-collapsible");for(let e of t){let l=e.getElementsByClassName("callout-title")[0],s=e.getElementsByClassName("callout-content")[0];if(!l||!s)continue;l.addEventListener("click",n),window.addCleanup(()=>l.removeEventListener("click",n));let o=e.classList.contains("is-collapsed");s.style.gridTemplateRows=o?"0fr":"1fr"}}document.addEventListener("nav",c);
+</script><script type="module" data-persist="true">function E(a,e){if(!a)return;function n(o){o.target===this&&(o.preventDefault(),o.stopPropagation(),e())}function r(o){o.key.startsWith("Esc")&&(o.preventDefault(),e())}a?.addEventListener("click",n),window.addCleanup(()=>a?.removeEventListener("click",n)),document.addEventListener("keydown",r),window.addCleanup(()=>document.removeEventListener("keydown",r))}function f(a){for(;a.firstChild;)a.removeChild(a.firstChild)}var m=class{constructor(e,n){this.container=e;this.content=n;this.setupEventListeners(),this.setupNavigationControls(),this.resetTransform()}isDragging=!1;startPan={x:0,y:0};currentPan={x:0,y:0};scale=1;MIN_SCALE=.5;MAX_SCALE=3;cleanups=[];setupEventListeners(){let e=this.onMouseDown.bind(this),n=this.onMouseMove.bind(this),r=this.onMouseUp.bind(this),o=this.onTouchStart.bind(this),t=this.onTouchMove.bind(this),s=this.onTouchEnd.bind(this),i=this.resetTransform.bind(this);this.container.addEventListener("mousedown",e),document.addEventListener("mousemove",n),document.addEventListener("mouseup",r),this.container.addEventListener("touchstart",o,{passive:!1}),document.addEventListener("touchmove",t,{passive:!1}),document.addEventListener("touchend",s),window.addEventListener("resize",i),this.cleanups.push(()=>this.container.removeEventListener("mousedown",e),()=>document.removeEventListener("mousemove",n),()=>document.removeEventListener("mouseup",r),()=>this.container.removeEventListener("touchstart",o),()=>document.removeEventListener("touchmove",t),()=>document.removeEventListener("touchend",s),()=>window.removeEventListener("resize",i))}cleanup(){for(let e of this.cleanups)e()}setupNavigationControls(){let e=document.createElement("div");e.className="mermaid-controls";let n=this.createButton("+",()=>this.zoom(.1)),r=this.createButton("-",()=>this.zoom(-.1)),o=this.createButton("Reset",()=>this.resetTransform());e.appendChild(r),e.appendChild(o),e.appendChild(n),this.container.appendChild(e)}createButton(e,n){let r=document.createElement("button");return r.textContent=e,r.className="mermaid-control-button",r.addEventListener("click",n),window.addCleanup(()=>r.removeEventListener("click",n)),r}onMouseDown(e){e.button===0&&(this.isDragging=!0,this.startPan={x:e.clientX-this.currentPan.x,y:e.clientY-this.currentPan.y},this.container.style.cursor="grabbing")}onMouseMove(e){this.isDragging&&(e.preventDefault(),this.currentPan={x:e.clientX-this.startPan.x,y:e.clientY-this.startPan.y},this.updateTransform())}onMouseUp(){this.isDragging=!1,this.container.style.cursor="grab"}onTouchStart(e){if(e.touches.length!==1)return;this.isDragging=!0;let n=e.touches[0];this.startPan={x:n.clientX-this.currentPan.x,y:n.clientY-this.currentPan.y}}onTouchMove(e){if(!this.isDragging||e.touches.length!==1)return;e.preventDefault();let n=e.touches[0];this.currentPan={x:n.clientX-this.startPan.x,y:n.clientY-this.startPan.y},this.updateTransform()}onTouchEnd(){this.isDragging=!1}zoom(e){let n=Math.min(Math.max(this.scale+e,this.MIN_SCALE),this.MAX_SCALE),r=this.content.getBoundingClientRect(),o=r.width/2,t=r.height/2,s=n-this.scale;this.currentPan.x-=o*s,this.currentPan.y-=t*s,this.scale=n,this.updateTransform()}updateTransform(){this.content.style.transform=`translate(${this.currentPan.x}px, ${this.currentPan.y}px) scale(${this.scale})`}resetTransform(){let n=this.content.querySelector("svg").getBoundingClientRect(),r=n.width/this.scale,o=n.height/this.scale;this.scale=1,this.currentPan={x:(this.container.clientWidth-r)/2,y:(this.container.clientHeight-o)/2},this.updateTransform()}},T=["--secondary","--tertiary","--gray","--light","--lightgray","--highlight","--dark","--darkgray","--codeFont","--bodyFont"],y;document.addEventListener("nav",async()=>{let e=document.querySelector(".center").querySelectorAll("code.mermaid");if(e.length===0)return;y||=await import("https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.4.0/mermaid.esm.min.mjs");let n=y.default,r=new WeakMap;for(let t of e)r.set(t,t.innerText);async function o(){for(let i of e){i.removeAttribute("data-processed");let c=r.get(i);c&&(i.innerHTML=c)}let t=T.reduce((i,c)=>(i[c]=window.getComputedStyle(document.documentElement).getPropertyValue(c).trim(),i),{}),s=document.documentElement.getAttribute("saved-theme")==="dark";n.initialize({startOnLoad:!1,securityLevel:"loose",theme:"base",themeVariables:{darkMode:s,background:t["--light"],fontFamily:t["--bodyFont"]||t["--codeFont"],primaryColor:t["--light"],primaryTextColor:t["--dark"],primaryBorderColor:t["--tertiary"],mainBkg:t["--light"],nodeBkg:t["--light"],nodeBorder:t["--tertiary"],textColor:t["--dark"],nodeTextColor:t["--dark"],lineColor:t["--darkgray"],secondaryColor:t["--lightgray"],tertiaryColor:t["--light"],clusterBkg:t["--light"],clusterBorder:t["--lightgray"],edgeLabelBackground:t["--light"]}}),await n.run({nodes:e})}await o(),document.addEventListener("themechange",o),window.addCleanup(()=>document.removeEventListener("themechange",o));for(let t=0;t<e.length;t++){let v=function(){let g=l.querySelector("#mermaid-space"),h=l.querySelector(".mermaid-content");if(!h)return;f(h);let w=s.querySelector("svg").cloneNode(!0);h.appendChild(w),l.classList.add("active"),g.style.cursor="grab",u=new m(g,h)},M=function(){l.classList.remove("active"),u?.cleanup(),u=null},s=e[t],i=s.parentElement,c=i.querySelector(".clipboard-button"),d=i.querySelector(".expand-button"),p=window.getComputedStyle(c),L=c.offsetWidth+parseFloat(p.marginLeft||"0")+parseFloat(p.marginRight||"0");d.style.right=`calc(${L}px + 0.3rem)`,i.prepend(d);let l=i.querySelector("#mermaid-container");if(!l)return;let u=null;d.addEventListener("click",v),E(l,M),window.addCleanup(()=>{u?.cleanup(),d.removeEventListener("click",v)})}});
+</script><script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/copy-tex.min.js" type="application/javascript" data-persist="true"></script><script src="../postscript.js" type="module" data-persist="true"></script></html>
