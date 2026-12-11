@@ -1,6 +1,18 @@
 // BioForge Studio Ops · Slim Single Console Controller (< 18 KB, zero deps)
 (() => {
   const MODEL_COLORS = ['var(--m-0)', 'var(--m-1)', 'var(--m-2)', 'var(--m-3)', 'var(--m-4)', 'var(--m-5)'];
+  const LATEST_GAME_EXE_URL = 'https://github.com/emped-team/emped-team.github.io/releases/latest/download/HeroCraft.exe';
+  const LATEST_STUDIO_EXE_URL = 'https://github.com/emped-team/emped-team.github.io/releases/latest/download/HeroCraft_Studio.exe';
+  const MIN_RELEASE = { version: '2.2.1', tag: 'v2.2.1', date: '2026-12-11' };
+
+  function compareVer(a, b) {
+    const pa = String(a || '').replace(/^v/, '').split('.').map(Number);
+    const pb = String(b || '').replace(/^v/, '').split('.').map(Number);
+    for (let i = 0; i < 3; i++) {
+      if ((pa[i] || 0) !== (pb[i] || 0)) return (pa[i] || 0) - (pb[i] || 0);
+    }
+    return 0;
+  }
 
   let liveData = null;
   let period = 'all';
@@ -266,11 +278,16 @@
   // ── Render Tab 2: Deliveries & Git Snapshot ─────────────────────────────
   function renderDeliveries(delivJson, gitJson) {
     const lr = delivJson && delivJson.latest_release;
-    if (lr) {
-      $('#rel-ver-title').textContent = `HeroCraft ${lr.tag || 'v' + lr.version} (${lr.date || ''})`;
-      if (lr.game_exe_url) $('#rel-game-btn').href = lr.game_exe_url;
-      if (lr.studio_exe_url) $('#rel-studio-btn').href = lr.studio_exe_url;
-    }
+    const lrVer = lr ? String(lr.version || lr.tag || '').replace(/^v/, '') : '';
+    const useLive = Boolean(lrVer && compareVer(lrVer, MIN_RELEASE.version) > 0);
+    const relTag = useLive ? (lr.tag || 'v' + lrVer) : MIN_RELEASE.tag;
+    const relDate = useLive ? (lr.date || '') : MIN_RELEASE.date;
+    const titleEl = $('#rel-ver-title');
+    if (titleEl) titleEl.textContent = relDate ? `HeroCraft ${relTag} (${relDate})` : `HeroCraft ${relTag}`;
+    const gameBtn = $('#rel-game-btn');
+    if (gameBtn) gameBtn.href = LATEST_GAME_EXE_URL;
+    const studioBtn = $('#rel-studio-btn');
+    if (studioBtn) studioBtn.href = LATEST_STUDIO_EXE_URL;
 
     const items = ((delivJson && delivJson.deliveries) || []).slice(0, 6);
     $('#deliv-count').textContent = `최근 ${items.length}건`;

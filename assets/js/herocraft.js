@@ -1,6 +1,7 @@
 // HeroCraft deep-dive portal · live deliveries.json sync + 1.00x clip switcher.
 (() => {
   const NOTES = {
+    '2.2.1': '클라이언트 예측·적응형 지터 버퍼·150ms 랙 보상으로 서울 전용 서버 대전 손맛을 싱글 수준으로 끌어올렸어요. 택티컬 클린 로비·벡터 하트 HUD·근접 3/4 전투 카메라와 클라이언트↔서버 버전 일치 검사도 함께 반영했어요.',
     '2.1.4': '서울 전용 서버 멀티에서 빠졌던 타격음·가드음·바운드 크레이터·콤보 카운터를 싱글과 1:1로 복원했어요. 45ms 빠른 연타 시 1타 누락과 보통 체형 멀티 대시 캔슬 차단까지 수정해 서울 서버에 반영했어요.',
     '2.1.3': '2차 바운드·착지 일어남 모션을 제거(1회 바운드 고정)하고, 온라인 로비를 서울 전용 서버(SEUL) 원클릭 입장으로 단일화했어요. 게스트 위치 보정으로 유령 오차를 70% 이상 줄였어요.',
     '2.1.2': 'CCC·CXCC·XCC C계열 막타와 슬렌더 공중 X 막타까지 약넉백 다운으로 통일하고 서울 전용 서버를 동기화했어요.',
@@ -14,6 +15,15 @@
   };
   const GENERIC = '새 빌드가 올라왔어요. 자세한 변경 내용은 납품 보고서에서 확인하세요.';
   const DOWNLOAD_HOST = 'https://github.com/';
+  const LATEST_GAME_EXE_URL = 'https://github.com/emped-team/emped-team.github.io/releases/latest/download/HeroCraft.exe';
+  const LATEST_STUDIO_EXE_URL = 'https://github.com/emped-team/emped-team.github.io/releases/latest/download/HeroCraft_Studio.exe';
+  const FALLBACK_BUILD = {
+    version: '2.2.1',
+    date: '2026-12-11',
+    url: LATEST_GAME_EXE_URL,
+    studioUrl: LATEST_STUDIO_EXE_URL,
+    report: '',
+  };
 
   function compareVer(a, b) {
     const pa = a.split('.').map(Number);
@@ -34,9 +44,11 @@
       seen.add(v);
       builds.push({
         version: v,
-        date: String(lr.date || '2026-12-10'),
-        url: lr.game_exe_url,
-        studioUrl: String(lr.studio_exe_url || '').startsWith(DOWNLOAD_HOST) ? lr.studio_exe_url : '',
+        date: String(lr.date || '2026-12-11'),
+        url: String(lr.game_exe_url).endsWith('.exe') ? LATEST_GAME_EXE_URL : lr.game_exe_url,
+        studioUrl: String(lr.studio_exe_url || '').endsWith('.exe')
+          ? LATEST_STUDIO_EXE_URL
+          : (String(lr.studio_exe_url || '').startsWith(DOWNLOAD_HOST) ? lr.studio_exe_url : LATEST_STUDIO_EXE_URL),
         report: '',
       });
     }
@@ -51,6 +63,11 @@
       builds.push({ version: m[1], date: d.date, url, studioUrl: '', report: reportHref });
     }
 
+    if (!seen.has(FALLBACK_BUILD.version)) {
+      seen.add(FALLBACK_BUILD.version);
+      builds.push({ ...FALLBACK_BUILD });
+    }
+
     builds.sort((a, b) => compareVer(a.version, b.version));
     return builds;
   }
@@ -58,17 +75,20 @@
   function render(builds) {
     const latest = builds[0];
     if (!latest) return;
+    const gameHref = latest.url && latest.url.endsWith('.exe') ? LATEST_GAME_EXE_URL : (latest.url || LATEST_GAME_EXE_URL);
     const button = document.querySelector('[data-build-download]');
     if (button) {
-      button.href = latest.url;
-      button.textContent = latest.url.endsWith('.exe')
+      button.href = gameHref;
+      button.textContent = gameHref.endsWith('.exe')
         ? `HeroCraft.exe 내려받기 (v${latest.version} 본게임)`
         : `HeroCraft v${latest.version} 내려받기`;
     }
     const studioBtn = document.querySelector('[data-studio-download]');
-    if (studioBtn && latest.studioUrl) {
-      studioBtn.href = latest.studioUrl;
+    if (studioBtn) {
+      studioBtn.href = LATEST_STUDIO_EXE_URL;
     }
+    const brandVerEl = document.querySelector('.brand-ver');
+    if (brandVerEl) brandVerEl.textContent = 'HEROCRAFT · v' + latest.version;
     const verEl = document.querySelector('[data-build-version]');
     const dateEl = document.querySelector('[data-build-date]');
     if (verEl) verEl.textContent = 'v' + latest.version;
