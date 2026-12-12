@@ -1,6 +1,7 @@
 // HeroCraft deep-dive portal · live deliveries.json sync + 1.00x clip switcher.
 (() => {
   const NOTES = {
+    '2.3.0': '온라인(SEUL) 부활 직후 캐릭터 투명 버그를 해결하고, Fable 2단계(proto 228) — 액션 확정 단일화·틱 정렬 입력 슬롯·숨은 전투 상태 18종 전체 되감기·시전 번호 기반 FX/히트스톱 및 서버 전용 이펙트 버스 통합을 적용해 싱글과 서울 전용 서버 대전 손맛을 1:1로 맞췄어요.',
     '2.2.7': '신규 1호 무기 양손무기(1.6m 도끼)를 정식 탑재했어요. 43종 전용 모션, 칼날 각도 자동 교정, 강철 궤적 VFX, 3레이어 CC0 중량 타격 사운드, 그리고 4무기 로비·마이페이지 UI를 반영했어요.',
     '2.2.6': '서울 전용 서버(SEUL) 온라인 대전에서 발생하던 CCC 막타 다운·기상(일어서기/구르기) 모션 꼬임 및 기상무적 발광 고착 5대 원인을 해결하고, 싱글↔멀티 공용 프레젠테이션·머티리얼 원본 SSOT 및 3자 패리티 검증(proto 226)을 적용했어요.',
     '2.2.5': '남녀 6체형 캐릭터에 기본 의상 풀착장(후드티·반바지·스니커즈)을 기본 적용하고, AI·연습 샌드백과 서울 전용 서버 온라인 대전 의상 동기화 및 전투 HUD 안정화를 반영했어요.',
@@ -24,7 +25,7 @@
   const LATEST_GAME_EXE_URL = 'https://github.com/emped-team/emped-team.github.io/releases/latest/download/HeroCraft.exe';
   const LATEST_STUDIO_EXE_URL = 'https://github.com/emped-team/emped-team.github.io/releases/latest/download/HeroCraft_Studio.exe';
   const FALLBACK_BUILD = {
-    version: '2.2.7',
+    version: '2.3.0',
     date: '2026-12-12',
     url: LATEST_GAME_EXE_URL,
     studioUrl: LATEST_STUDIO_EXE_URL,

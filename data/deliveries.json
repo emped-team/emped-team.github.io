@@ -319,10 +319,10 @@
     }
   ],
   "latest_release": {
-    "version": "2.2.7",
-    "tag": "v2.2.7",
+    "version": "2.3.0",
+    "tag": "v2.3.0",
     "date": "2026-12-12",
-    "game_exe_url": "https://github.com/emped-team/emped-team.github.io/releases/download/v2.2.7/HeroCraft.exe",
-    "studio_exe_url": "https://github.com/emped-team/emped-team.github.io/releases/download/v2.2.7/HeroCraft_Studio.exe"
+    "game_exe_url": "https://github.com/emped-team/emped-team.github.io/releases/download/v2.3.0/HeroCraft.exe",
+    "studio_exe_url": "https://github.com/emped-team/emped-team.github.io/releases/download/v2.3.0/HeroCraft_Studio.exe"
   }
 }
