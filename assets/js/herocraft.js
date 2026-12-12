@@ -1,6 +1,7 @@
 // HeroCraft deep-dive portal · live deliveries.json sync + 1.00x clip switcher.
 (() => {
   const NOTES = {
+    '2.2.6': '서울 전용 서버(SEUL) 온라인 대전에서 발생하던 CCC 막타 다운·기상(일어서기/구르기) 모션 꼬임 및 기상무적 발광 고착 5대 원인을 해결하고, 싱글↔멀티 공용 프레젠테이션·머티리얼 원본 SSOT 및 3자 패리티 검증(proto 226)을 적용했어요.',
     '2.2.5': '남녀 6체형 캐릭터에 기본 의상 풀착장(후드티·반바지·스니커즈)을 기본 적용하고, AI·연습 샌드백과 서울 전용 서버 온라인 대전 의상 동기화 및 전투 HUD 안정화를 반영했어요.',
     '2.2.4': '아바타 헤어·목 정렬을 보강하고, 정직한 근접 리치·스탠딩 다운·공중 포물선과 복싱·카포에라 템포를 다듬었어요. 로비 복귀 시 세션 완전 종료, 온라인 방 퇴장 알림, 멀티플레이 핑·전송 안정화, 클래식 전투 카메라 단일화, 천공 콜로세움 낮 조명 개선도 함께 반영했어요.',
     '2.2.3': '서울 전용 서버 온라인 대전방 닫기·퇴장 처리와 천공 콜로세움 낮 무대 조명을 보강하고, 슬렌더 ZXC 4연타 타격감을 다듬었어요.',
@@ -22,7 +23,7 @@
   const LATEST_GAME_EXE_URL = 'https://github.com/emped-team/emped-team.github.io/releases/latest/download/HeroCraft.exe';
   const LATEST_STUDIO_EXE_URL = 'https://github.com/emped-team/emped-team.github.io/releases/latest/download/HeroCraft_Studio.exe';
   const FALLBACK_BUILD = {
-    version: '2.2.5',
+    version: '2.2.6',
     date: '2026-12-12',
     url: LATEST_GAME_EXE_URL,
     studioUrl: LATEST_STUDIO_EXE_URL,
