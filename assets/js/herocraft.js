@@ -1,6 +1,10 @@
 // HeroCraft deep-dive portal · live deliveries.json sync + 1.00x clip switcher.
 (() => {
   const NOTES = {
+    '2.2.5': '남녀 6체형 캐릭터에 기본 의상 풀착장(후드티·반바지·스니커즈)을 기본 적용하고, AI·연습 샌드백과 서울 전용 서버 온라인 대전 의상 동기화 및 전투 HUD 안정화를 반영했어요.',
+    '2.2.4': '아바타 헤어·목 정렬을 보강하고, 정직한 근접 리치·스탠딩 다운·공중 포물선과 복싱·카포에라 템포를 다듬었어요. 로비 복귀 시 세션 완전 종료, 온라인 방 퇴장 알림, 멀티플레이 핑·전송 안정화, 클래식 전투 카메라 단일화, 천공 콜로세움 낮 조명 개선도 함께 반영했어요.',
+    '2.2.3': '서울 전용 서버 온라인 대전방 닫기·퇴장 처리와 천공 콜로세움 낮 무대 조명을 보강하고, 슬렌더 ZXC 4연타 타격감을 다듬었어요.',
+    '2.2.2': '6바디 아바타 기본 복장과 헤어·목 정렬 품질을 개선하고 본게임과 HeroCraft Studio 안정성을 다듬었어요.',
     '2.2.1': '클라이언트 예측·적응형 지터 버퍼·150ms 랙 보상으로 서울 전용 서버 대전 손맛을 싱글 수준으로 끌어올렸어요. 택티컬 클린 로비·벡터 하트 HUD·근접 3/4 전투 카메라와 클라이언트↔서버 버전 일치 검사도 함께 반영했어요.',
     '2.1.4': '서울 전용 서버 멀티에서 빠졌던 타격음·가드음·바운드 크레이터·콤보 카운터를 싱글과 1:1로 복원했어요. 45ms 빠른 연타 시 1타 누락과 보통 체형 멀티 대시 캔슬 차단까지 수정해 서울 서버에 반영했어요.',
     '2.1.3': '2차 바운드·착지 일어남 모션을 제거(1회 바운드 고정)하고, 온라인 로비를 서울 전용 서버(SEUL) 원클릭 입장으로 단일화했어요. 게스트 위치 보정으로 유령 오차를 70% 이상 줄였어요.',
@@ -18,8 +22,8 @@
   const LATEST_GAME_EXE_URL = 'https://github.com/emped-team/emped-team.github.io/releases/latest/download/HeroCraft.exe';
   const LATEST_STUDIO_EXE_URL = 'https://github.com/emped-team/emped-team.github.io/releases/latest/download/HeroCraft_Studio.exe';
   const FALLBACK_BUILD = {
-    version: '2.2.1',
-    date: '2026-12-11',
+    version: '2.2.5',
+    date: '2026-12-12',
     url: LATEST_GAME_EXE_URL,
     studioUrl: LATEST_STUDIO_EXE_URL,
     report: '',
@@ -44,7 +48,7 @@
       seen.add(v);
       builds.push({
         version: v,
-        date: String(lr.date || '2026-12-11'),
+        date: String(lr.date || '2026-12-12'),
         url: String(lr.game_exe_url).endsWith('.exe') ? LATEST_GAME_EXE_URL : lr.game_exe_url,
         studioUrl: String(lr.studio_exe_url || '').endsWith('.exe')
           ? LATEST_STUDIO_EXE_URL
