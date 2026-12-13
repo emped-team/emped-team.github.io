@@ -3,20 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>BioForge · HeroCraft — 3체형 6바디 3D 액션 대전 &amp; AI 검증 스튜디오</title>
-  <meta name="description" content="체형을 고르고, 바로 맞붙어라. 3체형 × 남·여 여섯 바디의 3D 액션 대전 HeroCraft와 눈대중 대신 실측으로 검증하는 BioForge Intelligence.">
-  <meta name="theme-color" content="#F4F3EF">
+  <title>BioForge · HeroCraft — 같은 무기, 세 가지 싸움 · 3D 액션 대전 스튜디오</title>
+  <meta name="description" content="무기 하나를 들어도 체형에 따라 완전히 달라지는 물리 법칙. 3체형 × 6종 무기의 3D 액션 대전 HeroCraft와 실측 검증 BioForge Intelligence.">
+  <meta name="theme-color" content="#296189">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="assets/story/sifu_act1_sky.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/story/hero_blade.png" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/story/hand_slender.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/story/hand_average.webp">
+  <link rel="preload" as="image" href="assets/story/hand_heavy.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="assets/css/site.css">
+  <script defer src="assets/js/grana_stage.js"></script>
   <script defer src="assets/js/cast_stage.js"></script>
 </head>
 <body class="page-home">
-  <!-- Ultra-slim 1-line KOMA Editorial Nav (NO /studio/ link) -->
-  <header class="portal-nav" data-polarity-auto>
+  <!-- Ultra-slim 1-line Editorial Nav (adapts polarity sky / light / dark; NO /studio/ link) -->
+  <header class="portal-nav" data-grana-nav data-tone="sky">
     <div class="container portal-nav__in">
       <div class="portal-brand">
         <a class="wordmark" href="./index.html" aria-current="page">
@@ -26,10 +32,10 @@
           </svg>
           BIOFORGE
         </a>
-        <span class="brand-ver mono">HEROCRAFT · v2.4.1</span>
+        <span class="brand-ver mono">HEROCRAFT · v2.4.2</span>
       </div>
       <nav class="portal-links" aria-label="주요 섹션">
-        <a href="#cast">THE CAST</a>
+        <a href="#story" aria-current="page">THE IDEA</a>
         <a href="#play">PLAY</a>
         <a href="#intelligence">INTELLIGENCE</a>
         <a href="./learning/wiki/index.html">WIKI</a>
@@ -40,206 +46,197 @@
 
   <main>
     <!-- ══════════════════════════════════════════════════════════════════════
-         ACT 1 · [LIGHT #F4F3EF] PEAK — KOMA 3체형 6바디 원형 회전 무대
+         4-ACT GRANA 2.5D DEPTH-CAMERA & HALFTONE DISSOLVE STAGE (Sifu Sumi-Ink & Gold-Leaf)
          ══════════════════════════════════════════════════════════════════════ -->
-    <section class="band-light cast-stage" id="cast" aria-labelledby="cast-title">
-      <div class="container cast-stage__top">
-        <div>
-          <p class="cast-kicker">THE CAST — 06 BODIES</p>
-          <h1 id="cast-title" class="cast-promise">체형을 고르고, 바로 맞붙어라.<br>3체형 × 남·여 여섯 바디.</h1>
-        </div>
-        <div class="cast-cues" aria-hidden="true">
-          <span>DRAG TO TURN THE STAGE</span>
-          <span>CLICK A BODY TO STEP IN</span>
-        </div>
-      </div>
+    <section class="grana-journey" id="story" data-grana-journey aria-labelledby="grana-h1">
+      <div class="grana-stage" data-grana-stage data-tone="sky">
+        <!-- Instant FCP sky plate before WebGL/2D canvas paints frame 0 -->
+        <img class="grana-fallback-bg" data-grana-fallback-bg src="./assets/story/sifu_act1_sky.webp" alt="" width="1600" height="900" fetchpriority="high" aria-hidden="true">
 
-      <div class="container turntable-shell">
-        <div class="cast-watermark" aria-hidden="true">HEROCRAFT</div>
-        <button class="stage-arrow stage-arrow--prev" type="button" data-stage-prev aria-label="이전 바디 보기">
-          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5L7 10l5.5 5.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
+        <!-- Layer 1: Full-Bleed WebGL 2.5D Depth-Map Parallax + 18° Halftone Dissolve Canvas -->
+        <canvas class="grana-canvas" data-grana-canvas aria-hidden="true"></canvas>
 
-        <div class="turntable" data-turntable tabindex="0" role="region" aria-label="6바디 원형 회전 무대. 좌우 화살표 또는 드래그로 회전">
-          <!-- Perspective Circular Turntable Disc -->
-          <svg class="turntable__disc" viewBox="0 0 820 176" aria-hidden="true">
-            <ellipse class="disc-plate" cx="410" cy="94" rx="392" ry="68"/>
-            <ellipse cx="410" cy="94" rx="310" ry="52" stroke-dasharray="3 5"/>
-            <ellipse cx="410" cy="94" rx="196" ry="33"/>
-            <ellipse cx="410" cy="94" rx="84" ry="14"/>
-            <line x1="18" y1="94" x2="802" y2="94"/>
-            <line x1="410" y1="26" x2="410" y2="162"/>
-            <line x1="132" y1="46" x2="688" y2="142"/>
-            <line x1="688" y1="46" x2="132" y2="142"/>
+        <!-- Layer 2A (Act 1 Only): Delicate Golden Astrolabe Rings & 3-Hand Convergence Tethers -->
+        <svg class="grana-svg grana-svg--back" data-grana-svg-back viewBox="0 0 1600 900" width="1600" height="900" aria-hidden="true">
+          <g data-svg-act="1" class="grana-constellation grana-constellation--sky">
+            <g class="astrolabe-orbit" data-orbit="outer">
+              <circle class="astrolabe-ring astrolabe-ring--outer" cx="896" cy="396" r="326" stroke-dasharray="6 10"/>
+              <path class="astrolabe-arc" d="M 620 223 A 326 326 0 0 1 1164 213"/>
+              <path class="astrolabe-arc" d="M 1178 563 A 326 326 0 0 1 624 579"/>
+              <circle class="star-node" cx="896" cy="70" r="4"/>
+              <circle class="star-node" cx="1222" cy="396" r="3.5"/>
+              <circle class="star-node" cx="896" cy="722" r="3.5"/>
+              <circle class="star-node" cx="570" cy="396" r="3.5"/>
+            </g>
+            <g class="astrolabe-orbit" data-orbit="inner">
+              <circle class="astrolabe-ring astrolabe-ring--mid" cx="896" cy="396" r="234"/>
+              <circle class="astrolabe-ring astrolabe-ring--inner" cx="896" cy="396" r="146" stroke-dasharray="2 7"/>
+              <path class="star-diamond" d="M 1130 396 l 5 -5 l 5 5 l -5 5 z"/>
+              <path class="star-diamond" d="M 662 396 l 5 -5 l 5 5 l -5 5 z"/>
+            </g>
+            <line class="astrolabe-axis" x1="528" y1="396" x2="1264" y2="396"/>
+            <line class="astrolabe-axis" x1="896" y1="115" x2="896" y2="677"/>
+            <g class="hand-tethers" data-hand-tethers>
+              <line class="tether-line" x1="496" y1="240" x2="648" y2="405"/>
+              <line class="tether-line" x1="700" y1="576" x2="648" y2="405"/>
+              <line class="tether-line" x1="1162" y1="582" x2="648" y2="405"/>
+              <circle class="star-node" cx="648" cy="405" r="4.5"/>
+              <circle class="astrolabe-ring astrolabe-ring--mid" cx="648" cy="405" r="14"/>
+              <text class="tether-tag" x="448" y="142">01 SLENDER</text>
+              <text class="tether-tag" x="668" y="732">02 AVERAGE</text>
+              <text class="tether-tag" x="1222" y="454">03 HEAVY</text>
+            </g>
+          </g>
+        </svg>
+
+        <!-- Layer 2B (Act 1 Only): Central Floating Weapon + 3 Converging Hands (0 overlaid sprites in Acts 2-4) -->
+        <div class="grana-blade-layer" data-grana-act1-layer aria-hidden="true">
+          <img class="grana-hand grana-hand--average" data-hand="average" src="./assets/story/hand_average.webp" alt="" width="760" height="480">
+          <img class="grana-hand grana-hand--heavy" data-hand="heavy" src="./assets/story/hand_heavy.webp" alt="" width="820" height="524">
+          <img class="grana-blade" data-grana-blade src="./assets/story/hero_blade.png" alt="" width="1065" height="138">
+          <img class="grana-hand grana-hand--slender" data-hand="slender" src="./assets/story/hand_slender.webp" alt="" width="760" height="490">
+          <svg class="grana-pulse grana-pulse--hilt" data-grana-hilt-pulse viewBox="0 0 64 64" width="64" height="64">
+            <circle cx="32" cy="32" r="22" fill="none"/>
+            <path d="M32 6 L36 28 L58 32 L36 36 L32 58 L28 36 L6 32 L28 28 Z"/>
           </svg>
-
-          <!-- 6 Real Bodies in Circular Orbit -->
-          <button class="cast-figure" type="button" data-cast-index="0" aria-label="01/06 SLENDER 여성 공중전">
-            <img src="./assets/cast/slender_f.png" alt="HeroCraft SLENDER 여성 바디 스튜디오 렌더" width="900" height="1350" decoding="async">
-            <span class="cast-figure__fallback">01 · SLENDER F<br>900×1350</span>
-          </button>
-          <button class="cast-figure" type="button" data-cast-index="1" aria-label="02/06 SLENDER 남성 공중전">
-            <img src="./assets/cast/slender_m.png" alt="HeroCraft SLENDER 남성 바디 스튜디오 렌더" width="900" height="1350" decoding="async">
-            <span class="cast-figure__fallback">02 · SLENDER M<br>900×1350</span>
-          </button>
-          <button class="cast-figure" type="button" data-cast-index="2" aria-label="03/06 AVERAGE 여성 지상 콤보">
-            <img src="./assets/cast/average_f.png" alt="HeroCraft AVERAGE 여성 바디 스튜디오 렌더" width="900" height="1350" decoding="async">
-            <span class="cast-figure__fallback">03 · AVERAGE F<br>900×1350</span>
-          </button>
-          <button class="cast-figure" type="button" data-cast-index="3" aria-label="04/06 AVERAGE 남성 지상 콤보">
-            <img src="./assets/cast/average_m.png" alt="HeroCraft AVERAGE 남성 바디 스튜디오 렌더" width="900" height="1350" decoding="async">
-            <span class="cast-figure__fallback">04 · AVERAGE M<br>900×1350</span>
-          </button>
-          <button class="cast-figure" type="button" data-cast-index="4" aria-label="05/06 HEAVY 여성 다운 추격">
-            <img src="./assets/cast/heavy_f.png" alt="HeroCraft HEAVY 여성 바디 스튜디오 렌더" width="900" height="1350" decoding="async">
-            <span class="cast-figure__fallback">05 · HEAVY F<br>900×1350</span>
-          </button>
-          <button class="cast-figure" type="button" data-cast-index="5" aria-label="06/06 HEAVY 남성 다운 추격">
-            <img src="./assets/cast/heavy_m.png" alt="HeroCraft HEAVY 남성 바디 스튜디오 렌더" width="900" height="1350" decoding="async">
-            <span class="cast-figure__fallback">06 · HEAVY M<br>900×1350</span>
-          </button>
         </div>
 
-        <button class="stage-arrow stage-arrow--next" type="button" data-stage-next aria-label="다음 바디 보기">
-          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5L13 10l-5.5 5.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
+        <!-- Subtle Soft-Edge Readability Scrim (keeps left copy & mobile dock WCAG AA crisp) -->
+        <div class="grana-scrim" data-grana-scrim data-scrim-tone="sky" aria-hidden="true"></div>
 
-        <!-- Right Vertical Stack of 6 Circular Portrait Badges -->
-        <div class="avatar-rail" role="group" aria-label="6바디 퀵 선택">
-          <button class="avatar-btn" type="button" data-avatar-index="0" aria-pressed="false" aria-label="SLENDER 여성 앞으로 불러오기">
-            <img src="./assets/cast/slender_f_avatar.png" alt="" width="256" height="256">
-            <span class="avatar-btn__code">SF</span>
-            <span class="avatar-btn__tip">BRING FORWARD · 01</span>
-          </button>
-          <button class="avatar-btn" type="button" data-avatar-index="1" aria-pressed="false" aria-label="SLENDER 남성 앞으로 불러오기">
-            <img src="./assets/cast/slender_m_avatar.png" alt="" width="256" height="256">
-            <span class="avatar-btn__code">SM</span>
-            <span class="avatar-btn__tip">BRING FORWARD · 02</span>
-          </button>
-          <button class="avatar-btn" type="button" data-avatar-index="2" aria-pressed="true" aria-label="AVERAGE 여성 앞으로 불러오기">
-            <img src="./assets/cast/average_f_avatar.png" alt="" width="256" height="256">
-            <span class="avatar-btn__code">AF</span>
-            <span class="avatar-btn__tip">BRING FORWARD · 03</span>
-          </button>
-          <button class="avatar-btn" type="button" data-avatar-index="3" aria-pressed="false" aria-label="AVERAGE 남성 앞으로 불러오기">
-            <img src="./assets/cast/average_m_avatar.png" alt="" width="256" height="256">
-            <span class="avatar-btn__code">AM</span>
-            <span class="avatar-btn__tip">BRING FORWARD · 04</span>
-          </button>
-          <button class="avatar-btn" type="button" data-avatar-index="4" aria-pressed="false" aria-label="HEAVY 여성 앞으로 불러오기">
-            <img src="./assets/cast/heavy_f_avatar.png" alt="" width="256" height="256">
-            <span class="avatar-btn__code">HF</span>
-            <span class="avatar-btn__tip">BRING FORWARD · 05</span>
-          </button>
-          <button class="avatar-btn" type="button" data-avatar-index="5" aria-pressed="false" aria-label="HEAVY 남성 앞으로 불러오기">
-            <img src="./assets/cast/heavy_m_avatar.png" alt="" width="256" height="256">
-            <span class="avatar-btn__code">HM</span>
-            <span class="avatar-btn__tip">BRING FORWARD · 06</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Bottom Editorial HUD Overlay -->
-      <div class="container cast-hud">
-        <div class="cast-id">
-          <div class="cast-id__meta">
-            <span class="cast-id__swatch" data-hud-swatch data-arch="average" aria-hidden="true"></span>
-            <span data-hud-meta>03 / 06 · GROUND COMBO</span>
-          </div>
-          <div class="cast-id__title-row">
-            <span class="cast-id__name" data-hud-name>AVERAGE</span>
-            <span class="cast-id__gender" data-hud-gender>여성 · F</span>
-          </div>
+        <!-- Grana Architectural Inset Perimeter Frame + 4-Point Stars (✦) -->
+        <div class="grana-frame" aria-hidden="true">
+          <span class="grana-frame__box"></span>
+          <svg class="grana-star grana-star--tl" viewBox="0 0 16 16" width="12" height="12"><path d="M8 0 L9.4 6.6 L16 8 L9.4 9.4 L8 16 L6.6 9.4 L0 8 L6.6 6.6 Z"/></svg>
+          <svg class="grana-star grana-star--tr" viewBox="0 0 16 16" width="12" height="12"><path d="M8 0 L9.4 6.6 L16 8 L9.4 9.4 L8 16 L6.6 9.4 L0 8 L6.6 6.6 Z"/></svg>
+          <svg class="grana-star grana-star--bl" viewBox="0 0 16 16" width="12" height="12"><path d="M8 0 L9.4 6.6 L16 8 L9.4 9.4 L8 16 L6.6 9.4 L0 8 L6.6 6.6 Z"/></svg>
+          <svg class="grana-star grana-star--br" viewBox="0 0 16 16" width="12" height="12"><path d="M8 0 L9.4 6.6 L16 8 L9.4 9.4 L8 16 L6.6 9.4 L0 8 L6.6 6.6 Z"/></svg>
         </div>
 
-        <dl class="cast-specs" aria-live="polite">
-          <div class="spec-plate">
-            <dt>전용 특기</dt>
-            <dd data-hud-specialty>대시 캔슬 · 가슴 높이 바운드</dd>
-          </div>
-          <div class="spec-plate">
-            <dt>시그니처 콤보</dt>
-            <dd class="is-combo" data-hud-combo>C › C › X(바운드) › 대시</dd>
-          </div>
-          <div class="spec-plate">
-            <dt>제약</dt>
-            <dd data-hud-limit>불가: 점프캔슬 · OTG</dd>
-          </div>
-        </dl>
+        <!-- Left Architectural Margin Rail (54px desktop; compact top progress bar on mobile) -->
+        <aside class="grana-rail" data-grana-rail aria-label="스토리 챕터 탐색">
+          <button class="grana-rail__grid" type="button" data-grana-next aria-label="다음 스토리 챕터로 이동">
+            <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+              <rect x="3" y="3" width="4.5" height="4.5" rx="1"/>
+              <rect x="12.5" y="3" width="4.5" height="4.5" rx="1"/>
+              <rect x="3" y="12.5" width="4.5" height="4.5" rx="1"/>
+              <rect x="12.5" y="12.5" width="4.5" height="4.5" rx="1"/>
+            </svg>
+          </button>
 
-        <div class="cast-cta-col">
-          <a class="btn btn--pill-dark" href="https://github.com/emped-team/emped-team.github.io/releases/latest/download/HeroCraft.exe">HeroCraft.exe 내려받기 +</a>
-          <a class="cast-studio-link" href="https://github.com/emped-team/emped-team.github.io/releases/latest/download/HeroCraft_Studio.exe">HeroCraft_Studio.exe (최신)</a>
+          <div class="grana-rail__body">
+            <div class="grana-rail__track" data-grana-track aria-hidden="true">
+              <span class="grana-rail__fill" data-grana-fill></span>
+              <span class="grana-rail__needle" data-grana-needle></span>
+            </div>
+
+            <ol class="grana-chapters">
+              <li>
+                <button class="grana-chapter" type="button" data-grana-jump="0" aria-current="step" aria-label="01 THE WEAPON 챕터로 이동">
+                  <span class="grana-chapter__num mono">01</span>
+                  <span class="grana-chapter__label mono">THE WEAPON</span>
+                </button>
+              </li>
+              <li>
+                <button class="grana-chapter" type="button" data-grana-jump="1" aria-current="false" aria-label="02 SLENDER 챕터로 이동">
+                  <span class="grana-chapter__num mono">02</span>
+                  <span class="grana-chapter__label mono">SLENDER</span>
+                </button>
+              </li>
+              <li>
+                <button class="grana-chapter" type="button" data-grana-jump="2" aria-current="false" aria-label="03 AVERAGE 챕터로 이동">
+                  <span class="grana-chapter__num mono">03</span>
+                  <span class="grana-chapter__label mono">AVERAGE</span>
+                </button>
+              </li>
+              <li>
+                <button class="grana-chapter" type="button" data-grana-jump="3" aria-current="false" aria-label="04 HEAVY 챕터로 이동">
+                  <span class="grana-chapter__num mono">04</span>
+                  <span class="grana-chapter__label mono">HEAVY</span>
+                </button>
+              </li>
+            </ol>
+          </div>
+        </aside>
+
+        <!-- Editorial Typography Overlay (Left Safe Zone on Desktop; Compact Bottom Dock on Mobile; Stacked Bands in Reduced Motion) -->
+        <div class="grana-copy-layer">
+          <!-- ACT 1 · THE WEAPON (Cerulean Dawn Oil Sky) -->
+          <article class="grana-act grana-act--sky is-active" data-act-panel="0">
+            <img class="grana-act__static-plate" src="./assets/story/sifu_act1_sky.webp" alt="창공에 떠 있는 무기 오프닝 오일 페인팅" width="1600" height="900">
+            <img class="grana-act__static-blade" src="./assets/story/hero_blade.png" alt="" width="1065" height="138" aria-hidden="true">
+            <div class="grana-act__in">
+              <p class="grana-kicker mono">HEROCRAFT · ONE WEAPON, THREE WORLDS</p>
+              <h1 id="grana-h1" class="grana-title">같은 무기.<br>세 가지 싸움.</h1>
+              <p class="grana-copy">무기 하나를 들어도, 체형에 따라 손에 쥐는 순간부터 상대가 날아가는 법칙까지 완전히 달라집니다.</p>
+              <div class="grana-actions">
+                <a class="btn grana-cta" href="https://github.com/emped-team/emped-team.github.io/releases/latest/download/HeroCraft.exe">HeroCraft.exe 내려받기</a>
+                <button class="grana-scroll-cue mono" type="button" data-grana-jump="1">
+                  <span>SCROLL TO GRIP</span>
+                  <span class="grana-scroll-cue__arrow" aria-hidden="true">↓</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- ACT 2 · SLENDER (Pale Morning Sky · Jump Cancel) -->
+          <article class="grana-act grana-act--slender" data-act-panel="1">
+            <img class="grana-act__static-plate" src="./assets/story/sifu_act2_slender.webp" alt="슬렌더 체형이 상대를 올려 벤 뒤 점프 캔슬로 공중 추격하는 역광 수묵·금박 유화" width="1600" height="900" loading="lazy">
+            <div class="grana-act__in">
+              <p class="grana-kicker mono">01 / SLENDER · 점프 캔슬</p>
+              <h2 class="grana-title">띄우고, 곧장<br>하늘로 뛴다.</h2>
+              <p class="grana-copy">슬렌더는 같은 무기로 상대를 올려 벤 직후 [V] 점프 캔슬로 공중까지 그대로 따라 올라갑니다.</p>
+              <p class="grana-spec mono">JUMP CANCEL · [V] 공중 추격 <span class="grana-spec__combo">|  C › X › V › C › C › C › X</span></p>
+            </div>
+          </article>
+
+          <!-- ACT 3 · AVERAGE (Golden-Hour Parchment Sky · 1.05m Bound & Dash Cancel) -->
+          <article class="grana-act grana-act--average" data-act-panel="2">
+            <img class="grana-act__static-plate" src="./assets/story/sifu_act3_average.webp" alt="보통 체형이 상대를 바닥에 꽂아 1.05m 바운드시킨 뒤 대시 캔슬로 파고드는 역광 수묵·금박 유화" width="1600" height="900" loading="lazy">
+            <div class="grana-act__in">
+              <p class="grana-kicker mono">02 / AVERAGE · 바운드 &amp; 대시 캔슬</p>
+              <h2 class="grana-title">바닥에 꽂고,<br>대시로 파고든다.</h2>
+              <p class="grana-copy">보통 체형은 같은 무기로 상대를 바닥에 찍어 1.05m 튀어 오르게 만든 순간, 즉시 대시 캔슬로 거리를 좁힙니다.</p>
+              <p class="grana-spec mono">DASH CANCEL · 1.05m 바운드 <span class="grana-spec__combo">|  C › C › X(바운드) › 대시</span></p>
+            </div>
+          </article>
+
+          <!-- ACT 4 · HEAVY (Obsidian Storm Sky · Brute-Force Ground Slam OTG) -->
+          <article class="grana-act grana-act--heavy" data-act-panel="3">
+            <img class="grana-act__static-plate" src="./assets/story/sifu_act4_heavy.webp" alt="헤비 체형이 쓰러진 상대 위를 괴력으로 찍어내리는 역광 수묵·금박 유화" width="1600" height="900" loading="lazy">
+            <div class="grana-act__in">
+              <p class="grana-kicker mono">03 / HEAVY · 괴력 땅찍기 OTG</p>
+              <h2 class="grana-title">쓰러진 적 위를,<br>괴력으로 찍어내린다.</h2>
+              <p class="grana-copy">헤비 체형은 같은 무기를 괴력으로 휘둘러 멀리 날려버린 뒤, 쓰러진 상대까지 대지째 찍어내립니다(OTG).</p>
+              <p class="grana-spec mono">GROUND SLAM · 가드 파괴 &amp; OTG <span class="grana-spec__combo">|  X › C › X(다운) › OTG</span></p>
+            </div>
+          </article>
         </div>
-      </div>
-    </section>
 
-    <!-- ══════════════════════════════════════════════════════════════════════
-         ACT 2 · [LIGHT #F4F3EF] FULL LINEUP — 6바디 횡렬 갤러리
-         ══════════════════════════════════════════════════════════════════════ -->
-    <section class="band-light lineup-section" id="lineup" aria-labelledby="lineup-title">
-      <div class="lineup-watermark" aria-hidden="true">BIOFORGE</div>
-
-      <div class="container">
-        <div class="lineup-head">
-          <div>
-            <p class="label">FULL LINEUP · 3 ARCHETYPES × 2</p>
-            <h2 id="lineup-title">여섯 바디, 세 가지 전투 문법.</h2>
-          </div>
-          <p>어느 바디를 눌러도 위 무대 정면으로 돌아섭니다. 체형마다 혼자만 쓸 수 있는 기술과 못 하는 기술이 뚜렷합니다.</p>
-        </div>
-
-        <div class="lineup-row" role="group" aria-label="6바디 전체 라인업">
-          <button class="lineup-item" type="button" data-lineup-index="0" aria-current="false">
-            <span class="lineup-item__art"><img src="./assets/cast/slender_f.png" alt="SLENDER 여성" width="900" height="1350" loading="lazy"></span>
-            <span class="lineup-item__meta"><span class="lineup-item__idx">01 / 06</span><span class="lineup-item__name">SLENDER F</span><span class="lineup-item__sub">공중전</span></span>
-          </button>
-          <button class="lineup-item" type="button" data-lineup-index="1" aria-current="false">
-            <span class="lineup-item__art"><img src="./assets/cast/slender_m.png" alt="SLENDER 남성" width="900" height="1350" loading="lazy"></span>
-            <span class="lineup-item__meta"><span class="lineup-item__idx">02 / 06</span><span class="lineup-item__name">SLENDER M</span><span class="lineup-item__sub">공중전</span></span>
-          </button>
-          <button class="lineup-item" type="button" data-lineup-index="2" aria-current="true">
-            <span class="lineup-item__art"><img src="./assets/cast/average_f.png" alt="AVERAGE 여성" width="900" height="1350" loading="lazy"></span>
-            <span class="lineup-item__meta"><span class="lineup-item__idx">03 / 06</span><span class="lineup-item__name">AVERAGE F</span><span class="lineup-item__sub">지상 콤보</span></span>
-          </button>
-          <button class="lineup-item" type="button" data-lineup-index="3" aria-current="false">
-            <span class="lineup-item__art"><img src="./assets/cast/average_m.png" alt="AVERAGE 남성" width="900" height="1350" loading="lazy"></span>
-            <span class="lineup-item__meta"><span class="lineup-item__idx">04 / 06</span><span class="lineup-item__name">AVERAGE M</span><span class="lineup-item__sub">지상 콤보</span></span>
-          </button>
-          <button class="lineup-item" type="button" data-lineup-index="4" aria-current="false">
-            <span class="lineup-item__art"><img src="./assets/cast/heavy_f.png" alt="HEAVY 여성" width="900" height="1350" loading="lazy"></span>
-            <span class="lineup-item__meta"><span class="lineup-item__idx">05 / 06</span><span class="lineup-item__name">HEAVY F</span><span class="lineup-item__sub">다운 추격</span></span>
-          </button>
-          <button class="lineup-item" type="button" data-lineup-index="5" aria-current="false">
-            <span class="lineup-item__art"><img src="./assets/cast/heavy_m.png" alt="HEAVY 남성" width="900" height="1350" loading="lazy"></span>
-            <span class="lineup-item__meta"><span class="lineup-item__idx">06 / 06</span><span class="lineup-item__name">HEAVY M</span><span class="lineup-item__sub">다운 추격</span></span>
-          </button>
-        </div>
-
-        <div class="arch-strip">
-          <div class="arch-col" data-arch="slender">
-            <div class="arch-col__top"><h3>SLENDER</h3><span class="arch-col__tag">공중전 · 점프 캔슬</span></div>
-            <p>공격 도중 V로 점프 캔슬해 공중 추격으로 이어갑니다. 대시 캔슬·바운드·OTG 불가.</p>
-            <span class="arch-col__combo">C › X › V › C › C › C › X</span>
-          </div>
-          <div class="arch-col" data-arch="average">
-            <div class="arch-col__top"><h3>AVERAGE</h3><span class="arch-col__tag">지상 콤보 · 바운드</span></div>
-            <p>내려찍어 상대를 가슴 높이(1.05m)로 튕겨 올린 뒤 대시 캔슬로 받아칩니다. 점프캔슬·OTG 불가.</p>
-            <span class="arch-col__combo">C › C › X(바운드) › 대시</span>
-          </div>
-          <div class="arch-col" data-arch="heavy">
-            <div class="arch-col__top"><h3>HEAVY</h3><span class="arch-col__tag">다운 추격 · OTG</span></div>
-            <p>쓰러진 상대를 땅찍기와 땅긁기로 끝까지 추격합니다. 점프캔슬·대시캔슬·바운드 불가.</p>
-            <span class="arch-col__combo">X › C › X(다운) › 땅찍</span>
+        <!-- Bottom Interactive 6-Weapon Arsenal Strip (revealed in Act 4 Obsidian) -->
+        <div class="grana-weapons" data-grana-weapons>
+          <div class="grana-weapons__in">
+            <div class="grana-weapons__head">
+              <span class="grana-weapons__kicker mono">ARSENAL · 6 WEAPONS — 어떤 무기를 들어도 체형마다 다른 싸움</span>
+              <p class="grana-weapons__summary mono" data-weapon-summary aria-live="polite">카타나 (1.08m · 1.06×) — 슬렌더: 발도 올려베기→[V] · 보통: 일섬 바운드 · 헤비: 거합 대지 절단 OTG</p>
+            </div>
+            <div class="grana-weapons__bar" role="group" aria-label="HeroCraft 6종 무기 체형별 물리 확인">
+              <button class="grana-weapon-btn mono" type="button" data-weapon-id="bare_fist" aria-pressed="false"><span>01</span> 맨손</button>
+              <button class="grana-weapon-btn mono" type="button" data-weapon-id="two_handed" aria-pressed="false"><span>02</span> 양손무기</button>
+              <button class="grana-weapon-btn mono" type="button" data-weapon-id="greatsword" aria-pressed="false"><span>03</span> 대검</button>
+              <button class="grana-weapon-btn mono" type="button" data-weapon-id="katana" aria-pressed="true"><span>04</span> 카타나</button>
+              <button class="grana-weapon-btn mono" type="button" data-weapon-id="spear" aria-pressed="false"><span>05</span> 창</button>
+              <button class="grana-weapon-btn mono" type="button" data-weapon-id="dual_dagger" aria-pressed="false"><span>06</span> 쌍단검</button>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ══════════════════════════════════════════════════════════════════════
-         HARD CUT → ACT 3 · [DARK #0C0D10] PLAY & DOWNLOAD THEATER
+         SEAMLESS OBSIDIAN FLOW → PLAY & DOWNLOAD THEATER
          ══════════════════════════════════════════════════════════════════════ -->
-    <section class="band-dark section hard-cut" id="play" aria-labelledby="play-title">
+    <section class="band-dark section play-flow" id="play" aria-labelledby="play-title">
       <div class="container">
         <div class="section__head">
           <p class="label">PLAY &amp; DOWNLOAD · FORWARD+ 1.00×</p>
@@ -274,12 +271,12 @@
           <div class="build-rail">
             <div class="build-box">
               <div class="build__ver">
-                <strong>v2.4.1</strong>
-                <span class="mono">2026-12-13 · 단일 EXE 자동 업데이트</span>
+                <strong data-build-version>v2.4.2</strong>
+                <span class="mono" data-build-date>2026-12-13 납품</span>
               </div>
               <div class="build__actions">
-                <a class="btn" href="https://github.com/emped-team/emped-team.github.io/releases/latest/download/HeroCraft.exe">HeroCraft.exe 내려받기 (본게임)</a>
-                <a class="btn btn--ghost" href="https://github.com/emped-team/emped-team.github.io/releases/latest/download/HeroCraft_Studio.exe">HeroCraft_Studio.exe 내려받기 (모션·피격 도구)</a>
+                <a class="btn" data-build-download href="https://github.com/emped-team/emped-team.github.io/releases/latest/download/HeroCraft.exe">HeroCraft.exe 내려받기 (v2.4.2 본게임)</a>
+                <a class="btn btn--ghost" data-studio-download href="https://github.com/emped-team/emped-team.github.io/releases/latest/download/HeroCraft_Studio.exe">HeroCraft_Studio.exe 내려받기 (모션·피격 도구)</a>
               </div>
               <ol class="steps">
                 <li><span class="file">HeroCraft.exe</span>를 내려받아 바로 더블클릭합니다.</li>
@@ -314,13 +311,18 @@
           <ol class="timeline">
             <li class="tl tl--latest">
               <span class="tl__date mono">2026-12-13</span>
+              <span class="tl__ver mono">v2.4.2</span>
+              <p class="tl__note">6무기 전용 4층 정밀 사운드 리마스터와 실시간 믹싱(배경음 덕킹·마스터 리미터), 전 무기 3D 셀 VFX 전면 업그레이드, 그리고 곡면 반투명 방어 결계 쉴드(게이지 감소 시 균열)·지면 밀착 전술 락온 조준 표시로 전면 개편했어요.</p>
+            </li>
+            <li class="tl">
+              <span class="tl__date mono">2026-12-13</span>
               <span class="tl__ver mono">v2.4.1</span>
-              <p class="tl__note">구형 맨손 중복 무기 2종을 제거해 6종 정예 무기(맨손·양손무기·대검·카타나·창·쌍단검) 3×2 체계로 개편했습니다. 전 체형 점프 X와 필살기의 허공 뻥범위를 완전히 근절하고, 단일 정직 판정 3중 자동 검증 락을 적용했습니다.</p>
+              <p class="tl__note">구형 맨손 중복 무기 2종을 제거해 6종 정예 무기(맨손·양손무기·대검·카타나·창·쌍단검) 3×2 체계로 개편했어요. 전 체형 점프 X와 필살기의 허공 뻥범위를 완전히 근절하고, 3중 재발방지 자동 검증 락을 적용했어요.</p>
             </li>
             <li class="tl">
               <span class="tl__date mono">2026-12-13</span>
               <span class="tl__ver mono">v2.4.0</span>
-              <p class="tl__note">정원님 전용 5무기 풀세트(양손무기·대검·카타나·창·쌍단검)를 정식 탑재해 총 8종 무기 체계를 완성했습니다. 로비 4×2 퀵 스위치와 마이페이지 8무기 UI를 정리하고, 임시 스타일 실험을 걷어냈으며, 자동 모션 검수 45/45 전수 통과를 확인했습니다.</p>
+              <p class="tl__note">전용 5무기 풀세트(양손무기·대검·카타나·창·쌍단검)를 정식 탑재해 총 8종 무기 체계를 완성했습니다. 로비 4×2 퀵 스위치와 마이페이지 8무기 UI를 정리하고, 임시 스타일 실험을 걷어냈으며, 자동 모션 검수 45/45 전수 통과를 확인했습니다.</p>
             </li>
             <li class="tl">
               <span class="tl__date mono">2026-12-12</span>

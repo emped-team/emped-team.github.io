@@ -41,6 +41,39 @@
   --swatch-average: #B85D2A;
   --swatch-heavy: #6B5D4D;
 
+  /* 4-Act Grana 2.5D Depth-Camera & Halftone Dissolve Tokens (strictly token-only) */
+  --grana-rail-w: 54px;
+  --grana-sky-ground: #296189;
+  --grana-sky-ink: #F6F4EE;
+  --grana-sky-ink-2: rgba(246, 244, 238, 0.90);
+  --grana-sky-hairline: rgba(246, 244, 238, 0.24);
+  --grana-nav-sky: rgba(18, 52, 80, 0.34);
+  --grana-nav-light: rgba(245, 241, 232, 0.86);
+  --grana-nav-dark: rgba(12, 13, 16, 0.88);
+  --grana-ivory: #F5F1E8;
+  --grana-parchment: #EFE5CE;
+  --grana-slender: #2F5E73;
+  --grana-average: #A94E22;
+  --grana-heavy: #D69E4E;
+  --grana-gold-bright: #F4D284;
+  --grana-gold-soft: rgba(244, 210, 132, 0.34);
+  --grana-gold-ring: rgba(244, 210, 132, 0.54);
+  --grana-frame-sky: rgba(246, 244, 238, 0.16);
+  --grana-frame-light: rgba(20, 20, 22, 0.13);
+  --grana-frame-dark: rgba(243, 239, 230, 0.14);
+  --grana-star-sky: rgba(244, 210, 132, 0.62);
+  --grana-star-light: rgba(20, 20, 22, 0.38);
+  --grana-star-dark: rgba(214, 158, 78, 0.56);
+  --grana-weapons-bg: rgba(12, 13, 16, 0.88);
+  --grana-scrim-sky: linear-gradient(90deg, rgba(14, 42, 68, 0.62) 0%, rgba(14, 42, 68, 0.28) 32%, rgba(14, 42, 68, 0) 52%);
+  --grana-scrim-light: linear-gradient(90deg, rgba(242, 245, 247, 0.82) 0%, rgba(242, 245, 247, 0.42) 30%, rgba(242, 245, 247, 0) 48%);
+  --grana-scrim-parchment: linear-gradient(90deg, rgba(238, 224, 198, 0.90) 0%, rgba(238, 224, 198, 0.56) 30%, rgba(238, 224, 198, 0) 50%);
+  --grana-scrim-dark: linear-gradient(90deg, rgba(12, 13, 16, 0.86) 0%, rgba(12, 13, 16, 0.46) 32%, rgba(12, 13, 16, 0) 52%);
+  --grana-scrim-sky-m: linear-gradient(to top, rgba(14, 42, 68, 0.86) 0%, rgba(14, 42, 68, 0.54) 36%, rgba(14, 42, 68, 0) 64%);
+  --grana-scrim-light-m: linear-gradient(to top, rgba(242, 245, 247, 0.96) 0%, rgba(242, 245, 247, 0.82) 34%, rgba(242, 245, 247, 0) 56%);
+  --grana-scrim-parchment-m: linear-gradient(to top, rgba(238, 224, 198, 0.96) 0%, rgba(238, 224, 198, 0.82) 34%, rgba(238, 224, 198, 0) 56%);
+  --grana-scrim-dark-m: linear-gradient(to top, rgba(12, 13, 16, 0.96) 0%, rgba(12, 13, 16, 0.84) 42%, rgba(12, 13, 16, 0) 64%);
+
   /* Typography */
   --font-display: "Space Grotesk", "Pretendard Variable", Pretendard, system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   --font-body: "Pretendard Variable", Pretendard, system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", sans-serif;
@@ -75,8 +108,8 @@ body {
   overflow-wrap: break-word;
 }
 body.page-home {
-  background: var(--studio-ground);
-  color: var(--studio-ink-2);
+  background: var(--obsidian);
+  color: var(--ink-2);
 }
 h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
@@ -231,7 +264,7 @@ p { text-wrap: pretty; }
   align-items: center;
   justify-content: center;
   gap: 6px;
-  min-height: 38px;
+  min-height: 44px;
   padding: 0 18px;
   border-radius: var(--r-pill);
   background: var(--studio-ink);
@@ -246,6 +279,48 @@ p { text-wrap: pretty; }
   color: var(--obsidian);
 }
 .nav-cta:active { transform: scale(0.97); }
+
+/* Homepage Adaptive Fixed Nav Polarity (sky / light / dark across 4-Act Grana Stage) */
+body.page-home .portal-nav[data-grana-nav] {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 60;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.portal-nav[data-tone="sky"] {
+  background: var(--grana-nav-sky);
+  color: var(--grana-sky-ink);
+  border-bottom-color: var(--grana-sky-hairline);
+}
+.portal-nav[data-tone="sky"] .wordmark__slash { stroke: var(--grana-gold-bright); }
+.portal-nav[data-tone="sky"] .brand-ver {
+  border-left-color: var(--grana-sky-hairline);
+  color: var(--grana-sky-ink-2);
+}
+.portal-nav[data-tone="sky"] .portal-links a { color: var(--grana-sky-ink-2); }
+.portal-nav[data-tone="sky"] .portal-links a[aria-current="page"] { color: var(--grana-sky-ink); }
+.portal-nav[data-tone="sky"] .portal-links a[aria-current="page"]::after { background: var(--grana-gold-bright); }
+.portal-nav[data-tone="sky"] .nav-cta {
+  background: var(--grana-sky-ink);
+  color: var(--studio-ink);
+}
+.portal-nav[data-tone="sky"] :focus-visible { outline-color: var(--grana-gold-bright); }
+
+.portal-nav[data-tone="light"] {
+  background: var(--grana-nav-light);
+  color: var(--studio-ink);
+  border-bottom-color: var(--studio-hairline);
+}
+.portal-nav[data-tone="dark"] {
+  background: var(--grana-nav-dark);
+  color: var(--ivory);
+  border-bottom-color: var(--hairline);
+}
+body.page-home #play,
+body.page-home #intelligence {
+  scroll-margin-top: var(--nav-h);
+}
 
 /* ── Shared Buttons ──────────────────────────────────────────────────────── */
 .btn {
@@ -277,7 +352,544 @@ p { text-wrap: pretty; }
 }
 .btn:active { transform: scale(0.97); }
 
-/* ── ACT 1: LIGHT STUDIO · KOMA 6-BODY TURNTABLE STAGE ───────────────────── */
+/* ── 4-ACT GRANA 2.5D DEPTH-CAMERA & HALFTONE DISSOLVE STAGE (/) ─────────── */
+.grana-journey {
+  position: relative;
+  height: 440vh;
+  background: var(--grana-sky-ground);
+  isolation: isolate;
+}
+.grana-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 600px;
+  width: 100%;
+  overflow: hidden;
+  background: var(--grana-sky-ground);
+  --rail-ink: var(--grana-sky-ink);
+  --rail-ink-2: var(--grana-sky-ink-2);
+  --rail-hairline: var(--grana-sky-hairline);
+  --rail-accent: var(--grana-gold-bright);
+  --rail-pill-bg: var(--studio-ink);
+  --rail-pill-ink: var(--grana-sky-ink);
+  --frame-line: var(--grana-frame-sky);
+  --frame-star: var(--grana-star-sky);
+}
+.grana-stage[data-tone="light"] {
+  --rail-ink: var(--studio-ink);
+  --rail-ink-2: var(--studio-ink-2);
+  --rail-hairline: var(--studio-hairline-strong);
+  --rail-accent: var(--grana-average);
+  --rail-pill-bg: var(--studio-ink);
+  --rail-pill-ink: var(--studio-ground);
+  --frame-line: var(--grana-frame-light);
+  --frame-star: var(--grana-star-light);
+}
+.grana-stage[data-tone="dark"] {
+  --rail-ink: var(--ivory);
+  --rail-ink-2: var(--ink-3);
+  --rail-hairline: var(--hairline-strong);
+  --rail-accent: var(--amber);
+  --rail-pill-bg: var(--ivory);
+  --rail-pill-ink: var(--obsidian);
+  --frame-line: var(--grana-frame-dark);
+  --frame-star: var(--grana-star-dark);
+}
+
+.grana-fallback-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  transition: opacity 260ms var(--ease);
+}
+.grana-fallback-bg.is-ready { opacity: 0; }
+
+.grana-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Pixel-locked 1600x900 Act-1-Only Golden Astrolabe SVG */
+.grana-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1600px;
+  height: 900px;
+  max-width: none;
+  max-height: none;
+  transform-origin: 0 0;
+  pointer-events: none;
+  will-change: transform;
+  overflow: visible;
+}
+.grana-svg--back { z-index: 2; }
+.grana-constellation {
+  opacity: 0;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.grana-constellation--sky { opacity: 1; }
+.astrolabe-orbit {
+  transform-origin: 896px 396px;
+  transform-box: view-box;
+  will-change: transform;
+}
+.astrolabe-ring { stroke: var(--grana-gold-soft); stroke-width: 1.2; }
+.astrolabe-ring--mid { stroke: var(--grana-gold-ring); stroke-width: 1.4; }
+.astrolabe-arc { stroke: var(--grana-gold-bright); stroke-width: 1.8; }
+.astrolabe-axis { stroke: var(--grana-gold-soft); stroke-width: 1; stroke-dasharray: 4 10; opacity: 0.42; }
+.star-node { fill: var(--grana-gold-bright); stroke: none; }
+.star-diamond { fill: var(--grana-gold-bright); stroke: none; }
+.tether-line {
+  stroke: var(--grana-gold-ring);
+  stroke-width: 1.25;
+  stroke-dasharray: 4 6;
+}
+.tether-tag {
+  fill: var(--grana-gold-bright);
+  font: 600 13px/1 var(--font-mono);
+  letter-spacing: 0.1em;
+}
+
+/* Act 1 Only: Central Weapon + 3 Converging Hands Layer (hidden in Acts 2-4) */
+.grana-blade-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  overflow: hidden;
+  will-change: opacity;
+}
+.grana-blade {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1065px;
+  height: 138px;
+  max-width: none;
+  max-height: none;
+  transform-origin: 50% 50%;
+  will-change: transform, opacity;
+  pointer-events: none;
+  user-select: none;
+}
+.grana-hand {
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-width: none;
+  max-height: none;
+  transform-origin: 50% 50%;
+  will-change: transform, opacity;
+  pointer-events: none;
+  user-select: none;
+}
+.grana-hand--slender { width: 760px; height: 490px; }
+.grana-hand--average { width: 760px; height: 480px; }
+.grana-hand--heavy { width: 820px; height: 524px; }
+.grana-pulse {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+  transform-origin: 50% 50%;
+}
+.grana-pulse--hilt {
+  width: 64px;
+  height: 64px;
+  margin: -32px 0 0 -32px;
+  color: var(--grana-gold-bright);
+}
+.grana-pulse--hilt path { fill: currentColor; }
+.grana-pulse--hilt circle { stroke: currentColor; stroke-width: 1.4; }
+
+/* Directional Safe-Zone Readability Scrim */
+.grana-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  pointer-events: none;
+  background: var(--grana-scrim-sky);
+  transition: opacity 240ms var(--ease);
+}
+.grana-scrim[data-scrim-tone="light"] { background: var(--grana-scrim-light); }
+.grana-scrim[data-scrim-tone="parchment"] { background: var(--grana-scrim-parchment); }
+.grana-scrim[data-scrim-tone="dark"] { background: var(--grana-scrim-dark); }
+
+/* Grana Architectural Inset Perimeter Frame + 4-Point Stars (✦) */
+.grana-frame {
+  position: absolute;
+  inset: calc(var(--nav-h) + 18px) 18px 18px calc(var(--grana-rail-w) + 18px);
+  z-index: 12;
+  pointer-events: none;
+}
+.grana-frame__box {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--frame-line);
+  transition: border-color 240ms var(--ease);
+}
+.grana-star {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  fill: var(--frame-star);
+  transition: fill 240ms var(--ease);
+}
+.grana-star--tl { top: -6px; left: -6px; }
+.grana-star--tr { top: -6px; right: -6px; }
+.grana-star--bl { bottom: -6px; left: -6px; }
+.grana-star--br { bottom: -6px; right: -6px; }
+
+/* Left Architectural Margin Rail (54px Desktop) */
+.grana-rail {
+  position: absolute;
+  top: var(--nav-h);
+  bottom: 0;
+  left: 0;
+  width: var(--grana-rail-w);
+  z-index: 25;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--rail-hairline);
+  color: var(--rail-ink);
+  transition: color 220ms var(--ease), border-color 220ms var(--ease);
+}
+.grana-rail__grid {
+  width: 100%;
+  min-height: 52px;
+  display: grid;
+  place-items: center;
+  border-bottom: 1px solid var(--rail-hairline);
+  color: var(--rail-ink);
+  transition: color 140ms var(--ease), background-color 140ms var(--ease);
+}
+.grana-rail__grid svg { fill: currentColor; }
+.grana-rail__body {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-block: 24px;
+}
+.grana-rail__track {
+  position: absolute;
+  left: 8px;
+  top: 24px;
+  bottom: 24px;
+  width: 2px;
+  background: var(--rail-hairline);
+}
+.grana-rail__fill {
+  position: absolute;
+  inset: 0;
+  background: var(--rail-accent);
+  transform-origin: 50% 0%;
+  transform: scaleY(0.02);
+  will-change: transform;
+}
+.grana-rail__needle {
+  position: absolute;
+  top: 0;
+  left: -2px;
+  width: 6px;
+  height: 18px;
+  border-radius: 2px;
+  background: var(--rail-accent);
+  will-change: transform;
+}
+.grana-chapters {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  height: 100%;
+  width: 100%;
+  padding-left: 8px;
+}
+.grana-chapters li { display: grid; place-items: center; }
+.grana-chapter {
+  position: relative;
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--rail-ink-2);
+  transition: color 150ms var(--ease);
+}
+.grana-chapter__num {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+.grana-chapter[aria-current="step"] { color: var(--rail-accent); }
+.grana-chapter[aria-current="step"] .grana-chapter__num { font-weight: 700; }
+.grana-chapter__label {
+  position: absolute;
+  left: calc(100% + 10px);
+  top: 50%;
+  transform: translateY(-50%) translateX(-4px);
+  padding: 5px 10px;
+  border-radius: var(--r-in);
+  background: var(--rail-pill-bg);
+  color: var(--rail-pill-ink);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 140ms var(--ease), transform 140ms var(--ease);
+}
+.grana-chapter:focus-visible .grana-chapter__label {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+/* Editorial Typography Safe-Zone Overlay */
+.grana-copy-layer {
+  position: absolute;
+  inset: var(--nav-h) 0 0 var(--grana-rail-w);
+  z-index: 15;
+  pointer-events: none;
+}
+.grana-act {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding: clamp(24px, 4vw, 56px) clamp(22px, 3vw, 44px);
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+.grana-act.is-active { pointer-events: auto; }
+.grana-act--sky {
+  opacity: 1;
+  color: var(--grana-sky-ink);
+  align-items: flex-end;
+  padding-bottom: clamp(46px, 7.5vh, 88px);
+}
+.grana-act--sky .grana-act__in { max-width: clamp(256px, 29.5vw, 376px); }
+.grana-act--slender {
+  color: var(--studio-ink);
+  padding-bottom: clamp(56px, 9vh, 108px);
+}
+.grana-act--average {
+  color: var(--studio-ink);
+  padding-bottom: clamp(64px, 10vh, 118px);
+}
+.grana-act--heavy {
+  color: var(--ivory);
+  padding-bottom: clamp(134px, 17.5vh, 166px);
+}
+
+.grana-act__static-plate,
+.grana-act__static-blade { display: none; }
+.grana-act__in {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: clamp(12px, 1.6vh, 18px);
+  max-width: clamp(256px, 28.5vw, 354px);
+}
+
+.grana-kicker {
+  padding-left: 11px;
+  border-left: 2px solid var(--grana-gold-bright);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--grana-gold-bright);
+}
+.grana-act--slender .grana-kicker {
+  border-left-color: var(--grana-slender);
+  color: var(--grana-slender);
+}
+.grana-act--average .grana-kicker {
+  border-left-color: var(--grana-average);
+  color: var(--grana-average);
+}
+.grana-act--heavy .grana-kicker {
+  border-left-color: var(--grana-heavy);
+  color: var(--grana-heavy);
+}
+
+.grana-title {
+  font-family: var(--font-display);
+  font-size: clamp(34px, 3.85vw, 56px);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  color: inherit;
+  text-wrap: balance;
+  word-break: keep-all;
+}
+.grana-copy {
+  font-size: clamp(15.5px, 1.18vw, 18px);
+  line-height: 1.62;
+  max-width: 34ch;
+  text-wrap: pretty;
+  word-break: keep-all;
+}
+.grana-act--sky .grana-copy { color: var(--grana-sky-ink-2); }
+.grana-act--slender .grana-copy,
+.grana-act--average .grana-copy { color: var(--studio-ink-2); }
+.grana-act--heavy .grana-copy { color: var(--ink-2); }
+
+.grana-spec {
+  padding-top: 14px;
+  border-top: 1px solid var(--studio-hairline-strong);
+  font-size: 11.5px;
+  line-height: 1.7;
+  color: var(--studio-ink);
+}
+.grana-spec__combo {
+  display: inline-block;
+  white-space: nowrap;
+}
+.grana-act--slender .grana-spec { border-top-color: var(--studio-hairline-strong); color: var(--grana-slender); font-weight: 600; }
+.grana-act--average .grana-spec { border-top-color: var(--studio-hairline-strong); color: var(--grana-average); font-weight: 600; }
+.grana-act--heavy .grana-spec { border-top-color: var(--hairline-strong); color: var(--grana-gold-bright); font-weight: 500; }
+
+.grana-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+  margin-top: 4px;
+}
+.grana-cta {
+  border-radius: var(--r-pill);
+  background: var(--grana-sky-ink);
+  border-color: var(--grana-sky-ink);
+  color: var(--studio-ink);
+  padding-inline: 24px;
+}
+.grana-scroll-cue {
+  min-height: 44px;
+  padding: 0 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--grana-sky-ink);
+  border-bottom: 1px solid var(--grana-sky-hairline);
+  transition: color 140ms var(--ease), border-color 140ms var(--ease);
+}
+.grana-scroll-cue__arrow {
+  display: inline-block;
+  animation: grana-cue-bob 2.2s var(--ease) infinite;
+}
+@keyframes grana-cue-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(4px); }
+}
+
+/* Act 4 Bottom Interactive 6-Weapon Strip */
+.grana-weapons {
+  position: absolute;
+  left: var(--grana-rail-w);
+  right: 0;
+  bottom: 0;
+  z-index: 22;
+  background: var(--grana-weapons-bg);
+  border-top: 1px solid var(--hairline-strong);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+.grana-weapons.is-active { pointer-events: auto; }
+.grana-weapons__in {
+  padding: 10px clamp(28px, 4.4vw, 64px) 12px;
+  display: grid;
+  gap: 8px;
+}
+.grana-weapons__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+}
+.grana-weapons__kicker {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+.grana-weapons__summary {
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--ivory);
+  padding-left: 10px;
+  border-left: 2px solid var(--amber);
+}
+.grana-weapons__bar {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  border-top: 1px solid var(--hairline);
+  border-left: 1px solid var(--hairline);
+}
+.grana-weapon-btn {
+  min-height: 44px;
+  padding: 0 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border-right: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-2);
+  white-space: nowrap;
+  transition: background-color 140ms var(--ease), color 140ms var(--ease);
+}
+.grana-weapon-btn span {
+  font-size: 10.5px;
+  color: var(--ink-3);
+}
+.grana-weapon-btn[aria-pressed="true"] {
+  background: var(--amber-wash);
+  color: var(--ivory);
+  box-shadow: inset 0 2px 0 var(--amber);
+}
+.grana-weapon-btn[aria-pressed="true"] span { color: var(--amber); }
+.grana-weapon-btn[aria-pressed="true"]::after {
+  content: "●";
+  font-size: 8px;
+  color: var(--amber);
+  margin-left: 2px;
+}
+
+.play-flow { border-top: 1px solid var(--hairline); }
+
+/* ── ACT 1: LIGHT STUDIO · KOMA 6-BODY TURNTABLE STAGE (retained styles) ─── */
 .band-light {
   background: var(--studio-ground);
   color: var(--studio-ink-2);
@@ -1258,8 +1870,16 @@ kbd, .file {
 @media (hover: hover) {
   .portal-links a:hover { color: var(--studio-ink); }
   .portal-nav.is-dark .portal-links a:hover { color: var(--ivory); }
+  .portal-nav[data-tone="sky"] .portal-links a:hover { color: var(--grana-sky-ink); }
   .nav-cta:hover { background: var(--studio-accent); color: var(--studio-ground); }
+  .portal-nav[data-tone="sky"] .nav-cta:hover { background: var(--grana-gold-bright); color: var(--studio-ink); }
   .portal-nav.is-dark .nav-cta:hover { background: var(--bronze); color: var(--obsidian); }
+  .grana-cta:hover { background: var(--grana-gold-bright); border-color: var(--grana-gold-bright); color: var(--studio-ink); }
+  .grana-scroll-cue:hover { border-bottom-color: var(--grana-gold-bright); color: var(--grana-gold-bright); }
+  .grana-rail__grid:hover { color: var(--rail-accent); }
+  .grana-chapter:hover { color: var(--rail-accent); }
+  .grana-chapter:hover .grana-chapter__label { opacity: 1; transform: translateY(-50%) translateX(0); }
+  .grana-weapon-btn:hover { background: var(--slate); color: var(--ivory); }
   .btn:hover { background: var(--bronze); border-color: var(--bronze); }
   .btn--ghost:hover { background: transparent; border-color: var(--amber); color: var(--ivory); }
   .btn--pill-dark:hover { background: var(--studio-accent); border-color: var(--studio-accent); color: var(--studio-ground); }
@@ -1293,6 +1913,117 @@ kbd, .file {
 
 @media (max-width: 760px) {
   .portal-links { display: none; }
+
+  /* 4-Act Grana Mobile Portrait Layout (390x844 zero horizontal overflow) */
+  .grana-journey { height: 400vh; }
+  .grana-stage { min-height: 540px; }
+  .grana-frame { display: none; }
+  .grana-rail {
+    top: var(--nav-h);
+    bottom: auto;
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: 44px;
+    flex-direction: row;
+    border-right: 0;
+    border-bottom: 1px solid var(--rail-hairline);
+    background: var(--grana-nav-sky);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+  .grana-stage[data-tone="light"] .grana-rail { background: var(--grana-nav-light); }
+  .grana-stage[data-tone="dark"] .grana-rail { background: var(--grana-nav-dark); }
+  .grana-rail__grid { display: none; }
+  .grana-rail__body {
+    padding-block: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .grana-rail__track {
+    left: 0;
+    right: 0;
+    top: auto;
+    bottom: 0;
+    width: 100%;
+    height: 2px;
+  }
+  .grana-rail__fill {
+    transform-origin: 0% 50%;
+    transform: scaleX(0.02);
+  }
+  .grana-rail__needle { display: none; }
+  .grana-chapters {
+    flex-direction: row;
+    padding-left: 0;
+    height: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .grana-chapter {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    gap: 4px;
+    padding-inline: 4px;
+  }
+  .grana-chapter__label {
+    position: static;
+    transform: none;
+    padding: 0;
+    background: transparent;
+    color: inherit;
+    font-size: 9.5px;
+    opacity: 0.85;
+    pointer-events: auto;
+  }
+  .grana-chapter[aria-current="step"] .grana-chapter__label { opacity: 1; }
+
+  .grana-scrim { background: var(--grana-scrim-sky-m); }
+  .grana-scrim[data-scrim-tone="light"] { background: var(--grana-scrim-light-m); }
+  .grana-scrim[data-scrim-tone="parchment"] { background: var(--grana-scrim-parchment-m); }
+  .grana-scrim[data-scrim-tone="dark"] { background: var(--grana-scrim-dark-m); }
+
+  .grana-copy-layer { inset: calc(var(--nav-h) + 44px) 0 0 0; }
+  .grana-act {
+    align-items: flex-end;
+    padding: 14px 16px 18px;
+  }
+  .grana-act--sky { padding-bottom: 18px; }
+  .grana-act--sky .grana-act__in { max-width: 100%; }
+  .grana-act--slender,
+  .grana-act--average { align-items: flex-end; padding-top: 14px; padding-bottom: 18px; }
+  .grana-act--heavy { padding-bottom: 202px; }
+  .grana-act__in {
+    max-width: 100%;
+    width: 100%;
+    gap: 8px;
+  }
+  .grana-kicker { font-size: 10.5px; }
+  .grana-title { font-size: clamp(24px, 6.8vw, 32px); line-height: 1.13; }
+  .grana-copy { font-size: 13.5px; line-height: 1.48; max-width: 40ch; }
+  .grana-spec { font-size: 10.5px; padding-top: 8px; }
+  .grana-actions { gap: 10px 14px; }
+  .grana-cta { min-height: 44px; padding-inline: 18px; font-size: 13.5px; }
+
+  .grana-weapons { left: 0; }
+  .grana-weapons__in { padding: 8px 14px 10px; gap: 6px; }
+  .grana-weapons__kicker { font-size: 9.5px; line-height: 1.3; }
+  .grana-weapons__summary { font-size: 11px; line-height: 1.38; }
+  .grana-weapons__bar {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    border: 0;
+  }
+  .grana-weapon-btn {
+    min-width: 0;
+    min-height: 44px;
+    padding: 0 6px;
+    border: 1px solid var(--hairline);
+    border-radius: var(--r-in);
+    font-size: 11.5px;
+  }
   .cast-stage { min-height: auto; padding-block: 14px 28px; }
   .cast-stage__top { flex-direction: column; gap: 6px; }
   .cast-cues { text-align: left; }
@@ -1353,9 +2084,153 @@ kbd, .file {
   .page-head__row { flex-direction: column; align-items: stretch; }
 }
 
-/* ── Reduced Motion ──────────────────────────────────────────────────────── */
+/* ── No-JS & Reduced Motion Clean Stacked Editorial Fallback ─────────────── */
+html:not(.js) .grana-journey,
+html:not(.js) .grana-stage {
+  height: auto;
+  min-height: 0;
+  position: relative;
+  overflow: visible;
+}
+html:not(.js) .grana-fallback-bg,
+html:not(.js) .grana-canvas,
+html:not(.js) .grana-svg,
+html:not(.js) .grana-blade-layer,
+html:not(.js) .grana-frame,
+html:not(.js) .grana-scrim,
+html:not(.js) .grana-rail {
+  display: none;
+}
+html:not(.js) .grana-copy-layer {
+  position: relative;
+  inset: auto;
+  display: grid;
+  pointer-events: auto;
+}
+html:not(.js) .grana-act {
+  position: relative;
+  inset: auto;
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+  min-height: clamp(500px, 76svh, 740px);
+  padding: calc(var(--nav-h) + 40px) var(--gutter) 48px;
+}
+html:not(.js) .grana-act__static-plate {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+html:not(.js) .grana-act--slender .grana-act__static-plate { object-position: 50% 12%; }
+html:not(.js) .grana-act--heavy .grana-act__static-plate { object-position: 50% 24%; }
+html:not(.js) .grana-act__static-blade {
+  display: block;
+  position: absolute;
+  right: 8%;
+  top: 26%;
+  width: min(50%, 660px);
+  height: auto;
+  z-index: 2;
+  transform: rotate(-2deg);
+  pointer-events: none;
+}
+html:not(.js) .grana-act::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--grana-scrim-sky);
+}
+html:not(.js) .grana-act--slender::before { background: var(--grana-scrim-light); }
+html:not(.js) .grana-act--average::before { background: var(--grana-scrim-parchment); }
+html:not(.js) .grana-act--heavy::before { background: var(--grana-scrim-dark); }
+html:not(.js) .grana-weapons {
+  position: relative;
+  inset: auto;
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+  background: var(--obsidian);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
   .btn:active, .clip:active, .nav-cta:active, .lineup-item:hover { transform: none; }
+
+  .grana-journey,
+  .grana-stage {
+    height: auto;
+    min-height: 0;
+    position: relative;
+    overflow: visible;
+  }
+  .grana-fallback-bg,
+  .grana-canvas,
+  .grana-svg,
+  .grana-blade-layer,
+  .grana-frame,
+  .grana-scrim,
+  .grana-rail {
+    display: none !important;
+  }
+  .grana-copy-layer {
+    position: relative;
+    inset: auto;
+    display: grid;
+    pointer-events: auto;
+  }
+  .grana-act {
+    position: relative;
+    inset: auto;
+    opacity: 1 !important;
+    transform: none !important;
+    pointer-events: auto !important;
+    min-height: clamp(500px, 76svh, 740px);
+    padding: calc(var(--nav-h) + 40px) var(--gutter) 48px;
+  }
+  .grana-act__static-plate {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+  }
+  .grana-act--slender .grana-act__static-plate { object-position: 50% 12%; }
+  .grana-act--heavy .grana-act__static-plate { object-position: 50% 24%; }
+  .grana-act__static-blade {
+    display: block;
+    position: absolute;
+    right: 8%;
+    top: 26%;
+    width: min(50%, 660px);
+    height: auto;
+    z-index: 2;
+    transform: rotate(-2deg);
+    pointer-events: none;
+  }
+  .grana-act::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: var(--grana-scrim-sky);
+  }
+  .grana-act--slender::before { background: var(--grana-scrim-light); }
+  .grana-act--average::before { background: var(--grana-scrim-parchment); }
+  .grana-act--heavy::before { background: var(--grana-scrim-dark); }
+  .grana-weapons {
+    position: relative;
+    inset: auto;
+    opacity: 1 !important;
+    transform: none !important;
+    pointer-events: auto !important;
+    background: var(--obsidian);
+  }
 }
