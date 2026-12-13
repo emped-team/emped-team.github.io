@@ -7,11 +7,7 @@
   <meta name="description" content="무기 하나를 들어도 체형에 따라 완전히 달라지는 물리 법칙. 3체형 × 6종 무기의 3D 액션 대전 HeroCraft와 실측 검증 BioForge Intelligence.">
   <meta name="theme-color" content="#296189">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preload" as="image" href="assets/story/sifu_act1_sky.webp" fetchpriority="high">
-  <link rel="preload" as="image" href="assets/story/hero_blade.png" fetchpriority="high">
-  <link rel="preload" as="image" href="assets/story/hand_slender.webp" fetchpriority="high">
-  <link rel="preload" as="image" href="assets/story/hand_average.webp">
-  <link rel="preload" as="image" href="assets/story/hand_heavy.webp">
+  <link rel="preload" as="image" href="assets/story/act1/f001.webp" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
@@ -46,62 +42,17 @@
 
   <main>
     <!-- ══════════════════════════════════════════════════════════════════════
-         4-ACT GRANA 2.5D DEPTH-CAMERA & HALFTONE DISSOLVE STAGE (Sifu Sumi-Ink & Gold-Leaf)
+         4-ACT HEROCRAFT HYBRID STAGE (48-Frame Cel Grip Film + 4 2.5D Depth Plates + 18° Halftone)
          ══════════════════════════════════════════════════════════════════════ -->
     <section class="grana-journey" id="story" data-grana-journey aria-labelledby="grana-h1">
       <div class="grana-stage" data-grana-stage data-tone="sky">
-        <!-- Instant FCP sky plate before WebGL/2D canvas paints frame 0 -->
-        <img class="grana-fallback-bg" data-grana-fallback-bg src="./assets/story/sifu_act1_sky.webp" alt="" width="1600" height="900" fetchpriority="high" aria-hidden="true">
+        <!-- Instant <45KB First Paint & Safe Scroll-Film/Plate Fallback -->
+        <img class="grana-fallback-bg" id="grana-fallback-bg" data-grana-fallback-bg src="./assets/story/act1/f001.webp" alt="" width="1280" height="720" fetchpriority="high" aria-hidden="true">
 
-        <!-- Layer 1: Full-Bleed WebGL 2.5D Depth-Map Parallax + 18° Halftone Dissolve Canvas -->
+        <!-- Layer 1: Hybrid WebGL Canvas (Act 1 Cel Film + Acts 2-4B 2.5D Depth Parallax + 18° Halftone) -->
         <canvas class="grana-canvas" data-grana-canvas aria-hidden="true"></canvas>
 
-        <!-- Layer 2A (Act 1 Only): Delicate Golden Astrolabe Rings & 3-Hand Convergence Tethers -->
-        <svg class="grana-svg grana-svg--back" data-grana-svg-back viewBox="0 0 1600 900" width="1600" height="900" aria-hidden="true">
-          <g data-svg-act="1" class="grana-constellation grana-constellation--sky">
-            <g class="astrolabe-orbit" data-orbit="outer">
-              <circle class="astrolabe-ring astrolabe-ring--outer" cx="896" cy="396" r="326" stroke-dasharray="6 10"/>
-              <path class="astrolabe-arc" d="M 620 223 A 326 326 0 0 1 1164 213"/>
-              <path class="astrolabe-arc" d="M 1178 563 A 326 326 0 0 1 624 579"/>
-              <circle class="star-node" cx="896" cy="70" r="4"/>
-              <circle class="star-node" cx="1222" cy="396" r="3.5"/>
-              <circle class="star-node" cx="896" cy="722" r="3.5"/>
-              <circle class="star-node" cx="570" cy="396" r="3.5"/>
-            </g>
-            <g class="astrolabe-orbit" data-orbit="inner">
-              <circle class="astrolabe-ring astrolabe-ring--mid" cx="896" cy="396" r="234"/>
-              <circle class="astrolabe-ring astrolabe-ring--inner" cx="896" cy="396" r="146" stroke-dasharray="2 7"/>
-              <path class="star-diamond" d="M 1130 396 l 5 -5 l 5 5 l -5 5 z"/>
-              <path class="star-diamond" d="M 662 396 l 5 -5 l 5 5 l -5 5 z"/>
-            </g>
-            <line class="astrolabe-axis" x1="528" y1="396" x2="1264" y2="396"/>
-            <line class="astrolabe-axis" x1="896" y1="115" x2="896" y2="677"/>
-            <g class="hand-tethers" data-hand-tethers>
-              <line class="tether-line" x1="496" y1="240" x2="648" y2="405"/>
-              <line class="tether-line" x1="700" y1="576" x2="648" y2="405"/>
-              <line class="tether-line" x1="1162" y1="582" x2="648" y2="405"/>
-              <circle class="star-node" cx="648" cy="405" r="4.5"/>
-              <circle class="astrolabe-ring astrolabe-ring--mid" cx="648" cy="405" r="14"/>
-              <text class="tether-tag" x="448" y="142">01 SLENDER</text>
-              <text class="tether-tag" x="668" y="732">02 AVERAGE</text>
-              <text class="tether-tag" x="1222" y="454">03 HEAVY</text>
-            </g>
-          </g>
-        </svg>
-
-        <!-- Layer 2B (Act 1 Only): Central Floating Weapon + 3 Converging Hands (0 overlaid sprites in Acts 2-4) -->
-        <div class="grana-blade-layer" data-grana-act1-layer aria-hidden="true">
-          <img class="grana-hand grana-hand--average" data-hand="average" src="./assets/story/hand_average.webp" alt="" width="760" height="480">
-          <img class="grana-hand grana-hand--heavy" data-hand="heavy" src="./assets/story/hand_heavy.webp" alt="" width="820" height="524">
-          <img class="grana-blade" data-grana-blade src="./assets/story/hero_blade.png" alt="" width="1065" height="138">
-          <img class="grana-hand grana-hand--slender" data-hand="slender" src="./assets/story/hand_slender.webp" alt="" width="760" height="490">
-          <svg class="grana-pulse grana-pulse--hilt" data-grana-hilt-pulse viewBox="0 0 64 64" width="64" height="64">
-            <circle cx="32" cy="32" r="22" fill="none"/>
-            <path d="M32 6 L36 28 L58 32 L36 36 L32 58 L28 36 L6 32 L28 28 Z"/>
-          </svg>
-        </div>
-
-        <!-- Subtle Soft-Edge Readability Scrim (keeps left copy & mobile dock WCAG AA crisp) -->
+        <!-- Localized Safe-Zone Readability Scrim (Act 1 lower-left only; never washes out gripping hand) -->
         <div class="grana-scrim" data-grana-scrim data-scrim-tone="sky" aria-hidden="true"></div>
 
         <!-- Grana Architectural Inset Perimeter Frame + 4-Point Stars (✦) -->
@@ -114,7 +65,7 @@
         </div>
 
         <!-- Left Architectural Margin Rail (54px desktop; compact top progress bar on mobile) -->
-        <aside class="grana-rail" data-grana-rail aria-label="스토리 챕터 탐색">
+        <aside class="grana-rail" id="grana-rail" data-grana-rail aria-label="스토리 챕터 탐색">
           <button class="grana-rail__grid" type="button" data-grana-next aria-label="다음 스토리 챕터로 이동">
             <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
               <rect x="3" y="3" width="4.5" height="4.5" rx="1"/>
@@ -161,10 +112,9 @@
 
         <!-- Editorial Typography Overlay (Left Safe Zone on Desktop; Compact Bottom Dock on Mobile; Stacked Bands in Reduced Motion) -->
         <div class="grana-copy-layer">
-          <!-- ACT 1 · THE WEAPON (Cerulean Dawn Oil Sky) -->
+          <!-- ACT 1 · THE WEAPON (Sky Colosseum Cel Grip Film) -->
           <article class="grana-act grana-act--sky is-active" data-act-panel="0">
-            <img class="grana-act__static-plate" src="./assets/story/sifu_act1_sky.webp" alt="창공에 떠 있는 무기 오프닝 오일 페인팅" width="1600" height="900">
-            <img class="grana-act__static-blade" src="./assets/story/hero_blade.png" alt="" width="1065" height="138" aria-hidden="true">
+            <img class="grana-act__static-plate" src="./assets/story/act1/f030.webp" alt="천공 콜로세움 창공에서 무기를 움켜쥐며 햇빛이 번쩍이는 셀 필름 장면" width="1280" height="720">
             <div class="grana-act__in">
               <p class="grana-kicker mono">HEROCRAFT · ONE WEAPON, THREE WORLDS</p>
               <h1 id="grana-h1" class="grana-title">같은 무기.<br>세 가지 싸움.</h1>
@@ -179,9 +129,9 @@
             </div>
           </article>
 
-          <!-- ACT 2 · SLENDER (Pale Morning Sky · Jump Cancel) -->
+          <!-- ACT 2 · SLENDER (Sky Colosseum Morning · Jump Cancel) -->
           <article class="grana-act grana-act--slender" data-act-panel="1">
-            <img class="grana-act__static-plate" src="./assets/story/sifu_act2_slender.webp" alt="슬렌더 체형이 상대를 올려 벤 뒤 점프 캔슬로 공중 추격하는 역광 수묵·금박 유화" width="1600" height="900" loading="lazy">
+            <img class="grana-act__static-plate" src="./assets/story/hc_act2_slender.webp" alt="HeroCraft 슬렌더 체형이 점프 캔슬 잔상을 남기며 공중 추가타를 넣는 장면" width="1600" height="900" loading="lazy">
             <div class="grana-act__in">
               <p class="grana-kicker mono">01 / SLENDER · 점프 캔슬</p>
               <h2 class="grana-title">띄우고, 곧장<br>하늘로 뛴다.</h2>
@@ -190,9 +140,9 @@
             </div>
           </article>
 
-          <!-- ACT 3 · AVERAGE (Golden-Hour Parchment Sky · 1.05m Bound & Dash Cancel) -->
+          <!-- ACT 3 · AVERAGE (Sky Colosseum Golden Hour · Diagonal Bound & Dash Cancel) -->
           <article class="grana-act grana-act--average" data-act-panel="2">
-            <img class="grana-act__static-plate" src="./assets/story/sifu_act3_average.webp" alt="보통 체형이 상대를 바닥에 꽂아 1.05m 바운드시킨 뒤 대시 캔슬로 파고드는 역광 수묵·금박 유화" width="1600" height="900" loading="lazy">
+            <img class="grana-act__static-plate" src="./assets/story/hc_act3_average.webp" alt="HeroCraft 보통 체형이 상대를 바닥에 꽂아 사선 바운드시킨 뒤 대시 캔슬로 파고드는 장면" width="1600" height="900" loading="lazy">
             <div class="grana-act__in">
               <p class="grana-kicker mono">02 / AVERAGE · 바운드 &amp; 대시 캔슬</p>
               <h2 class="grana-title">바닥에 꽂고,<br>대시로 파고든다.</h2>
@@ -201,9 +151,9 @@
             </div>
           </article>
 
-          <!-- ACT 4 · HEAVY (Obsidian Storm Sky · Brute-Force Ground Slam OTG) -->
+          <!-- ACT 4 · HEAVY (Sky Colosseum Twilight · Knockback + Leaping OTG Slam) -->
           <article class="grana-act grana-act--heavy" data-act-panel="3">
-            <img class="grana-act__static-plate" src="./assets/story/sifu_act4_heavy.webp" alt="헤비 체형이 쓰러진 상대 위를 괴력으로 찍어내리는 역광 수묵·금박 유화" width="1600" height="900" loading="lazy">
+            <img class="grana-act__static-plate" src="./assets/story/hc_act4b_heavy_otg.webp" alt="HeroCraft 헤비 체형이 쓰러진 상대 옆 대지를 양손으로 내려찍는 OTG 장면" width="1600" height="900" loading="lazy">
             <div class="grana-act__in">
               <p class="grana-kicker mono">03 / HEAVY · 괴력 땅찍기 OTG</p>
               <h2 class="grana-title">쓰러진 적 위를,<br>괴력으로 찍어내린다.</h2>

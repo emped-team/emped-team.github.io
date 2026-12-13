@@ -1,15 +1,17 @@
-// BioForge × HeroCraft · 4-Act Grana 2.5D Depth-Camera & Halftone Dissolve Stage
-// Layer 1: WebGL 2.5D Depth-Map Parallax + 18° Risograph Halftone Dissolve + Fine-Art Grain (with Canvas 2D fallback)
-// Layer 2 (Act 1 Only): Floating Weapon + 3 Converging Hands + Delicate Golden Astrolabe
-// Layer 3: Architectural Perimeter Hairlines (✦), 54px Ruler Rail, Editorial Copy & Act 4 6-Weapon Strip
+// BioForge × HeroCraft · v8 Hybrid Release Stage (Actual HeroCraft 3-Body Characters)
+// Act 1: 48-Frame Real Cel Hand-Grip Scroll Film (f001..f048, coarse-to-fine HTMLImageElement streaming)
+// Acts 2–4B: 4 Ultra-Sharp 1600×900 2.5D Depth-Map Plates + 18° Risograph Halftone Dot Dissolves
+// True idle rAF stop, memoized DOM updates, webglcontextlost DOM fallback, and offscreen GPU guard.
 (() => {
   'use strict';
 
   document.documentElement.classList.add('js');
 
-  const PW = 1600;
-  const PH = 900;
-  const COMPACT_MAX_W = 760;
+  const ACT1_COUNT = 48;
+  const ACT1_W = 1280;
+  const ACT1_H = 720;
+  const PLATE_W = 1600;
+  const PLATE_H = 900;
 
   // Verified v2.4.2 6-weapon 3×2 lineup physics summaries
   const WEAPON_SPECS = [
@@ -45,26 +47,43 @@
     },
   ];
 
-  // 4 Unified Sifu Sumi-Ink & Gold-Leaf Oil Paintings (1600×900)
-  const PLATE_SRCS = [
-    './assets/story/sifu_act1_sky.webp',
-    './assets/story/sifu_act2_slender.webp',
-    './assets/story/sifu_act3_average.webp',
-    './assets/story/sifu_act4_heavy.webp',
+  // 4 Ultra-Sharp 1600×900 Actual HeroCraft 3-Body Plates + 4 Matched Depth Maps
+  const PLATES_META = [
+    {
+      id: 'act2',
+      src: './assets/story/hc_act2_slender.webp',
+      depth: './assets/story/depth_hc_act2_slender.webp',
+      focalDesktop: [0.54, 0.48],
+      focalMobile: [0.60, 0.40],
+    },
+    {
+      id: 'act3',
+      src: './assets/story/hc_act3_average.webp',
+      depth: './assets/story/depth_hc_act3_average.webp',
+      focalDesktop: [0.55, 0.50],
+      focalMobile: [0.60, 0.44],
+    },
+    {
+      id: 'act4a',
+      src: './assets/story/hc_act4a_heavy_kb.webp',
+      depth: './assets/story/depth_hc_act4a_heavy_kb.webp',
+      focalDesktop: [0.54, 0.50],
+      focalMobile: [0.54, 0.44],
+    },
+    {
+      id: 'act4b',
+      src: './assets/story/hc_act4b_heavy_otg.webp',
+      depth: './assets/story/depth_hc_act4b_heavy_otg.webp',
+      focalDesktop: [0.55, 0.52],
+      focalMobile: [0.58, 0.36],
+    },
   ];
 
-  // 4 Matched 2.5D Grayscale Depth Maps (400×225)
-  const DEPTH_SRCS = [
-    './assets/story/depth_act1_sky.webp',
-    './assets/story/depth_act2_slender.webp',
-    './assets/story/depth_act3_average.webp',
-    './assets/story/depth_act4_heavy.webp',
-  ];
+  const ACT1_FOCAL_DESKTOP = [0.50, 0.48];
+  const ACT1_FOCAL_MOBILE = [0.52, 0.44];
 
-  // Scroll timeline boundaries (440vh desktop / 400vh mobile)
-  // Act 1: 0.00..0.16 | 1→2 Halftone: 0.16..0.26 | Act 2: 0.26..0.45
-  // 2→3 Halftone: 0.45..0.55 | Act 3: 0.55..0.74 | 3→4 Halftone: 0.74..0.84 | Act 4: 0.84..1.00
-  const CHAPTER_STOPS = [0.0, 0.35, 0.64, 0.94];
+  // Rail 01..04 direct scroll stops
+  const CHAPTER_STOPS = [0.0, 0.34, 0.57, 0.93];
 
   function clamp(v, lo, hi) {
     return v < lo ? lo : v > hi ? hi : v;
@@ -79,12 +98,169 @@
     return t * t * (3 - 2 * t);
   }
 
-  function easeInOutCubic(t) {
-    const x = clamp(t, 0, 1);
-    return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  // Scrolltide Monotone Cubic Time Remapping (Fritsch–Carlson)
+  function createRemap(beats) {
+    const n = beats.length;
+    const xs = beats.map((b) => b[0]);
+    const ys = beats.map((b) => b[1]);
+    const d = [];
+    for (let i = 0; i < n - 1; i++) {
+      d.push((ys[i + 1] - ys[i]) / (xs[i + 1] - xs[i]));
+    }
+    const m = new Array(n);
+    m[0] = d[0];
+    m[n - 1] = d[n - 2];
+    for (let i = 1; i < n - 1; i++) {
+      m[i] = d[i - 1] * d[i] <= 0 ? 0 : (d[i - 1] + d[i]) / 2;
+    }
+    for (let i = 0; i < n - 1; i++) {
+      if (d[i] === 0) {
+        m[i] = 0;
+        m[i + 1] = 0;
+        continue;
+      }
+      const a = m[i] / d[i];
+      const b = m[i + 1] / d[i];
+      const s = a * a + b * b;
+      if (s > 9) {
+        const t = 3 / Math.sqrt(s);
+        m[i] = t * a * d[i];
+        m[i + 1] = t * b * d[i];
+      }
+    }
+    return (u) => {
+      const x = clamp(u, xs[0], xs[n - 1]);
+      let i = 0;
+      while (i < n - 2 && x > xs[i + 1]) i++;
+      const h = xs[i + 1] - xs[i];
+      const t = (x - xs[i]) / h;
+      const t2 = t * t;
+      const t3 = t2 * t;
+      return (
+        (2 * t3 - 3 * t2 + 1) * ys[i] +
+        (t3 - 2 * t2 + t) * h * m[i] +
+        (-2 * t3 + 3 * t2) * ys[i + 1] +
+        (t3 - t2) * h * m[i + 1]
+      );
+    };
   }
 
-  // ── WebGL 2.5D Depth-Map Parallax + 18° Halftone Dissolve + Fine-Art Grain ─
+  // Act 1 Cel Hand-Grip Film (48 frames: f001..f048)
+  // 0.00..0.025 hold -> 0.12 grip + sunlit glint (f030) -> 0.21 slim hand lifts sword up-left (f048)
+  const ACT1_REMAP = createRemap([
+    [0.0, 0],
+    [0.025, 0],
+    [0.12, 29],
+    [0.21, 47],
+  ]);
+
+  function act1FrameUrl(idx) {
+    return `./assets/story/act1/f${String(idx + 1).padStart(3, '0')}.webp`;
+  }
+
+  function nearest(frames, targetIdx) {
+    if (frames[targetIdx]) {
+      return { img: frames[targetIdx], idx: targetIdx };
+    }
+    for (let d = 1; d < frames.length; d++) {
+      const lo = targetIdx - d;
+      if (lo >= 0 && frames[lo]) return { img: frames[lo], idx: lo };
+      const hi = targetIdx + d;
+      if (hi < frames.length && frames[hi]) return { img: frames[hi], idx: hi };
+    }
+    return null;
+  }
+
+  // ── Hybrid Coarse-to-Fine HTMLImageElement Loader (56 Assets, 6 Workers) ──
+  function loadOneImage(src) {
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      img.decoding = 'async';
+      img.onerror = () => reject(new Error(`Asset load failed: ${src}`));
+      img.src = src;
+      if (typeof img.decode === 'function') {
+        img.decode().then(
+          () => resolve(img),
+          () => {
+            if (img.complete && img.naturalWidth) resolve(img);
+            else img.onload = () => resolve(img);
+          }
+        );
+      } else if (img.complete && img.naturalWidth) {
+        resolve(img);
+      } else {
+        img.onload = () => resolve(img);
+      }
+    });
+  }
+
+  function createHybridLoader(onAsset) {
+    const act1Frames = new Array(ACT1_COUNT).fill(null);
+    const plates = new Array(PLATES_META.length).fill(null);
+    const depths = new Array(PLATES_META.length).fill(null);
+    const queue = [];
+    let cancelled = false;
+
+    // Priority anchors immediately after act1/f001: grip/glint/draw frames + all 4 plates + 4 depth maps
+    const priorityAct1 = [23, 29, 39, 47];
+    priorityAct1.forEach((idx) => queue.push({ kind: 'act1', idx, src: act1FrameUrl(idx) }));
+    PLATES_META.forEach((p, idx) => {
+      queue.push({ kind: 'plate', idx, src: p.src });
+      queue.push({ kind: 'depth', idx, src: p.depth });
+    });
+
+    // Coarse-to-fine remaining Act 1 frames (stride 16, 8, 4, 2, 1)
+    const seen = new Set([0, ...priorityAct1]);
+    for (let stride = 16; stride >= 1; stride /= 2) {
+      for (let i = 0; i < ACT1_COUNT; i += stride) {
+        if (!seen.has(i)) {
+          seen.add(i);
+          queue.push({ kind: 'act1', idx: i, src: act1FrameUrl(i) });
+        }
+      }
+    }
+
+    async function worker() {
+      while (!cancelled && queue.length) {
+        const task = queue.shift();
+        try {
+          const img = await loadOneImage(task.src);
+          if (cancelled) return;
+          if (task.kind === 'act1') act1Frames[task.idx] = img;
+          else if (task.kind === 'plate') plates[task.idx] = img;
+          else depths[task.idx] = img;
+          onAsset(task.kind, task.idx, img);
+        } catch (_) {
+          // Graceful fallback to nearest decoded neighbour / neutral depth
+        }
+      }
+    }
+
+    // Load act1/f001.webp ALONE first for instant zero-contention First Paint
+    loadOneImage(act1FrameUrl(0))
+      .then((img) => {
+        if (!cancelled) {
+          act1Frames[0] = img;
+          onAsset('act1', 0, img);
+        }
+      })
+      .catch(() => {})
+      .finally(() => {
+        if (cancelled) return;
+        for (let k = 0; k < 6; k++) worker();
+      });
+
+    return {
+      act1Frames,
+      plates,
+      depths,
+      cancel() {
+        cancelled = true;
+      },
+    };
+  }
+
+  // ── Hybrid WebGL Shader: 2.5D Depth Parallax + Sub-Frame Blend + 18° Halftone
   const VERT_SRC = `
     attribute vec2 a_pos;
     varying vec2 v_uv;
@@ -103,14 +279,18 @@
     uniform sampler2D u_depthA;
     uniform sampler2D u_depthB;
     uniform vec2 u_res;
-    uniform vec2 u_plate;
-    uniform vec2 u_focal;
+    uniform vec2 u_plateA;
+    uniform vec2 u_plateB;
+    uniform vec2 u_focalA;
+    uniform vec2 u_focalB;
     uniform vec3 u_camA;
     uniform vec3 u_camB;
     uniform vec2 u_parallax;
+    uniform float u_depthAmtA;
+    uniform float u_depthAmtB;
     uniform float u_mix;
+    uniform float u_mode;
     uniform float u_pitch;
-    uniform float u_time;
 
     float hash12(vec2 p) {
       vec3 p3 = fract(vec3(p.xyx) * 0.1031);
@@ -118,35 +298,41 @@
       return fract((p3.x + p3.y) * p3.z);
     }
 
-    vec2 coverUV(vec2 uv, vec3 cam) {
+    vec2 coverUV(vec2 uv, vec2 plate, vec2 focal, vec3 cam) {
       vec2 fragPx = vec2(uv.x * u_res.x, (1.0 - uv.y) * u_res.y);
-      float baseScale = max(u_res.x / u_plate.x, u_res.y / u_plate.y);
-      vec2 drawSize = u_plate * (baseScale * cam.z);
-      vec2 origin = (u_res - drawSize) * u_focal + cam.xy * u_res;
+      float scale = max(u_res.x / plate.x, u_res.y / plate.y) * cam.z;
+      vec2 drawSize = plate * scale;
+      vec2 baseOrigin = vec2(
+        clamp(u_res.x * 0.5 - focal.x * drawSize.x, u_res.x - drawSize.x, 0.0),
+        clamp(u_res.y * 0.5 - focal.y * drawSize.y, u_res.y - drawSize.y, 0.0)
+      );
+      vec2 origin = baseOrigin + cam.xy * u_res;
       return (fragPx - origin) / drawSize;
     }
 
-    vec3 sampleDepthScene(sampler2D colTex, sampler2D depthTex, vec2 uv, vec2 para) {
-      vec2 safeUV = clamp(uv, vec2(0.004), vec2(0.996));
-      float d = texture2D(depthTex, safeUV).r;
-      vec2 shift = clamp((d - 0.45) * para, vec2(-0.016), vec2(0.016));
-      vec2 dispUV = clamp(uv + shift, vec2(0.002), vec2(0.998));
-      return texture2D(colTex, dispUV).rgb;
+    vec3 sampleScene(sampler2D colTex, sampler2D depthTex, vec2 uv, float depthAmt) {
+      if (depthAmt > 0.01) {
+        vec2 safeUV = clamp(uv, vec2(0.004), vec2(0.996));
+        float d = texture2D(depthTex, safeUV).r;
+        vec2 shift = clamp((d - 0.45) * u_parallax * depthAmt, vec2(-0.016), vec2(0.016));
+        return texture2D(colTex, clamp(uv + shift, vec2(0.002), vec2(0.998))).rgb;
+      }
+      return texture2D(colTex, clamp(uv, vec2(0.002), vec2(0.998))).rgb;
     }
 
     void main() {
-      vec2 uvA = coverUV(v_uv, u_camA);
-      vec3 colA = sampleDepthScene(u_texA, u_depthA, uvA, u_parallax);
+      vec2 uvA = coverUV(v_uv, u_plateA, u_focalA, u_camA);
+      vec3 colA = sampleScene(u_texA, u_depthA, uvA, u_depthAmtA);
       vec3 col = colA;
 
       if (u_mix > 0.0005) {
-        vec2 uvB = coverUV(v_uv, u_camB);
-        vec3 colB = sampleDepthScene(u_texB, u_depthB, uvB, u_parallax);
+        vec2 uvB = coverUV(v_uv, u_plateB, u_focalB, u_camB);
+        vec3 colB = sampleScene(u_texB, u_depthB, uvB, u_depthAmtB);
 
         if (u_mix >= 0.9995) {
           col = colB;
-        } else {
-          // 18° rotated risograph halftone dot grid
+        } else if (u_mode > 0.5) {
+          // 18° Risograph halftone dot dissolve between Acts
           const float c18 = 0.9510565;
           const float s18 = 0.3090170;
           vec2 p = gl_FragCoord.xy;
@@ -163,31 +349,34 @@
           float aa = 1.15 / pitch;
           float mask = 1.0 - smoothstep(rad - aa, rad + aa, dist);
           col = mix(colA, colB, mask);
+        } else {
+          // Motion-gated sub-frame blend inside Act 1 scroll film
+          col = mix(colA, colB, u_mix);
         }
       }
 
-      // Ultra-subtle fine-art archival paper/film grain (±0.008 at gentle 12Hz step)
-      float tick = floor(u_time * 12.0);
-      float grain = (hash12(gl_FragCoord.xy + vec2(tick * 17.3, tick * 31.7)) - 0.5) * 0.016;
+      // Ultra-subtle static archival paper grain (±0.005, zero idle rAF burn!)
+      float grain = (hash12(gl_FragCoord.xy) - 0.5) * 0.010;
       col = clamp(col + vec3(grain), 0.0, 1.0);
 
       gl_FragColor = vec4(col, 1.0);
     }
   `;
 
-  class GranaRenderer {
-    constructor(canvas, plates, depths) {
+  // Pure WebGL Hybrid Renderer (safe DOM fallback lives strictly on #grana-fallback-bg)
+  class GranaHybridWebGL {
+    constructor(canvas) {
       this.canvas = canvas;
-      this.plates = plates;
-      this.depths = depths;
-      this.mode = 'none';
       this.gl = null;
-      this.ctx = null;
-      this.plateTex = [null, null, null, null];
+      this.ok = false;
+      this.firstUploaded = false;
+      this.texA = null;
+      this.texB = null;
+      this.neutralDepth = null;
       this.depthTex = [null, null, null, null];
-      this.plateUploaded = [false, false, false, false];
       this.depthUploaded = [false, false, false, false];
-      this.neutralDepthTex = null;
+      this.keyA = '';
+      this.keyB = '';
       this.u = {};
       this.init();
     }
@@ -205,33 +394,19 @@
       } catch (_) {
         gl = null;
       }
+      if (!gl) return;
 
-      if (gl && this.setupWebGL(gl)) {
-        this.gl = gl;
-        this.mode = 'webgl';
-        return;
-      }
-
-      const ctx = this.canvas.getContext('2d', { alpha: false });
-      if (ctx) {
-        this.ctx = ctx;
-        this.mode = '2d';
-      }
-    }
-
-    setupWebGL(gl) {
-      const vs = this.compileShader(gl, gl.VERTEX_SHADER, VERT_SRC);
-      const fs = this.compileShader(gl, gl.FRAGMENT_SHADER, FRAG_SRC);
-      if (!vs || !fs) return false;
+      const vs = this.compile(gl, gl.VERTEX_SHADER, VERT_SRC);
+      const fs = this.compile(gl, gl.FRAGMENT_SHADER, FRAG_SRC);
+      if (!vs || !fs) return;
 
       const prog = gl.createProgram();
       gl.attachShader(prog, vs);
       gl.attachShader(prog, fs);
       gl.linkProgram(prog);
-      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return false;
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
 
       gl.useProgram(prog);
-
       const buf = gl.createBuffer();
       gl.bindBuffer(gl.ARRAY_BUFFER, buf);
       gl.bufferData(
@@ -239,9 +414,9 @@
         new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]),
         gl.STATIC_DRAW
       );
-      const locPos = gl.getAttribLocation(prog, 'a_pos');
-      gl.enableVertexAttribArray(locPos);
-      gl.vertexAttribPointer(locPos, 2, gl.FLOAT, false, 0, 0);
+      const loc = gl.getAttribLocation(prog, 'a_pos');
+      gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
 
       this.u = {
         texA: gl.getUniformLocation(prog, 'u_texA'),
@@ -249,32 +424,37 @@
         depthA: gl.getUniformLocation(prog, 'u_depthA'),
         depthB: gl.getUniformLocation(prog, 'u_depthB'),
         res: gl.getUniformLocation(prog, 'u_res'),
-        plate: gl.getUniformLocation(prog, 'u_plate'),
-        focal: gl.getUniformLocation(prog, 'u_focal'),
+        plateA: gl.getUniformLocation(prog, 'u_plateA'),
+        plateB: gl.getUniformLocation(prog, 'u_plateB'),
+        focalA: gl.getUniformLocation(prog, 'u_focalA'),
+        focalB: gl.getUniformLocation(prog, 'u_focalB'),
         camA: gl.getUniformLocation(prog, 'u_camA'),
         camB: gl.getUniformLocation(prog, 'u_camB'),
         parallax: gl.getUniformLocation(prog, 'u_parallax'),
+        depthAmtA: gl.getUniformLocation(prog, 'u_depthAmtA'),
+        depthAmtB: gl.getUniformLocation(prog, 'u_depthAmtB'),
         mix: gl.getUniformLocation(prog, 'u_mix'),
+        mode: gl.getUniformLocation(prog, 'u_mode'),
         pitch: gl.getUniformLocation(prog, 'u_pitch'),
-        time: gl.getUniformLocation(prog, 'u_time'),
       };
 
-      // Neutral 0.45 gray 1×1 depth fallback texture (zero shift until real depth map uploads)
-      this.neutralDepthTex = this.createFlatTex(gl, 115, 115, 115, 255);
+      this.texA = this.makeFlatTex(gl, 41, 97, 137, 255);
+      this.texB = this.makeFlatTex(gl, 41, 97, 137, 255);
+      this.neutralDepth = this.makeFlatTex(gl, 115, 115, 115, 255);
       for (let i = 0; i < 4; i++) {
-        this.plateTex[i] = this.createFlatTex(gl, 41, 97, 137, 255);
-        this.depthTex[i] = this.neutralDepthTex;
+        this.depthTex[i] = this.neutralDepth;
       }
 
       gl.uniform1i(this.u.texA, 0);
       gl.uniform1i(this.u.texB, 1);
       gl.uniform1i(this.u.depthA, 2);
       gl.uniform1i(this.u.depthB, 3);
-      gl.uniform2f(this.u.plate, PW, PH);
-      return true;
+
+      this.gl = gl;
+      this.ok = true;
     }
 
-    compileShader(gl, type, src) {
+    compile(gl, type, src) {
       const sh = gl.createShader(type);
       gl.shaderSource(sh, src);
       gl.compileShader(sh);
@@ -285,7 +465,7 @@
       return sh;
     }
 
-    createFlatTex(gl, r, g, b, a) {
+    makeFlatTex(gl, r, g, b, a) {
       const tex = gl.createTexture();
       gl.bindTexture(gl.TEXTURE_2D, tex);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
@@ -306,46 +486,6 @@
       return tex;
     }
 
-    uploadImage(tex, img) {
-      const gl = this.gl;
-      if (!gl || !img || !img.complete || !img.naturalWidth) return false;
-      try {
-        gl.bindTexture(gl.TEXTURE_2D, tex);
-        gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
-        return true;
-      } catch (_) {
-        // Fallback gracefully to Canvas 2D if cross-origin/file:// security blocks WebGL upload
-        this.gl = null;
-        const ctx = this.canvas.getContext('2d', { alpha: false });
-        if (ctx) {
-          this.ctx = ctx;
-          this.mode = '2d';
-        }
-        return false;
-      }
-    }
-
-    syncTextures() {
-      if (this.mode !== 'webgl' || !this.gl) return;
-      for (let i = 0; i < 4; i++) {
-        if (!this.plateUploaded[i] && this.plates[i] && this.plates[i].complete && this.plates[i].naturalWidth) {
-          if (this.uploadImage(this.plateTex[i], this.plates[i])) {
-            this.plateUploaded[i] = true;
-          }
-          if (this.mode !== 'webgl') return;
-        }
-        if (!this.depthUploaded[i] && this.depths[i] && this.depths[i].complete && this.depths[i].naturalWidth) {
-          const tex = this.createFlatTex(this.gl, 115, 115, 115, 255);
-          if (this.uploadImage(tex, this.depths[i])) {
-            this.depthTex[i] = tex;
-            this.depthUploaded[i] = true;
-          }
-          if (this.mode !== 'webgl') return;
-        }
-      }
-    }
-
     resize(cssW, cssH, dpr) {
       const bw = Math.max(1, Math.round(cssW * dpr));
       const bh = Math.max(1, Math.round(cssH * dpr));
@@ -353,105 +493,91 @@
         this.canvas.width = bw;
         this.canvas.height = bh;
       }
-      if (this.mode === 'webgl' && this.gl) {
+      if (this.ok && this.gl) {
         this.gl.viewport(0, 0, bw, bh);
       }
     }
 
-    render(state) {
-      this.syncTextures();
-      if (this.mode === 'webgl' && this.gl) {
-        this.renderWebGL(state);
-      } else if (this.mode === '2d' && this.ctx) {
-        this.render2D(state);
+    uploadDepth(plateIdx, img) {
+      if (!this.ok || !this.gl || this.depthUploaded[plateIdx] || !img || !img.complete || !img.naturalWidth) {
+        return;
+      }
+      const gl = this.gl;
+      try {
+        const tex = this.makeFlatTex(gl, 115, 115, 115, 255);
+        gl.bindTexture(gl.TEXTURE_2D, tex);
+        gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+        this.depthTex[plateIdx] = tex;
+        this.depthUploaded[plateIdx] = true;
+      } catch (_) {
+        this.ok = false;
+        this.gl = null;
       }
     }
 
-    renderWebGL(s) {
+    uploadSlot(slot, key, img) {
+      if (!this.ok || !this.gl || !img || !img.complete || !img.naturalWidth) return false;
+      const isA = slot === 0;
+      if ((isA ? this.keyA : this.keyB) === key) return true;
+
       const gl = this.gl;
-      const bw = this.canvas.width;
-      const bh = this.canvas.height;
+      try {
+        gl.activeTexture(isA ? gl.TEXTURE0 : gl.TEXTURE1);
+        gl.bindTexture(gl.TEXTURE_2D, isA ? this.texA : this.texB);
+        gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+        if (isA) this.keyA = key;
+        else this.keyB = key;
+        this.firstUploaded = true;
+        return true;
+      } catch (_) {
+        this.ok = false;
+        this.gl = null;
+        return false;
+      }
+    }
 
+    render(s) {
+      if (!this.ok || !this.gl || !s.imgA) return false;
+      if (!this.uploadSlot(0, s.keyA, s.imgA)) return false;
+
+      let effectiveMix = s.mix;
+      if (effectiveMix > 0.0005 && s.imgB) {
+        if (!this.uploadSlot(1, s.keyB, s.imgB)) {
+          if (!this.ok) return false;
+          effectiveMix = 0;
+        }
+      } else {
+        effectiveMix = 0;
+      }
+
+      const gl = this.gl;
       gl.activeTexture(gl.TEXTURE0);
-      gl.bindTexture(gl.TEXTURE_2D, this.plateTex[s.idxA]);
+      gl.bindTexture(gl.TEXTURE_2D, this.texA);
       gl.activeTexture(gl.TEXTURE1);
-      gl.bindTexture(gl.TEXTURE_2D, this.plateTex[s.idxB]);
+      gl.bindTexture(gl.TEXTURE_2D, this.texB);
       gl.activeTexture(gl.TEXTURE2);
-      gl.bindTexture(gl.TEXTURE_2D, this.depthTex[s.idxA]);
+      gl.bindTexture(gl.TEXTURE_2D, s.depthIdxA >= 0 ? this.depthTex[s.depthIdxA] : this.neutralDepth);
       gl.activeTexture(gl.TEXTURE3);
-      gl.bindTexture(gl.TEXTURE_2D, this.depthTex[s.idxB]);
+      gl.bindTexture(gl.TEXTURE_2D, s.depthIdxB >= 0 ? this.depthTex[s.depthIdxB] : this.neutralDepth);
 
-      gl.uniform2f(this.u.res, bw, bh);
-      gl.uniform2f(this.u.focal, s.focalX, s.focalY);
+      gl.uniform2f(this.u.res, this.canvas.width, this.canvas.height);
+      gl.uniform2f(this.u.plateA, s.dimA[0], s.dimA[1]);
+      gl.uniform2f(this.u.plateB, s.dimB[0], s.dimB[1]);
+      gl.uniform2f(this.u.focalA, s.focalA[0], s.focalA[1]);
+      gl.uniform2f(this.u.focalB, s.focalB[0], s.focalB[1]);
       gl.uniform3f(this.u.camA, s.camA[0], s.camA[1], s.camA[2]);
       gl.uniform3f(this.u.camB, s.camB[0], s.camB[1], s.camB[2]);
       gl.uniform2f(this.u.parallax, s.parallaxX, s.parallaxY);
-      gl.uniform1f(this.u.mix, s.mix);
+      gl.uniform1f(this.u.depthAmtA, s.depthIdxA >= 0 ? 1.0 : 0.0);
+      gl.uniform1f(this.u.depthAmtB, s.depthIdxB >= 0 ? 1.0 : 0.0);
+      gl.uniform1f(this.u.mix, effectiveMix);
+      gl.uniform1f(this.u.mode, s.mode);
       gl.uniform1f(this.u.pitch, s.pitch * s.dpr);
-      gl.uniform1f(this.u.time, s.time);
 
       gl.drawArrays(gl.TRIANGLES, 0, 6);
-    }
-
-    drawCover2D(ctx, img, bw, bh, focalX, focalY, cam) {
-      if (!img || !img.complete || !img.naturalWidth) return;
-      const scale = Math.max(bw / PW, bh / PH) * cam[2];
-      const dw = PW * scale;
-      const dh = PH * scale;
-      const dx = (bw - dw) * focalX + cam[0] * bw;
-      const dy = (bh - dh) * focalY + cam[1] * bh;
-      ctx.drawImage(img, dx, dy, dw, dh);
-    }
-
-    render2D(s) {
-      const ctx = this.ctx;
-      const bw = this.canvas.width;
-      const bh = this.canvas.height;
-      const imgA = this.plates[s.idxA];
-      const imgB = this.plates[s.idxB];
-
-      ctx.clearRect(0, 0, bw, bh);
-      this.drawCover2D(ctx, imgA, bw, bh, s.focalX, s.focalY, s.camA);
-
-      if (s.mix <= 0.001 || !imgB || !imgB.complete || !imgB.naturalWidth) return;
-      if (s.mix >= 0.999) {
-        this.drawCover2D(ctx, imgB, bw, bh, s.focalX, s.focalY, s.camB);
-        return;
-      }
-
-      // Authentic 18° Risograph halftone dot-grid fallback in Canvas 2D
-      const pitch = Math.max(10, s.pitch * s.dpr * 1.15);
-      const angle = (18 * Math.PI) / 180;
-      const c = Math.cos(angle);
-      const sn = Math.sin(angle);
-      const span = 0.46;
-
-      ctx.save();
-      ctx.beginPath();
-      const diag = Math.hypot(bw, bh);
-      const cols = Math.ceil(diag / pitch) + 2;
-      const rows = Math.ceil(diag / pitch) + 2;
-      const ox = bw * 0.5;
-      const oy = bh * 0.5;
-
-      for (let r = -Math.ceil(rows * 0.5); r <= Math.ceil(rows * 0.5); r++) {
-        for (let k = -Math.ceil(cols * 0.5); k <= Math.ceil(cols * 0.5); k++) {
-          const rx = k * pitch;
-          const ry = r * pitch;
-          const sx = ox + rx * c - ry * sn;
-          const sy = oy + rx * sn + ry * c;
-          if (sx < -pitch || sx > bw + pitch || sy < -pitch || sy > bh + pitch) continue;
-          const wave = (sx / bw) * 0.72 + (sy / bh) * 0.28;
-          const localT = clamp((s.mix * (1 + span) - wave) / span, 0, 1);
-          if (localT <= 0.005) continue;
-          const rad = Math.sqrt(localT) * pitch * 0.74;
-          ctx.moveTo(sx + rad, sy);
-          ctx.arc(sx, sy, rad, 0, Math.PI * 2);
-        }
-      }
-      ctx.clip();
-      this.drawCover2D(ctx, imgB, bw, bh, s.focalX, s.focalY, s.camB);
-      ctx.restore();
+      return true;
     }
   }
 
@@ -463,18 +589,6 @@
   if (!journey || !stage || !canvas) return;
 
   const fallbackBg = stage.querySelector('[data-grana-fallback-bg]');
-  const svgBack = stage.querySelector('[data-grana-svg-back]');
-  const orbitOuter = stage.querySelector('[data-orbit="outer"]');
-  const orbitInner = stage.querySelector('[data-orbit="inner"]');
-  const handTethers = stage.querySelector('[data-hand-tethers]');
-
-  const act1Layer = stage.querySelector('[data-grana-act1-layer]');
-  const bladeEl = stage.querySelector('[data-grana-blade]');
-  const handSlenderEl = stage.querySelector('[data-hand="slender"]');
-  const handAverageEl = stage.querySelector('[data-hand="average"]');
-  const handHeavyEl = stage.querySelector('[data-hand="heavy"]');
-  const hiltPulseEl = stage.querySelector('[data-grana-hilt-pulse]');
-
   const scrimEl = stage.querySelector('[data-grana-scrim]');
   const fillEl = stage.querySelector('[data-grana-fill]');
   const needleEl = stage.querySelector('[data-grana-needle]');
@@ -486,6 +600,12 @@
   const weaponsBar = stage.querySelector('[data-grana-weapons]');
   const weaponBtns = Array.from(stage.querySelectorAll('[data-weapon-id]'));
   const weaponSummary = stage.querySelector('[data-weapon-summary]');
+
+  // Breakpoint parity: exact CSS matchMedia('(max-width: 760px)')
+  const compactMQ = window.matchMedia('(max-width: 760px)');
+  function isCompact() {
+    return compactMQ.matches;
+  }
 
   // ── 6-Weapon Arsenal Strip (Act 4) ────────────────────────────────────────
   function selectWeapon(weaponId) {
@@ -505,7 +625,7 @@
     });
   });
 
-  // ── Nav Tone Sync (sky / light / dark) ────────────────────────────────────
+  // ── Nav & Stage Tone Sync (sky / light / dark) ────────────────────────────
   let currentNavTone = '';
   let currentStageTone = '';
   let currentScrimTone = '';
@@ -560,88 +680,90 @@
     return;
   }
 
-  // ── Preload All 4 Paintings + 4 Depth Maps ────────────────────────────────
-  const plates = PLATE_SRCS.map((src, idx) => {
-    const img = new Image();
-    img.decoding = 'async';
-    if (idx === 0) img.fetchPriority = 'high';
-    img.src = src;
-    return img;
-  });
+  // ── Hybrid Stage State, Context-Loss Guard (W2) & True Idle rAF (W1) ──────
+  const renderer = new GranaHybridWebGL(canvas);
+  let fallbackMode = !renderer.ok;
+  let lastFallbackSrc = fallbackBg ? fallbackBg.getAttribute('src') || '' : '';
 
-  const depths = DEPTH_SRCS.map((src) => {
-    const img = new Image();
-    img.decoding = 'async';
-    img.src = src;
-    return img;
-  });
+  function enterFallbackMode() {
+    fallbackMode = true;
+    renderer.ok = false;
+    canvas.style.display = 'none';
+    if (fallbackBg) fallbackBg.classList.remove('is-ready');
+    needsDraw = true;
+    wakeLoop();
+  }
 
-  const renderer = new GranaRenderer(canvas, plates, depths);
+  if (fallbackMode) {
+    canvas.style.display = 'none';
+  }
 
-  // ── Geometry & Scroll Math ────────────────────────────────────────────────
-  let vw = window.innerWidth;
-  let vh = window.innerHeight;
+  // W2: Graceful fallback to #grana-fallback-bg if GPU evicts WebGL context
+  canvas.addEventListener(
+    'webglcontextlost',
+    (e) => {
+      e.preventDefault();
+      enterFallbackMode();
+    },
+    false
+  );
+
+  let vw = stage.clientWidth || window.innerWidth;
+  let vh = stage.clientHeight || window.innerHeight;
   let dpr = Math.min(window.devicePixelRatio || 1, 2);
+  let cachedTrackH = 200;
   let activeAct = 0;
 
   let targetProgress = 0;
   let smoothProgress = 0;
+  let motionFactor = 0;
   let mouseTargetX = 0;
   let mouseTargetY = 0;
   let mouseX = 0;
   let mouseY = 0;
   let lastFrameMs = performance.now();
-  let hasDrawnFrame = false;
+  let rafId = 0;
+  let needsDraw = true;
 
-  function isCompact() {
-    return vw <= COMPACT_MAX_W;
-  }
+  // W1 memoization state for zero redundant DOM writes/layout reads
+  let lastPanelP = -1;
+  let lastPastStory = null;
+  let lastActiveAct = -1;
+
+  const loader = createHybridLoader((kind, idx, img) => {
+    if (kind === 'depth' && renderer.ok) {
+      renderer.uploadDepth(idx, img);
+    }
+    needsDraw = true;
+    wakeLoop();
+  });
 
   function isPortraitMobile() {
-    return vw <= COMPACT_MAX_W && vh > vw;
+    return isCompact() && vh > vw;
   }
 
-  // Per-act curated focal points for portrait mobile (keeps face + weapon cleanly framed below header!)
-  const MOBILE_FOCALS = [
-    [0.50, 0.45], // Act 1: Sky
-    [0.59, 0.14], // Act 2: Slender (keeps overhead sword & face uncropped below 104px header)
-    [0.68, 0.40], // Act 3: Average (centers dashing fighter's face & blade)
-    [0.60, 0.34], // Act 4: Heavy (heroic upper portrait above bottom weapon bar)
-  ];
-
-  function getFocal(idxA, idxB, mix) {
-    if (isPortraitMobile()) {
-      const a = MOBILE_FOCALS[idxA] || MOBILE_FOCALS[0];
-      const b = MOBILE_FOCALS[idxB] || a;
-      return { x: lerp(a[0], b[0], mix), y: lerp(a[1], b[1], mix) };
-    }
-    if (vh > vw) {
-      return { x: 0.54, y: 0.48 };
-    }
-    return { x: 0.50, y: 0.50 };
+  function getAct1Focal() {
+    return isPortraitMobile() ? ACT1_FOCAL_MOBILE : ACT1_FOCAL_DESKTOP;
   }
 
-  function getCoverBox(cam) {
-    const focal = getFocal(0, 0, 0);
-    const baseScale = Math.max(vw / PW, vh / PH);
-    const scale = baseScale * cam[2];
-    const drawW = PW * scale;
-    const drawH = PH * scale;
-    const drawX = (vw - drawW) * focal.x + cam[0] * vw;
-    const drawY = (vh - drawH) * focal.y + cam[1] * vh;
-    return { drawX, drawY, drawW, drawH, scale };
+  function getPlateFocal(plateIdx) {
+    const meta = PLATES_META[plateIdx] || PLATES_META[0];
+    return isPortraitMobile() ? meta.focalMobile : meta.focalDesktop;
   }
 
-  function computeScrollProgress() {
+  function computeScrollMetrics() {
     const rect = journey.getBoundingClientRect();
     const scrollable = Math.max(1, journey.offsetHeight - stage.offsetHeight);
-    return clamp(-rect.top / scrollable, 0, 1);
+    const p = clamp(-rect.top / scrollable, 0, 1);
+    const offscreen = rect.bottom < -40 || rect.top > vh + 40;
+    return { p, rect, offscreen };
   }
 
   function scrollToProgress(p) {
+    const clampedP = clamp(p, 0, 1);
     const scrollable = Math.max(1, journey.offsetHeight - stage.offsetHeight);
     const journeyTop = window.scrollY + journey.getBoundingClientRect().top;
-    const targetY = journeyTop + clamp(p, 0, 1) * scrollable;
+    const targetY = journeyTop + clampedP * scrollable;
     window.scrollTo({ top: targetY, behavior: 'smooth' });
   }
 
@@ -661,255 +783,310 @@
     });
   }
 
-  function handleResize() {
-    vw = stage.clientWidth || window.innerWidth;
-    vh = stage.clientHeight || window.innerHeight;
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    renderer.resize(vw, vh, dpr);
-    targetProgress = computeScrollProgress();
-  }
-
-  window.addEventListener('resize', handleResize, { passive: true });
-  window.addEventListener(
-    'scroll',
-    () => {
-      targetProgress = computeScrollProgress();
-    },
-    { passive: true }
-  );
-
-  if (window.matchMedia('(hover: hover)').matches) {
-    window.addEventListener(
-      'pointermove',
-      (e) => {
-        mouseTargetX = clamp((e.clientX / Math.max(1, vw) - 0.5) * 2, -1, 1);
-        mouseTargetY = clamp((e.clientY / Math.max(1, vh) - 0.5) * 2, -1, 1);
-      },
-      { passive: true }
-    );
-  }
-
-  // ── Per-Act Camera Journey Drift (gentle Ken Burns push; >= 1.036 overscan)
-  function computeActCamera(actIdx, u) {
+  // Per-Plate 2.5D Camera Motion (overscan >= 1.028 prevents any depth-shift border clamp)
+  function computePlateCam(plateIdx, u) {
     const t = clamp(u, 0, 1);
-    const mx = mouseX * 0.005;
-    const my = mouseY * 0.004;
+    const mobile = isPortraitMobile();
+    const mx = mouseX * 0.004;
+    const my = mouseY * 0.003;
 
-    if (actIdx === 0) {
-      // Act 1: subtle floating push-in across cerulean dawn
-      return [mx, lerp(0.004, -0.006, t) + my, lerp(1.036, 1.056, t)];
+    if (plateIdx === 0) {
+      // Act 2 (SLENDER): upward-rising 2.5D depth camera push
+      const yFrom = mobile ? 0.010 : 0.014;
+      const yTo = mobile ? -0.008 : -0.018;
+      return [mx, lerp(yFrom, yTo, t) + my, lerp(1.028, 1.070, t)];
     }
-    if (actIdx === 1) {
-      // Act 2 (SLENDER): smooth UPWARD drift echoing aerial Jump Cancel (gentle Y offset on portrait mobile)
-      const yFrom = isPortraitMobile() ? 0.085 : 0.015;
-      const yTo = isPortraitMobile() ? 0.055 : -0.022;
-      return [mx, lerp(yFrom, yTo, t) + my, lerp(1.036, 1.072, t)];
+    if (plateIdx === 1) {
+      // Act 3 (AVERAGE): rightward tracking 2.5D dolly following Dash Cancel
+      return [lerp(0.014, -0.018, t) + mx, my, lerp(1.030, 1.070, t)];
     }
-    if (actIdx === 2) {
-      // Act 3 (AVERAGE): smooth FORWARD-RIGHT drift echoing Dash Cancel
-      return [lerp(0.012, -0.018, t) + mx, my, lerp(1.036, 1.068, t)];
+    if (plateIdx === 2) {
+      // Act 4A (HEAVY Knockback): weighty horizontal knockback push
+      return [lerp(0.012, -0.014, t) + mx, my, lerp(1.028, 1.064, t)];
     }
-    // Act 4 (HEAVY): heavy DOWNWARD gravity push into shattering Ground Slam
-    return [mx, lerp(-0.018, 0.014, t) + my, lerp(1.036, 1.076, t)];
+    // Act 4B (HEAVY OTG Slam): crushing downward-impact settle into molten crater
+    return [mx, lerp(-0.016, 0.010, t) + my, lerp(1.070, 1.028, t)];
   }
 
-  function resolveScenePair(P) {
-    if (P < 0.16) {
-      const u0 = P / 0.16;
-      const cam0 = computeActCamera(0, u0);
-      return { idxA: 0, idxB: 0, mix: 0, camA: cam0, camB: cam0, scrollParaY: (u0 - 0.5) * 0.006 };
-    }
-    if (P < 0.26) {
-      const m = smoothstep(0.16, 0.26, P);
+  function resolvePlateSlot(plateIdx, cam) {
+    const img = loader.plates[plateIdx] || nearest(loader.act1Frames, ACT1_COUNT - 1)?.img || loader.act1Frames[0];
+    const isRealPlate = Boolean(loader.plates[plateIdx]);
+    return {
+      img,
+      key: isRealPlate ? `p:${plateIdx}` : 'a1:fallback',
+      dim: isRealPlate ? [PLATE_W, PLATE_H] : [ACT1_W, ACT1_H],
+      focal: isRealPlate ? getPlateFocal(plateIdx) : getAct1Focal(),
+      cam: isRealPlate ? cam : [0, 0, 1.07],
+      depthIdx: isRealPlate ? plateIdx : -1,
+    };
+  }
+
+  // Exact 5-Beat Hybrid Timeline Resolver
+  function resolveHybridScene(P) {
+    const f1 = clamp(ACT1_REMAP(P), 0, ACT1_COUNT - 1);
+    const act1Cam = [-mouseX * 0.004, -mouseY * 0.003, 1.075];
+    const act1Focal = getAct1Focal();
+
+    // ── ACT 1: 48-Frame Real Cel Hand-Grip Scroll Film (0.00 -> 0.20) ───────
+    if (P < 0.20) {
+      const iA = Math.floor(f1);
+      const iB = Math.min(ACT1_COUNT - 1, iA + 1);
+      const rawSub = f1 - iA;
+      const settledMix = lerp(rawSub >= 0.5 ? 1 : 0, rawSub, motionFactor);
+      const useSingle = settledMix <= 0.004 || settledMix >= 0.996 || iB === iA;
+      const singleIdx = settledMix >= 0.996 ? iB : iA;
+      const frA = nearest(loader.act1Frames, useSingle ? singleIdx : iA);
+      const frB = useSingle ? frA : nearest(loader.act1Frames, iB);
+      const exactAdj = !useSingle && frA && frB && frA.idx === iA && frB.idx === iB;
+
       return {
-        idxA: 0,
-        idxB: 1,
-        mix: m,
-        camA: computeActCamera(0, 1),
-        camB: computeActCamera(1, 0),
-        scrollParaY: lerp(0.003, -0.008, m),
+        imgA: frA ? frA.img : null,
+        imgB: exactAdj && frB ? frB.img : frA ? frA.img : null,
+        keyA: frA ? `a1:${frA.idx}` : '',
+        keyB: exactAdj && frB ? `a1:${frB.idx}` : '',
+        dimA: [ACT1_W, ACT1_H],
+        dimB: [ACT1_W, ACT1_H],
+        focalA: act1Focal,
+        focalB: act1Focal,
+        camA: act1Cam,
+        camB: act1Cam,
+        depthIdxA: -1,
+        depthIdxB: -1,
+        mix: exactAdj ? settledMix : 0,
+        mode: 0,
+        scrollParaY: 0,
       };
     }
-    if (P < 0.45) {
-      const u1 = (P - 0.26) / 0.19;
-      const cam1 = computeActCamera(1, u1);
-      return { idxA: 1, idxB: 1, mix: 0, camA: cam1, camB: cam1, scrollParaY: lerp(-0.008, 0.010, u1) };
-    }
-    if (P < 0.55) {
-      const m = smoothstep(0.45, 0.55, P);
+
+    // ── TRANSITION 1 -> 2: 18° Halftone Dissolve (0.20 -> 0.26) ─────────────
+    if (P < 0.26) {
+      const m = smoothstep(0.20, 0.26, P);
+      const frA = nearest(loader.act1Frames, Math.round(f1));
+      const slotB = resolvePlateSlot(0, computePlateCam(0, 0));
       return {
-        idxA: 1,
-        idxB: 2,
+        imgA: frA ? frA.img : slotB.img,
+        imgB: slotB.img,
+        keyA: frA ? `a1:${frA.idx}` : slotB.key,
+        keyB: slotB.key,
+        dimA: frA ? [ACT1_W, ACT1_H] : slotB.dim,
+        dimB: slotB.dim,
+        focalA: frA ? act1Focal : slotB.focal,
+        focalB: slotB.focal,
+        camA: frA ? act1Cam : slotB.cam,
+        camB: slotB.cam,
+        depthIdxA: -1,
+        depthIdxB: slotB.depthIdx,
         mix: m,
-        camA: computeActCamera(1, 1),
-        camB: computeActCamera(2, 0),
+        mode: 1,
+        scrollParaY: lerp(0, -0.008, m),
+      };
+    }
+
+    // ── ACT 2: SLENDER Jump Cancel 2.5D Depth Plate (0.26 -> 0.43) ──────────
+    if (P < 0.43) {
+      const u = (P - 0.26) / 0.17;
+      const slot = resolvePlateSlot(0, computePlateCam(0, u));
+      return {
+        imgA: slot.img,
+        imgB: slot.img,
+        keyA: slot.key,
+        keyB: slot.key,
+        dimA: slot.dim,
+        dimB: slot.dim,
+        focalA: slot.focal,
+        focalB: slot.focal,
+        camA: slot.cam,
+        camB: slot.cam,
+        depthIdxA: slot.depthIdx,
+        depthIdxB: slot.depthIdx,
+        mix: 0,
+        mode: 1,
+        scrollParaY: lerp(-0.008, 0.010, u),
+      };
+    }
+
+    // ── TRANSITION 2 -> 3: 18° Halftone Dissolve (0.43 -> 0.49) ─────────────
+    if (P < 0.49) {
+      const m = smoothstep(0.43, 0.49, P);
+      const slotA = resolvePlateSlot(0, computePlateCam(0, 1));
+      const slotB = resolvePlateSlot(1, computePlateCam(1, 0));
+      return {
+        imgA: slotA.img,
+        imgB: slotB.img,
+        keyA: slotA.key,
+        keyB: slotB.key,
+        dimA: slotA.dim,
+        dimB: slotB.dim,
+        focalA: slotA.focal,
+        focalB: slotB.focal,
+        camA: slotA.cam,
+        camB: slotB.cam,
+        depthIdxA: slotA.depthIdx,
+        depthIdxB: slotB.depthIdx,
+        mix: m,
+        mode: 1,
         scrollParaY: lerp(0.010, -0.006, m),
       };
     }
-    if (P < 0.74) {
-      const u2 = (P - 0.55) / 0.19;
-      const cam2 = computeActCamera(2, u2);
-      return { idxA: 2, idxB: 2, mix: 0, camA: cam2, camB: cam2, scrollParaY: lerp(-0.006, 0.008, u2) };
-    }
-    if (P < 0.84) {
-      const m = smoothstep(0.74, 0.84, P);
+
+    // ── ACT 3: AVERAGE Diagonal Bound & Dash Cancel (0.49 -> 0.66) ──────────
+    if (P < 0.66) {
+      const u = (P - 0.49) / 0.17;
+      const slot = resolvePlateSlot(1, computePlateCam(1, u));
       return {
-        idxA: 2,
-        idxB: 3,
+        imgA: slot.img,
+        imgB: slot.img,
+        keyA: slot.key,
+        keyB: slot.key,
+        dimA: slot.dim,
+        dimB: slot.dim,
+        focalA: slot.focal,
+        focalB: slot.focal,
+        camA: slot.cam,
+        camB: slot.cam,
+        depthIdxA: slot.depthIdx,
+        depthIdxB: slot.depthIdx,
+        mix: 0,
+        mode: 1,
+        scrollParaY: lerp(-0.006, 0.008, u),
+      };
+    }
+
+    // ── TRANSITION 3 -> 4A: 18° Halftone Dissolve (0.66 -> 0.72) ────────────
+    if (P < 0.72) {
+      const m = smoothstep(0.66, 0.72, P);
+      const slotA = resolvePlateSlot(1, computePlateCam(1, 1));
+      const slotB = resolvePlateSlot(2, computePlateCam(2, 0));
+      return {
+        imgA: slotA.img,
+        imgB: slotB.img,
+        keyA: slotA.key,
+        keyB: slotB.key,
+        dimA: slotA.dim,
+        dimB: slotB.dim,
+        focalA: slotA.focal,
+        focalB: slotB.focal,
+        camA: slotA.cam,
+        camB: slotB.cam,
+        depthIdxA: slotA.depthIdx,
+        depthIdxB: slotB.depthIdx,
         mix: m,
-        camA: computeActCamera(2, 1),
-        camB: computeActCamera(3, 0),
+        mode: 1,
+        scrollParaY: lerp(0.008, -0.006, m),
+      };
+    }
+
+    // ── ACT 4A: HEAVY Beat 1 Brute Knockback (0.72 -> 0.805) ────────────────
+    if (P < 0.805) {
+      const u = (P - 0.72) / 0.085;
+      const slot = resolvePlateSlot(2, computePlateCam(2, u));
+      return {
+        imgA: slot.img,
+        imgB: slot.img,
+        keyA: slot.key,
+        keyB: slot.key,
+        dimA: slot.dim,
+        dimB: slot.dim,
+        focalA: slot.focal,
+        focalB: slot.focal,
+        camA: slot.cam,
+        camB: slot.cam,
+        depthIdxA: slot.depthIdx,
+        depthIdxB: slot.depthIdx,
+        mix: 0,
+        mode: 1,
+        scrollParaY: lerp(-0.006, 0.008, u),
+      };
+    }
+
+    // ── TRANSITION 4A -> 4B: Snappy 18° Halftone Impact Cut (0.805 -> 0.855) ─
+    if (P < 0.855) {
+      const m = smoothstep(0.805, 0.855, P);
+      const slotA = resolvePlateSlot(2, computePlateCam(2, 1));
+      const slotB = resolvePlateSlot(3, computePlateCam(3, 0));
+      return {
+        imgA: slotA.img,
+        imgB: slotB.img,
+        keyA: slotA.key,
+        keyB: slotB.key,
+        dimA: slotA.dim,
+        dimB: slotB.dim,
+        focalA: slotA.focal,
+        focalB: slotB.focal,
+        camA: slotA.cam,
+        camB: slotB.cam,
+        depthIdxA: slotA.depthIdx,
+        depthIdxB: slotB.depthIdx,
+        mix: m,
+        mode: 1,
         scrollParaY: lerp(0.008, -0.010, m),
       };
     }
-    const u3 = (P - 0.84) / 0.16;
-    const cam3 = computeActCamera(3, u3);
-    return { idxA: 3, idxB: 3, mix: 0, camA: cam3, camB: cam3, scrollParaY: lerp(-0.010, 0.012, u3) };
+
+    // ── ACT 4B: HEAVY Beat 2 Leaping OTG Crater Slam (0.855 -> 1.00) ────────
+    const u = (P - 0.855) / 0.145;
+    const slot = resolvePlateSlot(3, computePlateCam(3, u));
+    return {
+      imgA: slot.img,
+      imgB: slot.img,
+      keyA: slot.key,
+      keyB: slot.key,
+      dimA: slot.dim,
+      dimB: slot.dim,
+      focalA: slot.focal,
+      focalB: slot.focal,
+      camA: slot.cam,
+      camB: slot.cam,
+      depthIdxA: slot.depthIdx,
+      depthIdxB: slot.depthIdx,
+      mix: 0,
+      mode: 1,
+      scrollParaY: lerp(-0.010, 0.010, u),
+    };
   }
 
-  // ── Act 1 Only: Floating Weapon + 3 Converging Hands + Astrolabe ──────────
-  function placeSprite(el, natW, natH, cx, cy, targetW, rotDeg, opacity) {
-    if (!el) return;
-    if (opacity <= 0.002) {
-      el.style.opacity = '0';
+  // Safe DOM fallback renderer when WebGL is unavailable, blocked, or context-lost
+  function renderDomFallback(scene) {
+    if (!fallbackBg) return;
+    const useB = scene.mix >= 0.5 && scene.imgB;
+    const img = useB ? scene.imgB : scene.imgA;
+    const focal = useB ? scene.focalB : scene.focalA;
+    if (!img) return;
+
+    const src = img.src;
+    if (src && src !== lastFallbackSrc) {
+      lastFallbackSrc = src;
+      fallbackBg.src = src;
+    }
+    fallbackBg.style.objectPosition = `${(focal[0] * 100).toFixed(1)}% ${(focal[1] * 100).toFixed(1)}%`;
+    fallbackBg.classList.remove('is-ready');
+  }
+
+  // ── Memoized Editorial Copy, Scrim, Rail & 6-Weapon Bar (W1: zero idle DOM writes)
+  function updateEditorialPanels(P, rect) {
+    const pastStory = rect.bottom <= 80;
+    if (Math.abs(P - lastPanelP) < 0.0001 && pastStory === lastPastStory) {
       return;
     }
-    const s = targetW / natW;
-    const tx = cx - natW * 0.5;
-    const ty = cy - natH * 0.5;
-    el.style.opacity = opacity.toFixed(3);
-    el.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) rotate(${rotDeg.toFixed(2)}deg) scale(${s.toFixed(4)})`;
-  }
+    lastPanelP = P;
+    lastPastStory = pastStory;
 
-  function updateAct1Choreography(P, timeSec, cam0) {
-    const act1Alpha = 1 - smoothstep(0.16, 0.235, P);
-
-    if (act1Alpha <= 0.002) {
-      if (act1Layer) {
-        act1Layer.style.opacity = '0';
-        act1Layer.style.visibility = 'hidden';
-      }
-      if (svgBack) {
-        svgBack.style.opacity = '0';
-        svgBack.style.visibility = 'hidden';
-      }
-      return;
-    }
-
-    if (act1Layer) {
-      act1Layer.style.visibility = 'visible';
-      act1Layer.style.opacity = act1Alpha.toFixed(3);
-    }
-    if (svgBack) {
-      svgBack.style.visibility = 'visible';
-      svgBack.style.opacity = (act1Alpha * 0.92).toFixed(3);
-    }
-
-    const box = getCoverBox(cam0);
-    const mobile = isPortraitMobile();
-
-    // Sync Act 1 astrolabe SVG strictly to cover-fit plate coordinates
-    if (svgBack) {
-      svgBack.style.transform = `translate3d(${box.drawX.toFixed(2)}px, ${box.drawY.toFixed(2)}px, 0) scale(${box.scale.toFixed(5)})`;
-    }
-    if (orbitOuter) {
-      orbitOuter.style.transform = `rotate(${(timeSec * 3.6 + P * 42).toFixed(2)}deg)`;
-    }
-    if (orbitInner) {
-      orbitInner.style.transform = `rotate(${(-timeSec * 5.4 - P * 64).toFixed(2)}deg)`;
-    }
-    if (handTethers) {
-      const tetherFade = 1 - smoothstep(0.08, 0.16, P);
-      handTethers.style.opacity = tetherFade.toFixed(3);
-    }
-
-    const breatheY = Math.sin(timeSec * 1.45) * 6;
-    const tiltMouse = mouseX * 1.4;
-    const converge = easeInOutCubic(clamp((P - 0.01) / 0.13, 0, 1));
-    const gripPhase = smoothstep(0.10, 0.17, P);
-    const retreatPhase = smoothstep(0.11, 0.18, P);
-
-    // Weapon center & scale
-    const bladeCx = mobile
-      ? vw * 0.52 + mouseX * 6
-      : box.drawX + box.drawW * 0.56 + mouseX * 10;
-    const bladeCy = mobile
-      ? vh * 0.31 + breatheY * 0.75 + mouseY * 5
-      : box.drawY + box.drawH * 0.44 + breatheY + mouseY * 7;
-    const bladeW = mobile ? vw * 0.84 : box.drawW * 0.50;
-    const bladeRot = lerp(-2.0, -5.5, gripPhase) + tiltMouse;
-
-    placeSprite(bladeEl, 1065, 138, bladeCx, bladeCy, bladeW, bladeRot, 1.0);
-
-    // Hilt reference position (left-third of blade)
-    const hiltX = bladeCx - bladeW * 0.28;
-    const hiltY = bladeCy + bladeW * 0.012;
-
-    if (mobile) {
-      // Portrait mobile framing in upper half above copy scrim
-      const sCx = lerp(vw * 0.18, hiltX - vw * 0.03, converge);
-      const sCy = lerp(vh * 0.20, hiltY - vh * 0.03, converge) + Math.sin(timeSec * 1.7) * 3;
-      placeSprite(handSlenderEl, 760, 490, sCx, sCy, vw * 0.42, lerp(-5, 3, gripPhase), 1);
-
-      const aCx = lerp(vw * 0.25, hiltX - vw * 0.04, converge) - retreatPhase * 28;
-      const aCy = lerp(vh * 0.45, hiltY + vh * 0.06, converge) + retreatPhase * 26;
-      placeSprite(handAverageEl, 760, 480, aCx, aCy, vw * 0.40, 3, 1 - retreatPhase);
-
-      const hCx = lerp(vw * 0.84, bladeCx + vw * 0.14, converge) + retreatPhase * 34;
-      const hCy = lerp(vh * 0.45, hiltY + vh * 0.06, converge) + retreatPhase * 22;
-      placeSprite(handHeavyEl, 820, 524, hCx, hCy, vw * 0.48, 2, 1 - retreatPhase);
-    } else {
-      // Desktop: exact safe coordinates (hand_average at 0.43 stays clear of left headline!)
-      const sX0 = box.drawX + box.drawW * 0.29;
-      const sY0 = box.drawY + box.drawH * 0.24;
-      const sCx = lerp(sX0, hiltX - box.drawW * 0.035, converge) + mouseX * 14;
-      const sCy = lerp(sY0, hiltY - box.drawH * 0.055, converge) + Math.sin(timeSec * 1.65) * 4 + mouseY * 10;
-      placeSprite(handSlenderEl, 760, 490, sCx, sCy, box.drawW * 0.245, lerp(-4, 4, gripPhase), 1);
-
-      const aX0 = box.drawX + box.drawW * 0.43;
-      const aY0 = box.drawY + box.drawH * 0.67;
-      const aCx = lerp(aX0, hiltX - box.drawW * 0.02, converge) - retreatPhase * 42 + mouseX * 11;
-      const aCy = lerp(aY0, hiltY + box.drawH * 0.09, converge) + retreatPhase * 36 + Math.cos(timeSec * 1.4) * 3.5 + mouseY * 8;
-      placeSprite(handAverageEl, 760, 480, aCx, aCy, box.drawW * 0.245, lerp(3, -2, retreatPhase), 1 - retreatPhase);
-
-      const hX0 = box.drawX + box.drawW * 0.79;
-      const hY0 = box.drawY + box.drawH * 0.67;
-      const hCx = lerp(hX0, bladeCx + box.drawW * 0.10, converge) + retreatPhase * 48 + mouseX * 16;
-      const hCy = lerp(hY0, hiltY + box.drawH * 0.10, converge) + retreatPhase * 30 + Math.sin(timeSec * 1.3 + 1.1) * 4 + mouseY * 12;
-      placeSprite(handHeavyEl, 820, 524, hCx, hCy, box.drawW * 0.305, lerp(2, 6, retreatPhase), 1 - retreatPhase);
-    }
-
-    // Golden hilt-grip glint pulse (✦) right when Slender grips the hilt
-    if (hiltPulseEl) {
-      const pulseIn = smoothstep(0.105, 0.145, P);
-      const pulseOut = 1 - smoothstep(0.145, 0.195, P);
-      const pulse = pulseIn * pulseOut;
-      hiltPulseEl.style.opacity = pulse.toFixed(3);
-      if (pulse > 0.005) {
-        const sc = lerp(0.45, 1.35, pulseIn);
-        hiltPulseEl.style.transform = `translate3d(${hiltX.toFixed(2)}px, ${hiltY.toFixed(2)}px, 0) scale(${sc.toFixed(3)}) rotate(${(pulseIn * 45).toFixed(1)}deg)`;
-      }
-    }
-  }
-
-  // ── Editorial Panel, Rail & 6-Weapon Bar Updates ──────────────────────────
-  function updateEditorialPanels(P) {
+    // Copy windows: Act 1 (0..0.185), Act 2 (0.25..0.44), Act 3 (0.48..0.67), Act 4A+4B (0.71..1.00)
     const opacities = [
-      1 - smoothstep(0.14, 0.22, P),
-      smoothstep(0.21, 0.28, P) * (1 - smoothstep(0.43, 0.50, P)),
-      smoothstep(0.50, 0.57, P) * (1 - smoothstep(0.72, 0.79, P)),
-      smoothstep(0.79, 0.86, P),
+      1 - smoothstep(0.145, 0.185, P),
+      smoothstep(0.245, 0.285, P) * (1 - smoothstep(0.405, 0.445, P)),
+      smoothstep(0.475, 0.515, P) * (1 - smoothstep(0.635, 0.675, P)),
+      smoothstep(0.705, 0.745, P),
     ];
 
-    let dominant = 0;
-    for (let i = 1; i < 4; i++) {
-      if (opacities[i] > opacities[dominant]) dominant = i;
-    }
-    activeAct = dominant;
+    const chapterIdx = P < 0.23 ? 0 : P < 0.46 ? 1 : P < 0.69 ? 2 : 3;
+    activeAct = chapterIdx;
 
+    let maxCopyOp = 0;
     actPanels.forEach((panel, i) => {
       const op = opacities[i];
-      const active = i === dominant && op > 0.25;
+      if (op > maxCopyOp) maxCopyOp = op;
+      const active = op > 0.25;
       const slideY = active ? 0 : op < 0.01 ? 16 : (1 - op) * 14;
       panel.style.opacity = op.toFixed(3);
       panel.style.transform = `translate3d(0, ${slideY.toFixed(2)}px, 0)`;
@@ -918,9 +1095,14 @@
       panel.inert = !active;
     });
 
-    // Bottom 6-Weapon Arsenal Strip glides up smoothly inside Act 4
+    // Localized scrim fades gently during 18° halftone dissolves
+    if (scrimEl) {
+      scrimEl.style.opacity = maxCopyOp.toFixed(3);
+    }
+
+    // Bottom 6-Weapon Arsenal Strip glides up cleanly during Act 4B (0.87..0.94)
     if (weaponsBar) {
-      const wOp = smoothstep(0.82, 0.89, P);
+      const wOp = smoothstep(0.87, 0.935, P);
       const wActive = wOp > 0.4;
       weaponsBar.style.opacity = wOp.toFixed(3);
       weaponsBar.style.transform = `translate3d(0, ${((1 - wOp) * 20).toFixed(2)}px, 0)`;
@@ -929,86 +1111,154 @@
       weaponsBar.inert = !wActive;
     }
 
-    // Left ruler rail progress & active chapter marker
-    chapterBtns.forEach((btn, i) => {
-      btn.setAttribute('aria-current', i === dominant ? 'step' : 'false');
-    });
+    // Left ruler rail chapter marker (only update aria-current when chapter index changes)
+    if (chapterIdx !== lastActiveAct) {
+      lastActiveAct = chapterIdx;
+      chapterBtns.forEach((btn, i) => {
+        btn.setAttribute('aria-current', i === chapterIdx ? 'step' : 'false');
+      });
+    }
 
+    const compact = isCompact();
     if (fillEl) {
-      if (isCompact()) {
+      if (compact) {
         fillEl.style.transform = `scaleX(${Math.max(0.02, P).toFixed(4)})`;
       } else {
         fillEl.style.transform = `scaleY(${Math.max(0.02, P).toFixed(4)})`;
       }
     }
-    if (needleEl && trackEl && !isCompact()) {
-      const trackH = Math.max(1, trackEl.clientHeight - 18);
-      needleEl.style.transform = `translate3d(0, ${(P * trackH).toFixed(2)}px, 0)`;
+    if (needleEl && !compact) {
+      needleEl.style.transform = `translate3d(0, ${(P * cachedTrackH).toFixed(2)}px, 0)`;
     }
 
-    // Tone polarity across the 4 Acts and seamless flow into Dark Obsidian #play
-    const rect = journey.getBoundingClientRect();
-    const pastStory = rect.bottom <= 80;
-    if (pastStory || P >= 0.79) {
+    // Adaptive tone polarity matching Sky Colosseum daylight / golden hour / twilight obsidian
+    if (pastStory || P >= 0.69) {
       setTone('dark', 'dark', 'dark');
-    } else if (P >= 0.50) {
+    } else if (P >= 0.46) {
       setTone('light', 'light', 'parchment');
-    } else if (P >= 0.21) {
+    } else if (P >= 0.23) {
       setTone('light', 'light', 'light');
     } else {
       setTone('sky', 'sky', 'sky');
     }
   }
 
-  // ── Main 60fps Frame Loop (Frame-Time-Independent Damping) ────────────────
+  // ── Main Frame Loop with True Idle rAF Stop (W1) & Offscreen Guard ────────
+  function wakeLoop() {
+    if (rafId || document.hidden) return;
+    lastFrameMs = performance.now();
+    rafId = requestAnimationFrame(tick);
+  }
+
   function tick(nowMs) {
+    rafId = 0;
+    if (document.hidden) return;
+
+    const metrics = computeScrollMetrics();
+    targetProgress = metrics.p;
+
+    // Keep nav polarity dark when scrolled past #story into #play / #intelligence
+    if (metrics.offscreen) {
+      updateEditorialPanels(targetProgress, metrics.rect);
+      return;
+    }
+
     const dt = clamp((nowMs - lastFrameMs) / 1000, 0.001, 0.08);
     lastFrameMs = nowMs;
 
     const damp = 1 - Math.exp(-18 * dt);
     const pDiff = targetProgress - smoothProgress;
-    smoothProgress = Math.abs(pDiff) < 0.00025 ? targetProgress : smoothProgress + pDiff * damp;
+    const pMoving = Math.abs(pDiff) >= 0.00018;
+    smoothProgress = pMoving ? smoothProgress + pDiff * damp : targetProgress;
+
+    // Motion-gated sub-frame blend inside Act 1 (zero ghosting when settled!)
+    const targetMotion = Math.abs(pDiff) > 0.0012 ? 1 : 0;
+    const mGate = 1 - Math.exp((targetMotion ? -22 : -16) * dt);
+    motionFactor += (targetMotion - motionFactor) * mGate;
+    if (motionFactor < 0.01) motionFactor = 0;
 
     const mDamp = 1 - Math.exp(-10 * dt);
-    mouseX += (mouseTargetX - mouseX) * mDamp;
-    mouseY += (mouseTargetY - mouseY) * mDamp;
+    const mxDiff = mouseTargetX - mouseX;
+    const myDiff = mouseTargetY - mouseY;
+    const mMoving = Math.abs(mxDiff) >= 0.0005 || Math.abs(myDiff) >= 0.0005;
+    mouseX = mMoving ? mouseX + mxDiff * mDamp : mouseTargetX;
+    mouseY = mMoving ? mouseY + myDiff * mDamp : mouseTargetY;
 
     const P = clamp(smoothProgress, 0, 1);
-    const timeSec = nowMs * 0.001;
-    const pair = resolveScenePair(P);
-    const focal = getFocal(pair.idxA, pair.idxB, pair.mix);
+    const scene = resolveHybridScene(P);
 
-    // Subtle 2.5D depth parallax combining smooth mouse + scroll vertical shift
-    const parallaxX = -mouseX * 0.020;
-    const parallaxY = -mouseY * 0.015 + pair.scrollParaY;
-
-    renderer.render({
-      idxA: pair.idxA,
-      idxB: pair.idxB,
-      mix: pair.mix,
-      camA: pair.camA,
-      camB: pair.camB,
-      focalX: focal.x,
-      focalY: focal.y,
-      parallaxX,
-      parallaxY,
-      pitch: isCompact() ? 10.5 : 12.5,
-      dpr,
-      time: timeSec,
-    });
-
-    if (!hasDrawnFrame && plates[0] && plates[0].complete && plates[0].naturalWidth) {
-      hasDrawnFrame = true;
-      if (fallbackBg) fallbackBg.classList.add('is-ready');
+    if (!fallbackMode && renderer.ok && scene.imgA) {
+      const rendered = renderer.render({
+        ...scene,
+        parallaxX: -mouseX * 0.020,
+        parallaxY: -mouseY * 0.015 + scene.scrollParaY,
+        pitch: isCompact() ? 10.5 : 12.5,
+        dpr,
+      });
+      if (rendered && renderer.firstUploaded) {
+        if (fallbackBg) fallbackBg.classList.add('is-ready');
+      } else if (!renderer.ok) {
+        enterFallbackMode();
+        renderDomFallback(scene);
+      }
+    } else if (fallbackMode && scene.imgA) {
+      renderDomFallback(scene);
     }
 
-    updateAct1Choreography(P, timeSec, pair.camA);
-    updateEditorialPanels(P);
+    updateEditorialPanels(P, metrics.rect);
+    needsDraw = false;
 
-    requestAnimationFrame(tick);
+    // W1: True idle rAF stop once scroll, pointer, motion settle & first upload complete!
+    if (pMoving || mMoving || motionFactor > 0 || (!fallbackMode && !renderer.firstUploaded) || needsDraw) {
+      rafId = requestAnimationFrame(tick);
+    }
+  }
+
+  function handleResize() {
+    vw = stage.clientWidth || window.innerWidth;
+    vh = stage.clientHeight || window.innerHeight;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    if (trackEl) {
+      cachedTrackH = Math.max(1, trackEl.clientHeight - 18);
+    }
+    renderer.resize(vw, vh, dpr);
+    lastPanelP = -1;
+    needsDraw = true;
+    wakeLoop();
+  }
+
+  window.addEventListener('resize', handleResize, { passive: true });
+  window.addEventListener(
+    'scroll',
+    () => {
+      needsDraw = true;
+      wakeLoop();
+    },
+    { passive: true }
+  );
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) {
+      needsDraw = true;
+      wakeLoop();
+    }
+  });
+  if (typeof compactMQ.addEventListener === 'function') {
+    compactMQ.addEventListener('change', handleResize);
+  }
+
+  if (window.matchMedia('(hover: hover)').matches) {
+    window.addEventListener(
+      'pointermove',
+      (e) => {
+        mouseTargetX = clamp((e.clientX / Math.max(1, vw) - 0.5) * 2, -1, 1);
+        mouseTargetY = clamp((e.clientY / Math.max(1, vh) - 0.5) * 2, -1, 1);
+        wakeLoop();
+      },
+      { passive: true }
+    );
   }
 
   handleResize();
-  smoothProgress = targetProgress;
-  requestAnimationFrame(tick);
+  smoothProgress = computeScrollMetrics().p;
+  wakeLoop();
 })();
