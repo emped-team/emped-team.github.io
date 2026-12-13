@@ -1,6 +1,7 @@
 // HeroCraft deep-dive portal · live deliveries.json sync + 1.00x clip switcher.
 (() => {
   const NOTES = {
+    '2.4.2': '6무기 전용 4층 정밀 사운드 리마스터와 실시간 믹싱(배경음 덕킹·마스터 리미터), 전 무기 3D 셀 VFX 전면 업그레이드, 그리고 곡면 반투명 방어 결계 쉴드(게이지 감소 시 균열)·지면 밀착 전술 락온 조준 표시로 전면 개편했어요.',
     '2.4.1': '구형 맨손 중복 무기 2종을 제거해 6종 정예 무기(맨손·양손무기·대검·카타나·창·쌍단검) 3×2 체계로 개편했어요. 전 체형 점프 X와 필살기의 허공 뻥범위를 완전히 근절하고, 3중 재발방지 자동 검증 락을 적용했어요.',
     '2.4.0': '정원님 전용 5무기 풀세트(양손무기·대검·카타나·창·쌍단검)를 정식 탑재해 총 8종 무기 체계를 완성했어요. 로비 4×2 퀵 스위치와 마이페이지 8무기 UI를 정리하고, 임시 스타일 실험을 걷어냈으며, 자동 모션 검수 45/45 전수 통과를 확인했어요.',
     '2.3.0': '온라인(SEUL) 부활 직후 캐릭터 투명 버그를 해결하고, Fable 2단계(proto 228) — 액션 확정 단일화·틱 정렬 입력 슬롯·숨은 전투 상태 18종 전체 되감기·시전 번호 기반 FX/히트스톱 및 서버 전용 이펙트 버스 통합을 적용해 싱글과 서울 전용 서버 대전 손맛을 1:1로 맞췄어요.',
@@ -27,7 +28,7 @@
   const LATEST_GAME_EXE_URL = 'https://github.com/emped-team/emped-team.github.io/releases/latest/download/HeroCraft.exe';
   const LATEST_STUDIO_EXE_URL = 'https://github.com/emped-team/emped-team.github.io/releases/latest/download/HeroCraft_Studio.exe';
   const FALLBACK_BUILD = {
-    version: '2.4.1',
+    version: '2.4.2',
     date: '2026-12-13',
     url: LATEST_GAME_EXE_URL,
     studioUrl: LATEST_STUDIO_EXE_URL,

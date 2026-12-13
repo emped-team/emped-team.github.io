@@ -3,7 +3,7 @@
   const MODEL_COLORS = ['var(--m-0)', 'var(--m-1)', 'var(--m-2)', 'var(--m-3)', 'var(--m-4)', 'var(--m-5)'];
   const LATEST_GAME_EXE_URL = 'https://github.com/emped-team/emped-team.github.io/releases/latest/download/HeroCraft.exe';
   const LATEST_STUDIO_EXE_URL = 'https://github.com/emped-team/emped-team.github.io/releases/latest/download/HeroCraft_Studio.exe';
-  const MIN_RELEASE = { version: '2.4.1', tag: 'v2.4.1', date: '2026-12-13' };
+  const MIN_RELEASE = { version: '2.4.2', tag: 'v2.4.2', date: '2026-12-13' };
 
   function compareVer(a, b) {
     const pa = String(a || '').replace(/^v/, '').split('.').map(Number);
