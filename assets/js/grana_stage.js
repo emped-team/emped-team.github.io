@@ -1,17 +1,19 @@
-// BioForge × HeroCraft · v9 Full-HD 1920×1080 Hybrid Release Stage (Actual HeroCraft 3-Body Characters)
-// Act 1: 44-Frame Full-HD Cel Hand-Grip Scroll Film (f001..f044) + Architectural Hand Callouts
-// Acts 2–4B: 4 Native 1920×1080 2.5D Depth-Map Plates (Bandaged Heavy) + 18° Risograph Halftone Dissolves
+// BioForge × HeroCraft · v10 Full-HD 1920×1080 Hybrid Release Stage
+// Act 1: 60-Frame Deep-Cerulean Baroque Oil Grip Scroll Film (f001..f060) + Golden Astrolabe SVG & Bare Mono Labels
+// Acts 2–4B: 4 Native 1920×1080 Actual Bandaged HeroCraft 2.5D Depth-Map Plates + 18° Risograph Halftone Dissolves
 // True idle rAF stop, memoized DOM updates, webglcontextlost DOM fallback, and offscreen GPU guard.
 (() => {
   'use strict';
 
   document.documentElement.classList.add('js');
 
-  const ACT1_COUNT = 44;
+  const ACT1_COUNT = 60;
   const ACT1_W = 1920;
   const ACT1_H = 1080;
   const PLATE_W = 1920;
   const PLATE_H = 1080;
+  const SVG_W = 1600;
+  const SVG_H = 900;
 
   // Verified v2.4.2 6-weapon 3×2 lineup physics summaries
   const WEAPON_SPECS = [
@@ -47,7 +49,7 @@
     },
   ];
 
-  // 4 Ultra-Sharp 1600×900 Actual HeroCraft 3-Body Plates + 4 Matched Depth Maps
+  // 4 Native 1920×1080 Actual Bandaged HeroCraft 3-Body Plates + 4 Matched Depth Maps
   const PLATES_META = [
     {
       id: 'act2',
@@ -145,13 +147,13 @@
     };
   }
 
-  // Act 1 Full-HD Cel Hand-Grip Film (44 frames: f001..f044)
-  // 0.00..0.025 hold -> 0.14 grip + blade tip star-glint -> 0.21 hands withdraw & sword draws up (f044)
+  // Act 1 Full-HD Deep-Cerulean Baroque Oil Grip Film (60 frames: f001..f060)
+  // 0.00..0.025 hold -> 0.135 clenched grip (f035) -> 0.21 hands withdraw & sword lifts upward-left (f060)
   const ACT1_REMAP = createRemap([
     [0.0, 0],
     [0.025, 0],
-    [0.14, 34],
-    [0.21, 43],
+    [0.135, 34],
+    [0.21, 59],
   ]);
 
   function act1FrameUrl(idx) {
@@ -171,7 +173,7 @@
     return null;
   }
 
-  // ── Hybrid Coarse-to-Fine HTMLImageElement Loader (56 Assets, 6 Workers) ──
+  // ── Hybrid Coarse-to-Fine HTMLImageElement Loader (68 Assets, 6 Workers) ──
   function loadOneImage(src) {
     return new Promise((resolve, reject) => {
       const img = new Image();
@@ -201,8 +203,8 @@
     const queue = [];
     let cancelled = false;
 
-    // Priority anchors immediately after act1/f001: reach/grip/glint/draw frames + all 4 plates + 4 depth maps
-    const priorityAct1 = [18, 28, 34, 43];
+    // Priority anchors immediately after act1/f001: reach/grip/withdraw/draw frames + all 4 plates + 4 depth maps
+    const priorityAct1 = [20, 34, 48, 59];
     priorityAct1.forEach((idx) => queue.push({ kind: 'act1', idx, src: act1FrameUrl(idx) }));
     PLATES_META.forEach((p, idx) => {
       queue.push({ kind: 'plate', idx, src: p.src });
@@ -590,7 +592,8 @@
 
   const fallbackBg = stage.querySelector('[data-grana-fallback-bg]');
   const scrimEl = stage.querySelector('[data-grana-scrim]');
-  const handTagsEl = stage.querySelector('[data-grana-hand-tags]');
+  const svgBackEl = stage.querySelector('[data-grana-svg-back]');
+  const handTethersEl = stage.querySelector('[data-hand-tethers]');
   const fillEl = stage.querySelector('[data-grana-fill]');
   const needleEl = stage.querySelector('[data-grana-needle]');
   const trackEl = stage.querySelector('[data-grana-track]');
@@ -828,7 +831,7 @@
     const act1Cam = [-mouseX * 0.004, -mouseY * 0.003, 1.075];
     const act1Focal = getAct1Focal();
 
-    // ── ACT 1: 48-Frame Real Cel Hand-Grip Scroll Film (0.00 -> 0.20) ───────
+    // ── ACT 1: 60-Frame Full-HD Baroque Oil Grip Scroll Film (0.00 -> 0.20) ─
     if (P < 0.20) {
       const iA = Math.floor(f1);
       const iB = Math.min(ACT1_COUNT - 1, iA + 1);
@@ -1101,15 +1104,19 @@
       scrimEl.style.opacity = maxCopyOp.toFixed(3);
     }
 
-    // Act 1 desktop body-type hand callouts fade cleanly as the hand moves in to grip (0.04 -> 0.105)
-    if (handTagsEl) {
-      const tagOp = 1 - smoothstep(0.04, 0.105, P);
-      if (tagOp <= 0.002) {
-        handTagsEl.style.opacity = '0';
-        handTagsEl.style.visibility = 'hidden';
+    // Act 1 Golden Astrolabe SVG & bare mono hand labels (fades cleanly before 18° halftone into Act 2)
+    if (handTethersEl) {
+      const tetherOp = 1 - smoothstep(0.035, 0.105, P);
+      handTethersEl.style.opacity = tetherOp.toFixed(3);
+    }
+    if (svgBackEl) {
+      const svgOp = (1 - smoothstep(0.11, 0.20, P)) * 0.88;
+      if (svgOp <= 0.002) {
+        svgBackEl.style.opacity = '0';
+        svgBackEl.style.visibility = 'hidden';
       } else {
-        handTagsEl.style.visibility = 'visible';
-        handTagsEl.style.opacity = tagOp.toFixed(3);
+        svgBackEl.style.visibility = 'visible';
+        svgBackEl.style.opacity = svgOp.toFixed(3);
       }
     }
 
@@ -1156,6 +1163,17 @@
     }
   }
 
+  // Sync [data-grana-svg-back] viewBox strictly to WebGL Act 1 cover-fit box (camZ=1.075, focal=[0.50,0.48])
+  function syncAstrolabeTransform(camX, camY) {
+    if (!svgBackEl) return;
+    const scale = Math.max(vw / SVG_W, vh / SVG_H) * 1.075;
+    const drawW = SVG_W * scale;
+    const drawH = SVG_H * scale;
+    const dx = clamp(vw * 0.5 - ACT1_FOCAL_DESKTOP[0] * drawW, vw - drawW, 0) + camX * vw;
+    const dy = clamp(vh * 0.5 - ACT1_FOCAL_DESKTOP[1] * drawH, vh - drawH, 0) + camY * vh;
+    svgBackEl.style.transform = `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0) scale(${scale.toFixed(5)})`;
+  }
+
   // ── Main Frame Loop with True Idle rAF Stop (W1) & Offscreen Guard ────────
   function wakeLoop() {
     if (rafId || document.hidden) return;
@@ -1200,6 +1218,10 @@
     const P = clamp(smoothProgress, 0, 1);
     const scene = resolveHybridScene(P);
 
+    if (P < 0.21) {
+      syncAstrolabeTransform(-mouseX * 0.004, -mouseY * 0.003);
+    }
+
     if (!fallbackMode && renderer.ok && scene.imgA) {
       const rendered = renderer.render({
         ...scene,
@@ -1235,6 +1257,7 @@
       cachedTrackH = Math.max(1, trackEl.clientHeight - 18);
     }
     renderer.resize(vw, vh, dpr);
+    syncAstrolabeTransform(-mouseX * 0.004, -mouseY * 0.003);
     lastPanelP = -1;
     needsDraw = true;
     wakeLoop();

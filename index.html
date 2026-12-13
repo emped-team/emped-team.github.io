@@ -42,25 +42,51 @@
 
   <main>
     <!-- ══════════════════════════════════════════════════════════════════════
-         4-ACT HEROCRAFT HYBRID STAGE (48-Frame Cel Grip Film + 4 2.5D Depth Plates + 18° Halftone)
+         4-ACT HEROCRAFT HYBRID STAGE (60-Frame Full-HD 1920×1080 Baroque Oil Grip + Astrolabe + 4 Bandaged Cast 2.5D Plates)
          ══════════════════════════════════════════════════════════════════════ -->
     <section class="grana-journey" id="story" data-grana-journey aria-labelledby="grana-h1">
       <div class="grana-stage" data-grana-stage data-tone="sky">
         <!-- Instant Full-HD First Paint & Safe Scroll-Film/Plate Fallback -->
         <img class="grana-fallback-bg" id="grana-fallback-bg" data-grana-fallback-bg src="./assets/story/act1/f001.webp" alt="" width="1920" height="1080" fetchpriority="high" aria-hidden="true">
 
-        <!-- Layer 1: Hybrid WebGL Canvas (Act 1 FHD Cel Film + Acts 2-4B 2.5D Depth Parallax + 18° Halftone) -->
+        <!-- Layer 1: Hybrid WebGL Canvas (Act 1 FHD Baroque Oil Film + Acts 2-4B 2.5D Depth Parallax + 18° Halftone) -->
         <canvas class="grana-canvas" data-grana-canvas aria-hidden="true"></canvas>
+
+        <!-- Layer 2 (Act 1 Only): Delicate Golden Astrolabe SVG & Bare Mono Hand Labels -->
+        <svg class="grana-svg grana-svg--back" data-grana-svg-back viewBox="0 0 1600 900" width="1600" height="900" aria-hidden="true">
+          <g data-svg-act="1" class="grana-constellation grana-constellation--sky">
+            <g class="astrolabe-orbit" data-orbit="outer">
+              <circle class="astrolabe-ring astrolabe-ring--outer" cx="896" cy="396" r="326" stroke-dasharray="6 10"/>
+              <path class="astrolabe-arc" d="M 620 223 A 326 326 0 0 1 1164 213"/>
+              <path class="astrolabe-arc" d="M 1178 563 A 326 326 0 0 1 624 579"/>
+              <circle class="star-node" cx="896" cy="70" r="4"/>
+              <circle class="star-node" cx="1222" cy="396" r="3.5"/>
+              <circle class="star-node" cx="896" cy="722" r="3.5"/>
+              <circle class="star-node" cx="570" cy="396" r="3.5"/>
+            </g>
+            <g class="astrolabe-orbit" data-orbit="inner">
+              <circle class="astrolabe-ring astrolabe-ring--mid" cx="896" cy="396" r="234"/>
+              <circle class="astrolabe-ring astrolabe-ring--inner" cx="896" cy="396" r="146" stroke-dasharray="2 7"/>
+              <path class="star-diamond" d="M 1130 396 l 5 -5 l 5 5 l -5 5 z"/>
+              <path class="star-diamond" d="M 662 396 l 5 -5 l 5 5 l -5 5 z"/>
+            </g>
+            <line class="astrolabe-axis" x1="528" y1="396" x2="1264" y2="396"/>
+            <line class="astrolabe-axis" x1="896" y1="115" x2="896" y2="677"/>
+            <g class="hand-tethers" data-hand-tethers>
+              <line class="tether-line" x1="520" y1="242" x2="656" y2="408"/>
+              <line class="tether-line" x1="760" y1="628" x2="656" y2="408"/>
+              <line class="tether-line" x1="1162" y1="538" x2="656" y2="408"/>
+              <circle class="star-node" cx="656" cy="408" r="4.5"/>
+              <circle class="astrolabe-ring astrolabe-ring--mid" cx="656" cy="408" r="14"/>
+              <text class="tether-tag" x="468" y="156">01 SLENDER</text>
+              <text class="tether-tag" x="638" y="810">02 AVERAGE</text>
+              <text class="tether-tag" x="1220" y="422">03 HEAVY</text>
+            </g>
+          </g>
+        </svg>
 
         <!-- Localized Safe-Zone Readability Scrim (Act 1 lower-left only; never washes out gripping hand) -->
         <div class="grana-scrim" data-grana-scrim data-scrim-tone="sky" aria-hidden="true"></div>
-
-        <!-- Act 1 Desktop Architectural Body-Type Hand Callouts (fade cleanly as grip begins) -->
-        <div class="grana-hand-tags" data-grana-hand-tags aria-hidden="true">
-          <span class="grana-hand-tag grana-hand-tag--slender"><i class="grana-hand-tag__dot"></i>01 SLENDER · 날쌘</span>
-          <span class="grana-hand-tag grana-hand-tag--average"><i class="grana-hand-tag__dot"></i>02 AVERAGE · 보통</span>
-          <span class="grana-hand-tag grana-hand-tag--heavy"><i class="grana-hand-tag__dot"></i>03 HEAVY · 헤비</span>
-        </div>
 
         <!-- Grana Architectural Inset Perimeter Frame + 4-Point Stars (✦) -->
         <div class="grana-frame" aria-hidden="true">
@@ -119,9 +145,9 @@
 
         <!-- Editorial Typography Overlay (Left Safe Zone on Desktop; Compact Bottom Dock on Mobile; Stacked Bands in Reduced Motion) -->
         <div class="grana-copy-layer">
-          <!-- ACT 1 · THE WEAPON (Sky Colosseum Cel Grip Film) -->
+          <!-- ACT 1 · THE WEAPON (Deep-Cerulean Baroque Oil Grip Film) -->
           <article class="grana-act grana-act--sky is-active" data-act-panel="0">
-            <img class="grana-act__static-plate" src="./assets/story/act1/f034.webp" alt="천공 콜로세움 창공에서 무기를 움켜쥐며 햇빛이 번쩍이는 셀 필름 장면" width="1920" height="1080">
+            <img class="grana-act__static-plate" src="./assets/story/act1/f035.webp" alt="깊은 창공의 유화 속에서 무기를 단단히 움켜쥐는 오프닝 필름 장면" width="1920" height="1080">
             <div class="grana-act__in">
               <p class="grana-kicker mono">HEROCRAFT · ONE WEAPON, THREE WORLDS</p>
               <h1 id="grana-h1" class="grana-title">같은 무기.<br>세 가지 싸움.</h1>
