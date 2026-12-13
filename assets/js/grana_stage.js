@@ -1,17 +1,17 @@
-// BioForge × HeroCraft · v8 Hybrid Release Stage (Actual HeroCraft 3-Body Characters)
-// Act 1: 48-Frame Real Cel Hand-Grip Scroll Film (f001..f048, coarse-to-fine HTMLImageElement streaming)
-// Acts 2–4B: 4 Ultra-Sharp 1600×900 2.5D Depth-Map Plates + 18° Risograph Halftone Dot Dissolves
+// BioForge × HeroCraft · v9 Full-HD 1920×1080 Hybrid Release Stage (Actual HeroCraft 3-Body Characters)
+// Act 1: 44-Frame Full-HD Cel Hand-Grip Scroll Film (f001..f044) + Architectural Hand Callouts
+// Acts 2–4B: 4 Native 1920×1080 2.5D Depth-Map Plates (Bandaged Heavy) + 18° Risograph Halftone Dissolves
 // True idle rAF stop, memoized DOM updates, webglcontextlost DOM fallback, and offscreen GPU guard.
 (() => {
   'use strict';
 
   document.documentElement.classList.add('js');
 
-  const ACT1_COUNT = 48;
-  const ACT1_W = 1280;
-  const ACT1_H = 720;
-  const PLATE_W = 1600;
-  const PLATE_H = 900;
+  const ACT1_COUNT = 44;
+  const ACT1_W = 1920;
+  const ACT1_H = 1080;
+  const PLATE_W = 1920;
+  const PLATE_H = 1080;
 
   // Verified v2.4.2 6-weapon 3×2 lineup physics summaries
   const WEAPON_SPECS = [
@@ -145,13 +145,13 @@
     };
   }
 
-  // Act 1 Cel Hand-Grip Film (48 frames: f001..f048)
-  // 0.00..0.025 hold -> 0.12 grip + sunlit glint (f030) -> 0.21 slim hand lifts sword up-left (f048)
+  // Act 1 Full-HD Cel Hand-Grip Film (44 frames: f001..f044)
+  // 0.00..0.025 hold -> 0.14 grip + blade tip star-glint -> 0.21 hands withdraw & sword draws up (f044)
   const ACT1_REMAP = createRemap([
     [0.0, 0],
     [0.025, 0],
-    [0.12, 29],
-    [0.21, 47],
+    [0.14, 34],
+    [0.21, 43],
   ]);
 
   function act1FrameUrl(idx) {
@@ -201,8 +201,8 @@
     const queue = [];
     let cancelled = false;
 
-    // Priority anchors immediately after act1/f001: grip/glint/draw frames + all 4 plates + 4 depth maps
-    const priorityAct1 = [23, 29, 39, 47];
+    // Priority anchors immediately after act1/f001: reach/grip/glint/draw frames + all 4 plates + 4 depth maps
+    const priorityAct1 = [18, 28, 34, 43];
     priorityAct1.forEach((idx) => queue.push({ kind: 'act1', idx, src: act1FrameUrl(idx) }));
     PLATES_META.forEach((p, idx) => {
       queue.push({ kind: 'plate', idx, src: p.src });
@@ -355,8 +355,8 @@
         }
       }
 
-      // Ultra-subtle static archival paper grain (±0.005, zero idle rAF burn!)
-      float grain = (hash12(gl_FragCoord.xy) - 0.5) * 0.010;
+      // Ultra-subtle archival grain (±0.004, preserves razor-sharp 1080p cel linework)
+      float grain = (hash12(gl_FragCoord.xy) - 0.5) * 0.008;
       col = clamp(col + vec3(grain), 0.0, 1.0);
 
       gl_FragColor = vec4(col, 1.0);
@@ -590,6 +590,7 @@
 
   const fallbackBg = stage.querySelector('[data-grana-fallback-bg]');
   const scrimEl = stage.querySelector('[data-grana-scrim]');
+  const handTagsEl = stage.querySelector('[data-grana-hand-tags]');
   const fillEl = stage.querySelector('[data-grana-fill]');
   const needleEl = stage.querySelector('[data-grana-needle]');
   const trackEl = stage.querySelector('[data-grana-track]');
@@ -1100,6 +1101,18 @@
       scrimEl.style.opacity = maxCopyOp.toFixed(3);
     }
 
+    // Act 1 desktop body-type hand callouts fade cleanly as the hand moves in to grip (0.04 -> 0.105)
+    if (handTagsEl) {
+      const tagOp = 1 - smoothstep(0.04, 0.105, P);
+      if (tagOp <= 0.002) {
+        handTagsEl.style.opacity = '0';
+        handTagsEl.style.visibility = 'hidden';
+      } else {
+        handTagsEl.style.visibility = 'visible';
+        handTagsEl.style.opacity = tagOp.toFixed(3);
+      }
+    }
+
     // Bottom 6-Weapon Arsenal Strip glides up cleanly during Act 4B (0.87..0.94)
     if (weaponsBar) {
       const wOp = smoothstep(0.87, 0.935, P);
@@ -1208,8 +1221,8 @@
     updateEditorialPanels(P, metrics.rect);
     needsDraw = false;
 
-    // W1: True idle rAF stop once scroll, pointer, motion settle & first upload complete!
-    if (pMoving || mMoving || motionFactor > 0 || (!fallbackMode && !renderer.firstUploaded) || needsDraw) {
+    // W1 + Critic P2 #2: True idle rAF stop once scroll/pointer/motion settle (onAsset wakes loop on frame arrivals)
+    if (pMoving || mMoving || motionFactor > 0 || needsDraw) {
       rafId = requestAnimationFrame(tick);
     }
   }

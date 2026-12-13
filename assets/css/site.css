@@ -63,6 +63,11 @@
   --grana-star-light: rgba(20, 20, 22, 0.38);
   --grana-star-dark: rgba(214, 158, 78, 0.56);
   --grana-weapons-bg: rgba(12, 13, 16, 0.88);
+  --hand-slender: #7DD3FC;
+  --hand-average: #F5B749;
+  --hand-heavy: #E8DFC8;
+  --grana-hand-tag-bg: rgba(12, 16, 24, 0.56);
+  --grana-hand-tag-border: rgba(255, 255, 255, 0.16);
   /* Localized soft editorial scrims behind copy block only (Acts 2 & 3 extended downward for bottom mono combo legibility) */
   --grana-scrim-sky: radial-gradient(ellipse 52% 48% at 15% 88%, rgba(10, 28, 46, 0.74) 0%, rgba(10, 28, 46, 0.38) 54%, rgba(10, 28, 46, 0) 100%);
   --grana-scrim-light: radial-gradient(ellipse 48% 58% at 17% 52%, rgba(242, 245, 247, 0.90) 0%, rgba(242, 245, 247, 0.56) 56%, rgba(242, 245, 247, 0) 100%);
@@ -432,6 +437,47 @@ body.page-home #intelligence {
 .grana-scrim[data-scrim-tone="light"] { background: var(--grana-scrim-light); }
 .grana-scrim[data-scrim-tone="parchment"] { background: var(--grana-scrim-parchment); }
 .grana-scrim[data-scrim-tone="dark"] { background: var(--grana-scrim-dark); }
+
+/* Act 1 Minimalist Architectural Body-Type Hand Callouts (Desktop Only) */
+.grana-hand-tags {
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  pointer-events: none;
+  will-change: opacity;
+}
+.grana-hand-tag {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--grana-hand-tag-border);
+  background: var(--grana-hand-tag-bg);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  line-height: 1;
+  color: var(--grana-sky-ink);
+  white-space: nowrap;
+}
+.grana-hand-tag__dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: var(--r-pill);
+  flex-shrink: 0;
+}
+.grana-hand-tag--slender { left: 46%; top: 14%; }
+.grana-hand-tag--slender .grana-hand-tag__dot { background: var(--hand-slender); }
+.grana-hand-tag--average { left: 55%; top: 83%; }
+.grana-hand-tag--average .grana-hand-tag__dot { background: var(--hand-average); }
+.grana-hand-tag--heavy { right: 5%; top: 36.5%; }
+.grana-hand-tag--heavy .grana-hand-tag__dot { background: var(--hand-heavy); }
 
 /* Grana Architectural Inset Perimeter Frame + 4-Point Stars (✦) */
 .grana-frame {
@@ -1819,7 +1865,8 @@ kbd, .file {
   /* 4-Act Grana Mobile Portrait Layout (390x844 zero horizontal overflow) */
   .grana-journey { height: 480svh; }
   .grana-stage { min-height: 540px; }
-  .grana-frame { display: none; }
+  .grana-frame,
+  .grana-hand-tags { display: none; }
   .grana-rail {
     top: var(--nav-h);
     bottom: auto;
@@ -1997,6 +2044,7 @@ html:not(.js) .grana-stage {
 html:not(.js) .grana-fallback-bg,
 html:not(.js) .grana-canvas,
 html:not(.js) .grana-frame,
+html:not(.js) .grana-hand-tags,
 html:not(.js) .grana-scrim,
 html:not(.js) .grana-rail {
   display: none;
@@ -2064,6 +2112,7 @@ html:not(.js) .grana-weapons {
   .grana-fallback-bg,
   .grana-canvas,
   .grana-frame,
+  .grana-hand-tags,
   .grana-scrim,
   .grana-rail {
     display: none !important;

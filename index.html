@@ -46,14 +46,21 @@
          ══════════════════════════════════════════════════════════════════════ -->
     <section class="grana-journey" id="story" data-grana-journey aria-labelledby="grana-h1">
       <div class="grana-stage" data-grana-stage data-tone="sky">
-        <!-- Instant <45KB First Paint & Safe Scroll-Film/Plate Fallback -->
-        <img class="grana-fallback-bg" id="grana-fallback-bg" data-grana-fallback-bg src="./assets/story/act1/f001.webp" alt="" width="1280" height="720" fetchpriority="high" aria-hidden="true">
+        <!-- Instant Full-HD First Paint & Safe Scroll-Film/Plate Fallback -->
+        <img class="grana-fallback-bg" id="grana-fallback-bg" data-grana-fallback-bg src="./assets/story/act1/f001.webp" alt="" width="1920" height="1080" fetchpriority="high" aria-hidden="true">
 
-        <!-- Layer 1: Hybrid WebGL Canvas (Act 1 Cel Film + Acts 2-4B 2.5D Depth Parallax + 18° Halftone) -->
+        <!-- Layer 1: Hybrid WebGL Canvas (Act 1 FHD Cel Film + Acts 2-4B 2.5D Depth Parallax + 18° Halftone) -->
         <canvas class="grana-canvas" data-grana-canvas aria-hidden="true"></canvas>
 
         <!-- Localized Safe-Zone Readability Scrim (Act 1 lower-left only; never washes out gripping hand) -->
         <div class="grana-scrim" data-grana-scrim data-scrim-tone="sky" aria-hidden="true"></div>
+
+        <!-- Act 1 Desktop Architectural Body-Type Hand Callouts (fade cleanly as grip begins) -->
+        <div class="grana-hand-tags" data-grana-hand-tags aria-hidden="true">
+          <span class="grana-hand-tag grana-hand-tag--slender"><i class="grana-hand-tag__dot"></i>01 SLENDER · 날쌘</span>
+          <span class="grana-hand-tag grana-hand-tag--average"><i class="grana-hand-tag__dot"></i>02 AVERAGE · 보통</span>
+          <span class="grana-hand-tag grana-hand-tag--heavy"><i class="grana-hand-tag__dot"></i>03 HEAVY · 헤비</span>
+        </div>
 
         <!-- Grana Architectural Inset Perimeter Frame + 4-Point Stars (✦) -->
         <div class="grana-frame" aria-hidden="true">
@@ -114,7 +121,7 @@
         <div class="grana-copy-layer">
           <!-- ACT 1 · THE WEAPON (Sky Colosseum Cel Grip Film) -->
           <article class="grana-act grana-act--sky is-active" data-act-panel="0">
-            <img class="grana-act__static-plate" src="./assets/story/act1/f030.webp" alt="천공 콜로세움 창공에서 무기를 움켜쥐며 햇빛이 번쩍이는 셀 필름 장면" width="1280" height="720">
+            <img class="grana-act__static-plate" src="./assets/story/act1/f034.webp" alt="천공 콜로세움 창공에서 무기를 움켜쥐며 햇빛이 번쩍이는 셀 필름 장면" width="1920" height="1080">
             <div class="grana-act__in">
               <p class="grana-kicker mono">HEROCRAFT · ONE WEAPON, THREE WORLDS</p>
               <h1 id="grana-h1" class="grana-title">같은 무기.<br>세 가지 싸움.</h1>
@@ -131,7 +138,7 @@
 
           <!-- ACT 2 · SLENDER (Sky Colosseum Morning · Jump Cancel) -->
           <article class="grana-act grana-act--slender" data-act-panel="1">
-            <img class="grana-act__static-plate" src="./assets/story/hc_act2_slender.webp" alt="HeroCraft 슬렌더 체형이 점프 캔슬 잔상을 남기며 공중 추가타를 넣는 장면" width="1600" height="900" loading="lazy">
+            <img class="grana-act__static-plate" src="./assets/story/hc_act2_slender.webp" alt="HeroCraft 슬렌더 체형이 점프 캔슬 잔상을 남기며 공중 추가타를 넣는 장면" width="1920" height="1080" loading="lazy">
             <div class="grana-act__in">
               <p class="grana-kicker mono">01 / SLENDER · 점프 캔슬</p>
               <h2 class="grana-title">띄우고, 곧장<br>하늘로 뛴다.</h2>
@@ -142,7 +149,7 @@
 
           <!-- ACT 3 · AVERAGE (Sky Colosseum Golden Hour · Diagonal Bound & Dash Cancel) -->
           <article class="grana-act grana-act--average" data-act-panel="2">
-            <img class="grana-act__static-plate" src="./assets/story/hc_act3_average.webp" alt="HeroCraft 보통 체형이 상대를 바닥에 꽂아 사선 바운드시킨 뒤 대시 캔슬로 파고드는 장면" width="1600" height="900" loading="lazy">
+            <img class="grana-act__static-plate" src="./assets/story/hc_act3_average.webp" alt="HeroCraft 보통 체형이 상대를 바닥에 꽂아 사선 바운드시킨 뒤 대시 캔슬로 파고드는 장면" width="1920" height="1080" loading="lazy">
             <div class="grana-act__in">
               <p class="grana-kicker mono">02 / AVERAGE · 바운드 &amp; 대시 캔슬</p>
               <h2 class="grana-title">바닥에 꽂고,<br>대시로 파고든다.</h2>
@@ -153,7 +160,7 @@
 
           <!-- ACT 4 · HEAVY (Sky Colosseum Twilight · Knockback + Leaping OTG Slam) -->
           <article class="grana-act grana-act--heavy" data-act-panel="3">
-            <img class="grana-act__static-plate" src="./assets/story/hc_act4b_heavy_otg.webp" alt="HeroCraft 헤비 체형이 쓰러진 상대 옆 대지를 양손으로 내려찍는 OTG 장면" width="1600" height="900" loading="lazy">
+            <img class="grana-act__static-plate" src="./assets/story/hc_act4b_heavy_otg.webp" alt="HeroCraft 헤비 체형이 쓰러진 상대 옆 대지를 양손으로 내려찍는 OTG 장면" width="1920" height="1080" loading="lazy">
             <div class="grana-act__in">
               <p class="grana-kicker mono">03 / HEAVY · 괴력 땅찍기 OTG</p>
               <h2 class="grana-title">쓰러진 적 위를,<br>괴력으로 찍어내린다.</h2>
