@@ -345,9 +345,21 @@
     const clips = [...document.querySelectorAll('.clip')];
     const titleEl = document.querySelector('[data-player-title]');
     const metaEl = document.querySelector('[data-player-meta]');
+    player.addEventListener('play', () => {
+      document.querySelectorAll('video').forEach((other) => { if (other !== player) other.pause(); });
+    });
+    if ('IntersectionObserver' in window) {
+      const playerOffscreen = new IntersectionObserver((entries) => {
+        for (const en of entries) {
+          if (!en.isIntersecting && !en.target.paused) en.target.pause();
+        }
+      }, { threshold: 0.15 });
+      playerOffscreen.observe(player);
+    }
     clips.forEach((clip) => {
       clip.addEventListener('click', () => {
         clips.forEach((c) => c.setAttribute('aria-pressed', String(c === clip)));
+        player.muted = false;
         player.poster = clip.dataset.poster;
         player.src = clip.dataset.src;
         if (titleEl) titleEl.textContent = clip.dataset.title || '';
@@ -357,116 +369,70 @@
     });
   }
 
-  // ── 4. Act 4 Intelligence 5-Skill Spotlight Switcher ────────────────────
+  // ── 4. Act 4 Intelligence 3-Pipeline Spotlight Switcher ─────────────────
   const SKILLS = [
     {
       id: 'xray',
       no: 'Skill 01',
       name: 'Combat X-Ray',
-      tag: '전투 판정 투시경 · 99기술 0원 자동 스윕',
-      mediaType: 'video',
-      video: './assets/media/pilot_01_combat_xray_30s.mp4',
-      poster: './assets/media/pilot_01_combat_xray_30s.jpg',
-      controls: true,
-      metaTitle: '9:16 쇼츠 · 25.9초 · 소리 있음',
-      metaSub: '1080×1920 · 30FPS',
+      tag: '6무기 3D 뼈대↔히트박스 투시경 · 허공 판정 차단',
+      video: './assets/media/skill_01_combat_xray.mp4',
+      poster: './assets/media/skill_01_combat_xray.jpg',
+      metaTitle: '16:9 실시간 3D X-Ray · 14.2초 · 소리 있음',
+      metaSub: '1280×720 · 30FPS · 6무기 뼈대↔히트박스',
       plates: {
-        before: ['2.24 m', '허공에서 난 판정'],
-        how: ['99 기술', '화면 없이 자동 스윕'],
-        after: ['99/99', '허공 판정 0.30m 이하'],
+        before: ['2.24 m', '허공에서 빗맞던 유령 판정'],
+        how: ['337 기술', '6무기 헤드리스 0원 자동 스윕'],
+        after: ['<= 0.30 m', '허공 0 HIT · 3D Y축 실교차'],
       },
       copy: {
-        before: '발이 닿지도 않았는데 상대가 맞는 “유령 타격”. 60프레임으로 지나가면 눈으로는 안 보이지만, 실측해 보니 판정이 실제 타격점에서 2.24m 떨어진 허공에 있었습니다.',
-        how: '게임을 화면 없이 돌려 99개 기술을 전부 자동으로 휘둘러 봅니다. 실제 관절 위치와 판정 위치의 거리를 재고, 0.30m를 넘는 기술만 직각 X-Ray 이미지로 투시합니다. 1단계는 AI 비용 0원으로 돕니다.',
-        after: '99/99 전 기술이 허공 판정 0.30m 이하로 정렬됐고, v2.0.0 납품에서도 캡처 198장에 오류 0건. 3D XYZ 치트 차단기 자체 검증 34/34 PASS를 통과했습니다.',
+        before: '발이나 칼끝이 닿지도 않았는데 상대가 맞거나, 높이 2.75m 원기둥 판정 때문에 머리 위 허공에 뜬 적까지 지상 타격에 맞던 “유령 판정”. 60프레임 실전에서는 눈으로 놓치지만, 실측하니 판정이 실제 타격점에서 2.24m 떨어져 있었습니다.',
+        how: '게임을 화면 없이 돌려 6무기 337개 기술을 전부 자동으로 휘둘러 봅니다. 프레임마다 실제 관절·칼끝 3D 좌표와 판정 캡슐의 거리 및 Y축 높이 겹침(0.16m 이상)을 재고, 0.30m를 넘으면 직각 3D X-Ray로 자동 투시합니다. 1단계 스윕은 AI 비용 0원입니다.',
+        after: '6무기 3체형 전 기술이 허공 오차 0.30m 이하로 정렬됐고 상공 1.65·2.20m 허공 펀치는 0 HIT를 달성했습니다. 3D XYZ 치트 차단기 자체 검증 34/34 PASS와 v2.4.1·v2.4.2 재발방지 3중 락을 통과했습니다.',
       },
-      evidence: '측정 근거 · v2.0.0 납품 기록, 차단기 self-test 34/34',
-    },
-    {
-      id: 'vram',
-      no: 'Skill 02',
-      name: 'VRAM Diet',
-      tag: '3D 에셋·GPU 메모리 다이어트',
-      mediaType: 'vram_svg',
-      metaTitle: '실측 도식 · BC7/BC5 + Vulkan',
-      metaSub: 'VRAM 1,184 → 493 MB (−58.5%)',
-      plates: {
-        before: ['1,184 MB', '그림 79장이 차지한 그래픽 메모리'],
-        how: ['BC7 · BC5', 'GPU 전용 압축 + Vulkan'],
-        after: ['493 MB', '그래픽 메모리 −58.5%'],
-      },
-      copy: {
-        before: '내장 그래픽 노트북(Intel Arc 140V)에서 게임이 켜지자마자 0x887a0005 오류로 꺼졌습니다. 압축 안 된 4K 그림 79장이 그래픽 메모리 1,184MB를 차지해 첫 캐릭터 등장마다 2.18초씩 멈췄습니다.',
-        how: '디스크 파일 크기가 아니라 그래픽 메모리에 올라가는 실제 크기를 잽니다. 큰 텍스처만 골라 GPU 전용 압축(BC7/BC5)으로 바꾸고, 드라이버가 2초 안에 응답하도록 Vulkan으로 전환했습니다.',
-        after: '그래픽 메모리 1,184 → 493MB(−58.5%), 크래시 제거. 같은 원칙을 빌드에 적용해 게임 팩은 1,020.63 → 229.01MB(−77.56%)로 줄였습니다.',
-      },
-      evidence: '측정 근거 · BioForge Wiki Case #03, v1.6.1 납품 기록',
-    },
-    {
-      id: 'kinematics',
-      no: 'Skill 03',
-      name: 'Combat Kinematics',
-      tag: '3D 뼈대 역학 · 허공 주먹질 차단기',
-      mediaType: 'video',
-      video: './assets/media/v150_kinematics_3s.mp4',
-      poster: './assets/media/v150_kinematics_3s.jpg',
-      controls: false,
-      metaTitle: '실플레이 9:16 크롭 · 3.0초',
-      metaSub: 'Law 5 3D Y축 실교차 판정',
-      plates: {
-        before: ['2.75 m', '원기둥으로 계산하던 판정 높이'],
-        how: ['Law 5', '높이 구간이 겹쳐야 명중'],
-        after: ['0 HIT', '상공 1.65 · 2.20m 헛스윙'],
-      },
-      copy: {
-        before: '판정을 높이 2.75m짜리 원기둥으로 계산하던 때에는, 땅에서 뻗은 주먹이 머리 위 허공에 떠 있는 상대를 때렸습니다.',
-        how: '애니메이션 뼈대를 프레임마다 계산해 관절 각도와 속도로 “어느 손발이, 몇 번째 프레임에, 어느 높이에서” 닿는지 구합니다. 상대 몸통 구간과 0.16m 이상 실제로 겹칠 때만 맞습니다.',
-        after: 'v1.6.2·v2.0.1 실측에서 상공 1.65m와 2.20m에 띄운 상대에게 지상 펀치는 0 HIT. 바운드 정점도 가슴 높이(약 1.05~1.11m)로 맞췄습니다.',
-      },
-      evidence: '측정 근거 · v1.6.2·v2.0.1 실측, 뼈대 검사 66/66',
+      evidence: '측정 근거 · v2.4.1·v2.4.2 6무기 337기술 X-Ray, 치트 차단기 self-test 34/34',
     },
     {
       id: 'netcode',
-      no: 'Skill 04',
+      no: 'Skill 02',
       name: 'Netcode X-Ray',
-      tag: '멀티플레이 넷코드 투시경 · 서울 전용 서버 검증기',
-      mediaType: 'netcode_svg',
-      metaTitle: '실측 도식 · 3-프로세스 지연 흔들림',
-      metaSub: 'AWS 서울 RTT 8.85ms · 서버 팩 −90.6%',
+      tag: '3-프로세스 서울 전용 서버 롤백 · 지연 패리티 투시경',
+      video: './assets/media/skill_02_netcode_xray.mp4',
+      poster: './assets/media/skill_02_netcode_xray.jpg',
+      metaTitle: '16:9 2인 실전 분할화면 · 15.0초 · 소리 있음',
+      metaSub: '1280×720 · 30FPS · 0·80·140ms 실시간 롤백',
       plates: {
-        before: ['20건', '코드 감사로 찾은 동기화 원인'],
-        how: ['0·80·140 ms', '3-프로세스 지연 흔들림'],
-        after: ['0.00%', '상태 불일치 · 리깅 재조립 0'],
+        before: ['20건', '동기화 감사로 적출한 불일치 원인'],
+        how: ['0·80·140 ms', '전용 서버 + 2클라 실시간 주입'],
+        after: ['0.000%', '366틱 상태 불일치 0 · 18상태 롤백'],
       },
       copy: {
-        before: '“내 화면에선 맞았는데 상대 화면에선 빗나갔다.” 동기화 코드를 끝까지 읽어 원인 20건(긴급 2 · 중요 6 · 보통 12)을 찾았습니다. 게스트는 매치 시작 신호를 두 번 받아 캐릭터를 다시 조립하고 있었습니다.',
-        how: '서울 전용 서버(Dedicated Worker)와 2인 클라이언트를 0 · 80 · 140ms 지연 흔들림에 통과시켜 같은 시각의 위치 오차, 상태 불일치, 타격 불일치, 헤드리스 뼈대 동일성을 자동 측정합니다.',
-        after: '0 · 80 · 140ms 3단계 전부 PASS(상태 불일치 0.000%, 140ms p95 0.252m, 타격 100% 일치). 서버 팩 217 → 20.5MB(−90.6%)로 AWS 서울 실측 RTT 8.85ms 운영 중입니다.',
+        before: '“내 화면에선 맞았는데 상대 화면에선 빗나갔다.” 멀티 동기화 코드를 끝까지 감사해 원인 20건(긴급 2 · 중요 6 · 보통 12)을 적출했습니다. 게스트 리깅 재조립, 기상 무적 고착, 대시 캔슬 누락이 싱글과 다른 손맛을 만들고 있었습니다.',
+        how: '실제 서울 전용 서버(SEUL) 워커와 2인 클라이언트를 0 · 80 · 140ms 지연 흔들림에 통과시키며 같은 서버 틱의 위치 오차, 18종 숨은 전투 상태 되감기, 타격·VFX·기상 판정 일치율을 자동 계측합니다.',
+        after: '3-프로세스 0·80·140ms 전 구간 PASS — 366 공유 틱 상태 불일치 0.000%, 평균 위치 오차 0.041~0.083m, 타격·바운드 100% 일치. 서버 팩도 217→20.5MB(−90.6%)로 줄여 AWS 서울 RTT 8.85ms로 운영 중입니다.',
       },
-      evidence: '측정 근거 · Dedicated 3-프로세스 X-Ray, AWS 서울 실측 8.85ms',
+      evidence: '측정 근거 · Dedicated 3-프로세스 실측(366틱), proto 231, AWS 서울 RTT 8.85ms',
     },
     {
-      id: 'choreo',
-      no: 'Skill 05',
-      name: 'Motion Choreography',
-      tag: '3D Motion Matching 콤보 큐레이터 · 피격 인과 매핑',
-      mediaType: 'video',
-      video: './assets/media/v140_jungwon_92motions_3s.mp4',
-      poster: './assets/media/v140_jungwon_92motions_3s.jpg',
-      controls: false,
-      metaTitle: '실플레이 9:16 크롭 · 3.0초',
-      metaSub: '189클립 뼈대 실측 · 41종 피격 인과',
+      id: 'intake',
+      no: 'Skill 03',
+      name: 'Motion & Weapon Intake Gate',
+      tag: '6무기 자동 검수 게이트 · 칼날 정렬 · 41종 피격 인과 매핑',
+      video: './assets/media/skill_03_motion_intake_gate.mp4',
+      poster: './assets/media/skill_03_motion_intake_gate.jpg',
+      metaTitle: '16:9 자동 검수 파이프라인 · 15.1초 · 소리 있음',
+      metaSub: '1280×720 · 30FPS · 3×3 바둑판 · 41종 인과',
       plates: {
-        before: ['17 → 5', '피격 17종이 클립 5개로'],
-        how: ['189 클립', '뼈대를 직접 잰 시그니처'],
-        after: ['41종 적용', '자체 검증 47/47 · 인과 11/11'],
+        before: ['17 → 5', '뭉개진 피격 · 칼날 축 틀어짐'],
+        how: ['3×3 · 41종', '뼈대 시그니처 + 자동 칼날 보정'],
+        after: ['45/45 PASS', '6무기 콤보 게이트 · 인과 11/11'],
       },
       copy: {
-        before: '모션을 파일 이름으로 고르면 발차기 클립이 손 판정에 묶이고(19건), 배를 맞았는데 상체가 뒤로 0.54m 젖혀집니다. 피격 종류 17가지가 클립 5개로 뭉개져 있었습니다.',
-        how: '189개 클립의 뼈대를 직접 재서 타격 부위, 3D 속도, 높이 변화를 시그니처로 만듭니다. 공격마다 실제 타격 높이와 좌우 방향, 수직 충격을 계산해 41종 피격 클립과 1:1로 연결합니다.',
-        after: '큐레이터 자체 검증 47/47, 6바디 뼈대 인과 테스트 11/11 PASS. v2.1.0 본게임과 서울 전용 서버에 반영했고, HeroCraft Studio에서 3D 샌드백으로 바로 편집할 수 있습니다.',
+        before: '새 무기 모션을 파일 이름만 보고 연결하면 발차기가 손 판정에 묶이고(19건), 칼날 방향이 틀어지거나, 17가지 피격이 클립 5개로 뭉개져 타격 방향과 다른 방향으로 꺾입니다.',
+        how: '아티스트 GLB 모션이 들어오면 뼈대 궤적과 무기 칼날 축을 자동 계측·보정하고, 뻘모션을 차단한 뒤 6무기 45콤보를 3×3 사운드 바둑판으로 자동 촬영합니다. 공격 타격 높이와 충격 벡터는 41종 피격 클립과 1:1로 매핑됩니다.',
+        after: '6무기 45/45 콤보 게이트 전수 통과, 큐레이터 자체 검증 47/47, 6바디 뼈대 인과 테스트 11/11 PASS. HeroCraft Studio에서 공격·피격 짝맞춤과 3D 히트박스를 실시간 편집해 본게임에 즉시 반영합니다.',
       },
-      evidence: '측정 근거 · v2.1.0 본게임·서버 적용, 인과 11/11 · 큐레이터 47/47',
+      evidence: '측정 근거 · v2.4.0·v2.4.2 6무기 45/45 게이트, 인과 11/11, 큐레이터 47/47',
     },
   ];
 
@@ -477,8 +443,6 @@
     const shortBox = spot.querySelector('.short');
     const videoEl = spot.querySelector('.short__video');
     const playBtn = spot.querySelector('.short__play');
-    const svgVram = spot.querySelector('[data-svg="vram"]');
-    const svgNet = spot.querySelector('[data-svg="netcode"]');
     const metaTitle = spot.querySelector('[data-spot-meta-title]');
     const metaSub = spot.querySelector('[data-spot-meta-sub]');
     const elNo = spot.querySelector('[data-spot-no]');
@@ -491,8 +455,6 @@
     const plateBefore = spot.querySelector('.plate[data-for="before"]');
     const plateHow = spot.querySelector('.plate[data-for="how"]');
     const plateAfter = spot.querySelector('.plate[data-for="after"]');
-
-    let curSkill = 0;
 
     function setTab(tabKey, focus) {
       spot.dataset.tab = tabKey;
@@ -507,7 +469,6 @@
     }
 
     function setSkill(idx) {
-      curSkill = idx;
       const sk = SKILLS[idx];
       if (!sk) return;
 
@@ -532,35 +493,20 @@
       setPlate(plateHow, sk.plates.how);
       setPlate(plateAfter, sk.plates.after);
 
-      // Media switch: video vs SVG schematic
       if (videoEl) {
         try { videoEl.pause(); } catch (_) {}
-      }
-      shortBox.classList.remove('is-playing', 'is-error');
-
-      if (sk.mediaType === 'video') {
-        if (svgVram) svgVram.setAttribute('hidden', '');
-        if (svgNet) svgNet.setAttribute('hidden', '');
-        if (videoEl) {
-          videoEl.hidden = false;
-          videoEl.controls = false;
-          videoEl.muted = !sk.controls;
-          videoEl.loop = !sk.controls;
+        videoEl.controls = false;
+        videoEl.muted = false;
+        videoEl.loop = false;
+        if (videoEl.getAttribute('src') !== sk.video) {
           videoEl.poster = sk.poster;
           videoEl.src = sk.video;
         }
-        if (playBtn) {
-          playBtn.hidden = false;
-          playBtn.setAttribute('aria-label', `${sk.name} 시연 영상 재생`);
-        }
-        if (sk.controls) shortBox.setAttribute('data-controls', '');
-        else shortBox.removeAttribute('data-controls');
-      } else {
-        if (videoEl) { videoEl.hidden = true; videoEl.removeAttribute('src'); }
-        if (playBtn) playBtn.hidden = true;
-        shortBox.removeAttribute('data-controls');
-        if (svgVram) svgVram.toggleAttribute('hidden', sk.mediaType !== 'vram_svg');
-        if (svgNet) svgNet.toggleAttribute('hidden', sk.mediaType !== 'netcode_svg');
+      }
+      shortBox.classList.remove('is-playing', 'is-error');
+      shortBox.setAttribute('data-controls', '');
+      if (playBtn) {
+        playBtn.setAttribute('aria-label', `${sk.name} 시연 영상 재생`);
       }
 
       setTab('before', false);
@@ -580,8 +526,14 @@
 
     if (playBtn && videoEl) {
       playBtn.addEventListener('click', () => {
-        if (videoEl.paused) videoEl.play().catch(() => shortBox.classList.add('is-error'));
-        else videoEl.pause();
+        videoEl.muted = false;
+        if (videoEl.paused) {
+          videoEl.play().catch((err) => {
+            if (!err || err.name !== 'AbortError') shortBox.classList.add('is-error');
+          });
+        } else {
+          videoEl.pause();
+        }
       });
       videoEl.addEventListener('play', () => {
         document.querySelectorAll('video').forEach((other) => { if (other !== videoEl) other.pause(); });
@@ -590,6 +542,14 @@
       });
       videoEl.addEventListener('pause', () => shortBox.classList.remove('is-playing'));
       videoEl.addEventListener('error', () => { if (videoEl.getAttribute('src')) shortBox.classList.add('is-error'); });
+      if ('IntersectionObserver' in window) {
+        const offscreen = new IntersectionObserver((entries) => {
+          for (const en of entries) {
+            if (!en.isIntersecting && !en.target.paused) en.target.pause();
+          }
+        }, { threshold: 0.15 });
+        offscreen.observe(videoEl);
+      }
     }
 
     setSkill(0);

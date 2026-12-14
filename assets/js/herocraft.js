@@ -140,9 +140,18 @@
     const clips = [...document.querySelectorAll('.clip')];
     const titleEl = document.querySelector('[data-player-title]');
     const metaEl = document.querySelector('[data-player-meta]');
+    if ('IntersectionObserver' in window) {
+      const playerOffscreen = new IntersectionObserver((entries) => {
+        for (const en of entries) {
+          if (!en.isIntersecting && !en.target.paused) en.target.pause();
+        }
+      }, { threshold: 0.15 });
+      playerOffscreen.observe(player);
+    }
     clips.forEach((clip) => {
       clip.addEventListener('click', () => {
         clips.forEach((c) => c.setAttribute('aria-pressed', String(c === clip)));
+        player.muted = false;
         player.poster = clip.dataset.poster;
         player.src = clip.dataset.src;
         if (titleEl) titleEl.textContent = clip.dataset.title || '';

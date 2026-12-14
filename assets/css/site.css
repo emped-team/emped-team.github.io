@@ -1487,7 +1487,7 @@ kbd, .file {
   white-space: nowrap;
 }
 
-/* ── ACT 4: DARK OBSIDIAN · INTELLIGENCE SPOTLIGHT (5 SKILLS) ────────────── */
+/* ── ACT 4: DARK OBSIDIAN · INTELLIGENCE SPOTLIGHT (3 PIPELINES) ─────────── */
 .ledger {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1505,8 +1505,8 @@ kbd, .file {
 
 .spotlight {
   display: grid;
-  grid-template-columns: minmax(0, 290px) minmax(0, 1fr);
-  gap: clamp(24px, 4vw, 48px);
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: clamp(24px, 3.6vw, 44px);
   align-items: start;
   padding: clamp(20px, 3vw, 32px);
   border: 1px solid var(--hairline);
@@ -1524,6 +1524,7 @@ kbd, .file {
   align-items: center;
   gap: 8px;
   min-height: 44px;
+  max-width: 100%;
   padding: 0 14px;
   border: 1px solid var(--hairline);
   border-radius: var(--r-in);
@@ -1546,11 +1547,11 @@ kbd, .file {
 .spotlight__name { font-size: clamp(24px, 2.8vw, 32px); letter-spacing: -0.025em; }
 .spotlight__tag { font-size: 15px; color: var(--ink-3); }
 
-/* 9:16 Stage + Plates + Schematics (shared between / spotlight & /intelligence/ archive) */
-.short { display: grid; gap: 8px; align-content: start; }
+/* 16:9 Cinema Stage + Plates (shared between / spotlight & /intelligence/ archive) */
+.short { display: grid; gap: 10px; align-content: start; min-width: 0; }
 .short__stage {
   position: relative;
-  aspect-ratio: 9 / 16;
+  aspect-ratio: 16 / 9;
   border-radius: var(--r-in);
   background: var(--obsidian);
   overflow: hidden;
@@ -1563,7 +1564,7 @@ kbd, .file {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: saturate(0.75) brightness(0.7);
+  filter: saturate(0.88) brightness(0.82);
   transition: filter 220ms var(--ease);
 }
 .short.is-playing .short__video { filter: none; }
@@ -1602,12 +1603,12 @@ kbd, .file {
   position: absolute;
   inset: auto 0 0;
   gap: 2px;
-  padding: 28px 12px 12px;
-  background: linear-gradient(to top, var(--obsidian) 32%, transparent);
+  padding: 20px 14px 12px;
+  background: linear-gradient(to top, var(--obsidian) 18%, var(--scrim) 58%, transparent);
   pointer-events: none;
 }
 .plate b {
-  font: 600 clamp(19px, 3vw, 25px)/1.15 var(--font-mono);
+  font: 600 clamp(18px, 2.2vw, 24px)/1.15 var(--font-mono);
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.02em;
   color: var(--ivory);
@@ -1650,44 +1651,6 @@ kbd, .file {
 .js .panel h4 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .evidence { padding-top: 12px; border-top: 1px solid var(--hairline); font-size: 12.5px; line-height: 1.55; color: var(--ink-3); }
 
-/* SVG Schematics (VRAM Diet & Netcode X-Ray) */
-.sch {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  fill: none;
-  stroke: var(--ink-3);
-  stroke-width: 1;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.sch [class^="sch__"], .sch .pk, .sch .tile {
-  transform-box: fill-box;
-  transition: transform 320ms var(--ease), stroke 220ms var(--ease), opacity 220ms var(--ease);
-}
-.sch .tile { stroke: var(--ink-2); stroke-dasharray: 2 2; }
-.sch__tiles { transform-origin: 0 100%; }
-.sch__bar-fill { fill: var(--ink-2); stroke: none; transform-origin: 0 100%; }
-.sch__scan { stroke: var(--amber); animation: sch-scan 3.2s linear infinite; }
-[data-tab="how"] .tile, [data-tab="after"] .tile { stroke: var(--amber); stroke-dasharray: none; }
-[data-tab="after"] .sch__tiles { transform: scale(0.645); }
-[data-tab="after"] .sch__bar-fill { fill: var(--amber); transform: scaleY(0.416); }
-[data-tab="after"] .sch__scan { opacity: 0; }
-.sch__host { color: var(--ivory); }
-.sch__guest { color: var(--amber); animation: sch-desync 1.5s steps(6) infinite alternate; }
-.sch__gate { stroke: var(--amber); stroke-dasharray: 3 3; opacity: 0; }
-.sch .pk { fill: var(--amber); stroke: none; animation: sch-packet 1.4s linear infinite; opacity: 0.25; }
-.sch .pk--80 { animation-duration: 1.9s; }
-.sch .pk--140 { animation-duration: 2.5s; }
-[data-tab="how"] .sch__guest { animation-duration: 2.6s; animation-timing-function: var(--ease); }
-[data-tab="how"] .pk { opacity: 1; }
-[data-tab="after"] .sch__guest { animation: none; transform: translateX(1.5px); }
-[data-tab="after"] .sch__gate { opacity: 1; }
-@keyframes sch-scan { from { transform: translateY(0); } to { transform: translateY(72px); } }
-@keyframes sch-desync { from { transform: translateX(-9px); } to { transform: translateX(12px); } }
-@keyframes sch-packet { from { transform: translateX(0); } to { transform: translateX(70px); } }
-
 /* Outlinks bar */
 .outlinks {
   display: grid;
@@ -1716,14 +1679,15 @@ kbd, .file {
 .page-head h1 { max-width: 22em; margin-top: 10px; }
 .page-head__lead { max-width: 62ch; margin-top: 14px; font-size: 16.5px; }
 
-.exhibits { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.exhibits { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
 .exhibit {
   display: grid;
-  grid-template-columns: minmax(0, 210px) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
   grid-template-areas: "frame head" "frame body";
   grid-template-rows: auto 1fr;
-  gap: 16px 20px;
-  padding: 20px;
+  gap: 18px clamp(20px, 3.2vw, 36px);
+  align-items: start;
+  padding: clamp(18px, 2.6vw, 28px);
   border: 1px solid var(--hairline);
   border-radius: var(--r-out);
   background: var(--charcoal);
@@ -1861,17 +1825,27 @@ kbd, .file {
   .cast-hud { grid-template-columns: minmax(0, 1fr) auto; }
   .cast-specs { grid-column: 1 / -1; order: 3; }
   .play-grid, .hc-hero, .controls, .studio { grid-template-columns: minmax(0, 1fr); }
-  .exhibits, .bodies { grid-template-columns: minmax(0, 1fr); }
+  .bodies { grid-template-columns: minmax(0, 1fr); }
   .studio__shot { order: 2; }
-  .spotlight { grid-template-columns: minmax(0, 240px) minmax(0, 1fr); }
+}
+
+@media (max-width: 960px) {
+  .spotlight { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 900px) {
+  .exhibit {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "head" "frame" "body";
+    grid-template-rows: auto auto auto;
+    gap: 16px;
+  }
 }
 
 @media (max-width: 860px) {
   .brand-ver { display: none; }
   .portal-links a { padding-inline: 8px; font-size: 11.5px; }
   .arch-strip { grid-template-columns: minmax(0, 1fr); gap: 18px; }
-  .spotlight { grid-template-columns: minmax(0, 1fr); }
-  .spotlight .short { max-width: 280px; margin-inline: auto; width: 100%; }
 }
 
 @media (max-width: 760px) {
@@ -2039,13 +2013,22 @@ kbd, .file {
 
 @media (max-width: 600px) {
   .exhibit {
-    grid-template-columns: minmax(0, 128px) minmax(0, 1fr);
-    grid-template-areas: "frame head" "body body";
-    grid-template-rows: auto auto;
     padding: 16px;
     gap: 14px;
   }
+  .spotlight {
+    padding: 16px;
+    gap: 18px;
+  }
   .page-head__row { flex-direction: column; align-items: stretch; }
+}
+
+@media (max-width: 420px) {
+  .skill-pill { white-space: normal; padding: 8px 12px; }
+  .tab { padding: 8px 8px; }
+  .tab__v { font-size: 12.5px; }
+  .build-box { padding: 18px 16px; }
+  .build__actions .btn { white-space: normal; text-align: center; padding: 10px 14px; font-size: 13.5px; }
 }
 
 /* ── No-JS & Reduced Motion Clean Stacked Editorial Fallback ─────────────── */

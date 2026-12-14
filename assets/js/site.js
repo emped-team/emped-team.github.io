@@ -28,7 +28,7 @@
     if (tabs.length) select(tabs[0]);
   }
 
-  // 9:16 frames: tap to play, one at a time, paused when scrolled away.
+  // 16:9 pipeline demos: tap to play with sound, one at a time, paused when scrolled away.
   const offscreen = 'IntersectionObserver' in window
     ? new IntersectionObserver((entries) => {
         for (const en of entries) if (!en.isIntersecting) en.target.pause();
@@ -39,8 +39,14 @@
     const video = short.querySelector('video');
     const button = short.querySelector('.short__play');
     button.addEventListener('click', () => {
-      if (video.paused) video.play().catch(() => short.classList.add('is-error'));
-      else video.pause();
+      video.muted = false;
+      if (video.paused) {
+        video.play().catch((err) => {
+          if (!err || err.name !== 'AbortError') short.classList.add('is-error');
+        });
+      } else {
+        video.pause();
+      }
     });
     video.addEventListener('play', () => {
       for (const other of document.querySelectorAll('video')) if (other !== video) other.pause();

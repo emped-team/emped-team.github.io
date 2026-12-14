@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>BioForge Intelligence · 독자 AI 검증 스킬 5종</title>
-  <meta name="description" content="BioForge가 직접 만든 게임 검증·최적화 스킬 5종. 원래 문제, 30초 원리, 해결 결과를 9:16 시연과 실측 숫자로 보여 줍니다.">
+  <title>BioForge Intelligence · 3대 독자 검증 파이프라인</title>
+  <meta name="description" content="BioForge가 직접 만든 3대 독자 검증 파이프라인(Combat X-Ray · Netcode X-Ray · Motion &amp; Weapon Intake Gate). 원래 문제, 30초 원리, 해결 결과를 16:9 실측 시연 영상과 숫자로 보여 줍니다.">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#0C0D10">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -26,7 +26,7 @@
           </svg>
           BIOFORGE
         </a>
-        <span class="brand-ver mono">INTELLIGENCE · 5 SKILLS</span>
+        <span class="brand-ver mono">INTELLIGENCE · 3 PIPELINES</span>
       </div>
       <nav class="portal-links" aria-label="주요 메뉴">
         <a href="../index.html#story">THE IDEA</a>
@@ -42,13 +42,13 @@
     <section class="page-head">
       <div class="container">
         <p class="label">BioForge Intelligence</p>
-        <h1>눈대중 대신 실측으로. 직접 만든 검증 스킬 5종.</h1>
-        <p class="page-head__lead">“잘 된 것 같다”는 통과 기준이 아닙니다. BioForge는 게임의 판정, 메모리, 3D 역학, 멀티플레이 동기화, 모션 인과를 숫자로 재는 도구를 직접 만들고, 그 숫자가 기준을 넘어야 빌드를 내보냅니다.</p>
+        <h1>눈대중 대신 실측으로. 독자 검증 파이프라인 3종.</h1>
+        <p class="page-head__lead">“잘 된 것 같다”는 통과 기준이 아닙니다. 6무기 3D 판정, 서울 전용 서버 롤백, 모션 인과 정렬을 실측 숫자로 강제하는 3대 독자 검증 파이프라인을 직접 만들었습니다.</p>
         <dl class="ledger">
-          <div><dt>99/99</dt><dd>전투 기술 판정 통과 (0.30m 이하)</dd></div>
-          <div><dt>34/34 · 47/47</dt><dd>검증기 두 종의 자체 테스트</dd></div>
-          <div><dt>−90.6%</dt><dd>전용 서버 팩 다이어트 (217 → 20.5MB)</dd></div>
-          <div><dt>−58.5%</dt><dd>그래픽 메모리(VRAM) 실측 절감</dd></div>
+          <div><dt>337 기술</dt><dd>6무기 전 기술 판정 검증 (허공 0.30m 이하)</dd></div>
+          <div><dt>0.000%</dt><dd>0·80·140ms 서울 전용 서버 상태 불일치</dd></div>
+          <div><dt>45/45 · 41종</dt><dd>6무기 콤보 게이트 · 피격 인과 매핑</dd></div>
+          <div><dt>8.85 ms</dt><dd>AWS 서울 전용 서버 RTT (서버 팩 −90.6%)</dd></div>
         </dl>
       </div>
     </section>
@@ -56,28 +56,28 @@
     <section class="section" aria-labelledby="gallery-title">
       <div class="container">
         <div class="section__head">
-          <h2 id="gallery-title">스킬 아카이브 <span class="label">BioForge Proprietary Skills</span></h2>
-          <p>카드마다 세 단계가 있습니다. 원래 문제, 30초 원리, 해결 결과. 숫자는 전부 납품 기록과 감사 문서에서 가져왔습니다.</p>
+          <h2 id="gallery-title">파이프라인 아카이브 <span class="label">BioForge Proprietary Pipelines</span></h2>
+          <p>파이프라인마다 세 단계가 있습니다. 원래 문제, 30초 원리, 해결 결과. 모든 영상과 숫자는 v2.4.2 실측 로그와 자동 검증 스위트에서 가져왔습니다.</p>
         </div>
 
         <div class="exhibits">
-          <!-- Skill #1 -->
+          <!-- Skill 01 · Combat X-Ray -->
           <article class="exhibit" id="skill-1" data-tab="before">
             <figure class="short" data-video data-controls>
               <div class="short__stage">
-                <video class="short__video" src="../assets/media/pilot_01_combat_xray_30s.mp4" poster="../assets/media/pilot_01_combat_xray_30s.jpg" preload="none" playsinline></video>
-                <p class="plate" data-for="before"><b>2.24 m</b><span>허공에서 난 판정</span></p>
-                <p class="plate" data-for="how"><b>99 기술</b><span>화면 없이 자동 스윕</span></p>
-                <p class="plate" data-for="after"><b>99/99</b><span>허공 판정 0.30m 이하</span></p>
-                <button class="short__play" type="button" aria-label="Combat X-Ray 시연 쇼츠 재생"><span><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2l12 7-12 7z"/></svg></span></button>
+                <video class="short__video" src="../assets/media/skill_01_combat_xray.mp4" poster="../assets/media/skill_01_combat_xray.jpg" preload="metadata" playsinline></video>
+                <p class="plate" data-for="before"><b>2.24 m</b><span>허공에서 빗맞던 유령 판정</span></p>
+                <p class="plate" data-for="how"><b>337 기술</b><span>6무기 헤드리스 0원 자동 스윕</span></p>
+                <p class="plate" data-for="after"><b>&lt;= 0.30 m</b><span>허공 0 HIT · 3D Y축 실교차</span></p>
+                <button class="short__play" type="button" aria-label="Combat X-Ray 시연 영상 재생"><span><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2l12 7-12 7z"/></svg></span></button>
                 <p class="short__error">영상을 불러오지 못했습니다. 새로고침 후 다시 눌러 주세요.</p>
               </div>
-              <figcaption class="short__meta mono"><b>9:16 쇼츠 · 25.9초 · 소리 있음</b>1080×1920 · 30FPS</figcaption>
+              <figcaption class="short__meta mono"><b>16:9 실시간 3D X-Ray · 14.2초 · 소리 있음</b><span>1280×720 · 30FPS · 6무기 뼈대↔히트박스</span></figcaption>
             </figure>
             <header class="exhibit__head">
-              <p class="exhibit__no mono">Skill #1</p>
+              <p class="exhibit__no mono">Skill 01</p>
               <h3 class="exhibit__name">Combat X-Ray</h3>
-              <p class="exhibit__tag">전투 판정 투시경</p>
+              <p class="exhibit__tag">6무기 3D 뼈대↔히트박스 투시경 · 허공 판정 차단</p>
             </header>
             <div class="exhibit__body">
               <div class="tabs" role="tablist" aria-label="Combat X-Ray 설명 단계">
@@ -85,144 +85,72 @@
                 <button class="tab" type="button" role="tab" id="s1-t-how" aria-controls="s1-how" data-tab="how" aria-selected="false"><span class="tab__k">원리</span><span class="tab__v">30초 설명</span></button>
                 <button class="tab" type="button" role="tab" id="s1-t-after" aria-controls="s1-after" data-tab="after" aria-selected="false"><span class="tab__k">After</span><span class="tab__v">해결 결과</span></button>
               </div>
-              <div class="panel" role="tabpanel" id="s1-before" aria-labelledby="s1-t-before"><h4>Before · 원래 문제</h4><p>발이 닿지도 않았는데 상대가 맞는 “유령 타격”. 60프레임으로 지나가면 눈으로는 안 보이지만, 재 보니 판정이 실제 타격점에서 2.24m 떨어진 허공에 있었습니다.</p></div>
-              <div class="panel" role="tabpanel" id="s1-how" aria-labelledby="s1-t-how"><h4>원리 · 30초 설명</h4><p>게임을 화면 없이 돌려 99개 기술을 전부 자동으로 휘둘러 봅니다. 실제 관절 위치와 판정 위치의 거리를 재고, 0.30m를 넘는 기술만 골라 직각 X-Ray 이미지로 투시합니다. 이 1단계는 AI 비용 0원으로 돕니다.</p></div>
-              <div class="panel" role="tabpanel" id="s1-after" aria-labelledby="s1-t-after"><h4>After · 해결 결과</h4><p>99/99 전 기술이 허공 판정 0.30m 이하로 정렬됐고, v2.0.0 납품에서도 캡처 198장에 오류 0건. 3D XYZ 치트 차단기 자체 검증 34/34 PASS를 통과했습니다.</p></div>
-              <p class="evidence mono">측정 근거 · v2.0.0 납품 기록, 차단기 self-test 34/34</p>
+              <div class="panel" role="tabpanel" id="s1-before" aria-labelledby="s1-t-before"><h4>Before · 원래 문제</h4><p>발이나 칼끝이 닿지도 않았는데 상대가 맞거나, 높이 2.75m 원기둥 판정 때문에 머리 위 허공에 뜬 적까지 지상 타격에 맞던 “유령 판정”. 60프레임 실전에서는 눈으로 놓치지만, 실측하니 판정이 실제 타격점에서 2.24m 떨어져 있었습니다.</p></div>
+              <div class="panel" role="tabpanel" id="s1-how" aria-labelledby="s1-t-how"><h4>원리 · 30초 설명</h4><p>게임을 화면 없이 돌려 6무기 337개 기술을 전부 자동으로 휘둘러 봅니다. 프레임마다 실제 관절·칼끝 3D 좌표와 판정 캡슐의 거리 및 Y축 높이 겹침(0.16m 이상)을 재고, 0.30m를 넘으면 직각 3D X-Ray로 자동 투시합니다. 1단계 스윕은 AI 비용 0원입니다.</p></div>
+              <div class="panel" role="tabpanel" id="s1-after" aria-labelledby="s1-t-after"><h4>After · 해결 결과</h4><p>6무기 3체형 전 기술이 허공 오차 0.30m 이하로 정렬됐고 상공 1.65·2.20m 허공 펀치는 0 HIT를 달성했습니다. 3D XYZ 치트 차단기 자체 검증 34/34 PASS와 v2.4.1·v2.4.2 재발방지 3중 락을 통과했습니다.</p></div>
+              <p class="evidence mono">측정 근거 · v2.4.1·v2.4.2 6무기 337기술 X-Ray, 치트 차단기 self-test 34/34</p>
             </div>
           </article>
 
-          <!-- Skill #2 -->
+          <!-- Skill 02 · Netcode X-Ray -->
           <article class="exhibit" id="skill-2" data-tab="before">
-            <figure class="short">
+            <figure class="short" data-video data-controls>
               <div class="short__stage">
-                <svg class="sch" viewBox="0 0 90 160" aria-hidden="true">
-                  <defs><pattern id="vram-tiles" width="18" height="18" patternUnits="userSpaceOnUse"><rect class="tile" x="1" y="1" width="16" height="16"/></pattern></defs>
-                  <rect class="sch__tiles" x="10" y="22" width="54" height="72" fill="url(#vram-tiles)" stroke="none"/>
-                  <rect x="70" y="22" width="8" height="72"/>
-                  <rect class="sch__bar-fill" x="70" y="22" width="8" height="72"/>
-                  <path class="sch__scan" d="M8 22h58"/>
-                </svg>
-                <p class="plate" data-for="before"><b>1,184 MB</b><span>그림 79장이 차지한 그래픽 메모리</span></p>
-                <p class="plate" data-for="how"><b>BC7 · BC5</b><span>GPU 전용 압축 + Vulkan</span></p>
-                <p class="plate" data-for="after"><b>493 MB</b><span>그래픽 메모리 −58.5%</span></p>
+                <video class="short__video" src="../assets/media/skill_02_netcode_xray.mp4" poster="../assets/media/skill_02_netcode_xray.jpg" preload="metadata" playsinline></video>
+                <p class="plate" data-for="before"><b>20건</b><span>동기화 감사로 적출한 불일치 원인</span></p>
+                <p class="plate" data-for="how"><b>0·80·140 ms</b><span>전용 서버 + 2클라 실시간 주입</span></p>
+                <p class="plate" data-for="after"><b>0.000%</b><span>366틱 상태 불일치 0 · 18상태 롤백</span></p>
+                <button class="short__play" type="button" aria-label="Netcode X-Ray 시연 영상 재생"><span><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2l12 7-12 7z"/></svg></span></button>
+                <p class="short__error">영상을 불러오지 못했습니다. 새로고침 후 다시 눌러 주세요.</p>
               </div>
-              <figcaption class="short__meta mono"><b>실측 도식</b>VRAM 1,184 → 493 MB</figcaption>
+              <figcaption class="short__meta mono"><b>16:9 2인 실전 분할화면 · 15.0초 · 소리 있음</b><span>1280×720 · 30FPS · 0·80·140ms 실시간 롤백</span></figcaption>
             </figure>
             <header class="exhibit__head">
-              <p class="exhibit__no mono">Skill #2</p>
-              <h3 class="exhibit__name">VRAM Diet</h3>
-              <p class="exhibit__tag">3D 에셋·GPU 다이어트</p>
+              <p class="exhibit__no mono">Skill 02</p>
+              <h3 class="exhibit__name">Netcode X-Ray</h3>
+              <p class="exhibit__tag">3-프로세스 서울 전용 서버 롤백 · 지연 패리티 투시경</p>
             </header>
             <div class="exhibit__body">
-              <div class="tabs" role="tablist" aria-label="VRAM Diet 설명 단계">
+              <div class="tabs" role="tablist" aria-label="Netcode X-Ray 설명 단계">
                 <button class="tab" type="button" role="tab" id="s2-t-before" aria-controls="s2-before" data-tab="before" aria-selected="true"><span class="tab__k">Before</span><span class="tab__v">원래 문제</span></button>
                 <button class="tab" type="button" role="tab" id="s2-t-how" aria-controls="s2-how" data-tab="how" aria-selected="false"><span class="tab__k">원리</span><span class="tab__v">30초 설명</span></button>
                 <button class="tab" type="button" role="tab" id="s2-t-after" aria-controls="s2-after" data-tab="after" aria-selected="false"><span class="tab__k">After</span><span class="tab__v">해결 결과</span></button>
               </div>
-              <div class="panel" role="tabpanel" id="s2-before" aria-labelledby="s2-t-before"><h4>Before · 원래 문제</h4><p>내장 그래픽 노트북(Intel Arc 140V)에서 게임이 켜지자마자 0x887a0005 오류로 꺼졌습니다. 압축 안 된 4K 그림 79장이 그래픽 메모리 1,184MB를 한꺼번에 차지했고, 첫 캐릭터가 나올 때 2.18초씩 멈췄습니다.</p></div>
-              <div class="panel" role="tabpanel" id="s2-how" aria-labelledby="s2-t-how"><h4>원리 · 30초 설명</h4><p>디스크의 파일 크기가 아니라 그래픽 메모리에 올라가는 실제 크기를 잽니다. 큰 그림만 골라 GPU 전용 압축(BC7/BC5)으로 바꾸고, 드라이버가 2초 안에 응답하도록 그리는 방식을 Vulkan으로 전환합니다.</p></div>
-              <div class="panel" role="tabpanel" id="s2-after" aria-labelledby="s2-t-after"><h4>After · 해결 결과</h4><p>그래픽 메모리 1,184 → 493MB(−58.5%), 크래시 제거. 같은 원칙을 빌드에 적용해 게임 팩은 1,020.63 → 229.01MB(−77.56%)로 줄였습니다.</p></div>
-              <p class="evidence mono">측정 근거 · 위키 Case #03, v1.6.1 납품 기록</p>
+              <div class="panel" role="tabpanel" id="s2-before" aria-labelledby="s2-t-before"><h4>Before · 원래 문제</h4><p>“내 화면에선 맞았는데 상대 화면에선 빗나갔다.” 멀티 동기화 코드를 끝까지 감사해 원인 20건(긴급 2 · 중요 6 · 보통 12)을 적출했습니다. 게스트 리깅 재조립, 기상 무적 고착, 대시 캔슬 누락이 싱글과 다른 손맛을 만들고 있었습니다.</p></div>
+              <div class="panel" role="tabpanel" id="s2-how" aria-labelledby="s2-t-how"><h4>원리 · 30초 설명</h4><p>실제 서울 전용 서버(SEUL) 워커와 2인 클라이언트를 0 · 80 · 140ms 지연 흔들림에 통과시키며 같은 서버 틱의 위치 오차, 18종 숨은 전투 상태 되감기, 타격·VFX·기상 판정 일치율을 자동 계측합니다.</p></div>
+              <div class="panel" role="tabpanel" id="s2-after" aria-labelledby="s2-t-after"><h4>After · 해결 결과</h4><p>3-프로세스 0·80·140ms 전 구간 PASS — 366 공유 틱 상태 불일치 0.000%, 평균 위치 오차 0.041~0.083m, 타격·바운드 100% 일치. 서버 팩도 217→20.5MB(−90.6%)로 줄여 AWS 서울 RTT 8.85ms로 운영 중입니다.</p></div>
+              <p class="evidence mono">측정 근거 · Dedicated 3-프로세스 실측(366틱), proto 231, AWS 서울 RTT 8.85ms</p>
             </div>
           </article>
 
-          <!-- Skill #3 -->
+          <!-- Skill 03 · Motion & Weapon Intake Gate -->
           <article class="exhibit" id="skill-3" data-tab="before">
-            <figure class="short" data-video>
+            <figure class="short" data-video data-controls>
               <div class="short__stage">
-                <video class="short__video" src="../assets/media/v150_kinematics_3s.mp4" poster="../assets/media/v150_kinematics_3s.jpg" preload="none" muted loop playsinline></video>
-                <p class="plate" data-for="before"><b>2.75 m</b><span>원기둥으로 계산하던 판정 높이</span></p>
-                <p class="plate" data-for="how"><b>Law 5</b><span>높이 구간이 겹쳐야 명중</span></p>
-                <p class="plate" data-for="after"><b>0 HIT</b><span>상공 1.65 · 2.20m 헛스윙</span></p>
-                <button class="short__play" type="button" aria-label="Combat Kinematics 실제 화면 재생"><span><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2l12 7-12 7z"/></svg></span></button>
+                <video class="short__video" src="../assets/media/skill_03_motion_intake_gate.mp4" poster="../assets/media/skill_03_motion_intake_gate.jpg" preload="metadata" playsinline></video>
+                <p class="plate" data-for="before"><b>17 → 5</b><span>뭉개진 피격 · 칼날 축 틀어짐</span></p>
+                <p class="plate" data-for="how"><b>3×3 · 41종</b><span>뼈대 시그니처 + 자동 칼날 보정</span></p>
+                <p class="plate" data-for="after"><b>45/45 PASS</b><span>6무기 콤보 게이트 · 인과 11/11</span></p>
+                <button class="short__play" type="button" aria-label="Motion &amp; Weapon Intake Gate 시연 영상 재생"><span><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2l12 7-12 7z"/></svg></span></button>
                 <p class="short__error">영상을 불러오지 못했습니다. 새로고침 후 다시 눌러 주세요.</p>
               </div>
-              <figcaption class="short__meta mono"><b>실플레이 9:16 크롭 · 3.0초</b>Law 5 3D Y축 실교차</figcaption>
+              <figcaption class="short__meta mono"><b>16:9 자동 검수 파이프라인 · 15.1초 · 소리 있음</b><span>1280×720 · 30FPS · 3×3 바둑판 · 41종 인과</span></figcaption>
             </figure>
             <header class="exhibit__head">
-              <p class="exhibit__no mono">Skill #3</p>
-              <h3 class="exhibit__name">Combat Kinematics</h3>
-              <p class="exhibit__tag">3D 뼈대 역학 · 허공 주먹질 차단기</p>
+              <p class="exhibit__no mono">Skill 03</p>
+              <h3 class="exhibit__name">Motion &amp; Weapon Intake Gate</h3>
+              <p class="exhibit__tag">6무기 자동 검수 게이트 · 칼날 정렬 · 41종 피격 인과 매핑</p>
             </header>
             <div class="exhibit__body">
-              <div class="tabs" role="tablist" aria-label="Combat Kinematics 설명 단계">
+              <div class="tabs" role="tablist" aria-label="Motion &amp; Weapon Intake Gate 설명 단계">
                 <button class="tab" type="button" role="tab" id="s3-t-before" aria-controls="s3-before" data-tab="before" aria-selected="true"><span class="tab__k">Before</span><span class="tab__v">원래 문제</span></button>
                 <button class="tab" type="button" role="tab" id="s3-t-how" aria-controls="s3-how" data-tab="how" aria-selected="false"><span class="tab__k">원리</span><span class="tab__v">30초 설명</span></button>
                 <button class="tab" type="button" role="tab" id="s3-t-after" aria-controls="s3-after" data-tab="after" aria-selected="false"><span class="tab__k">After</span><span class="tab__v">해결 결과</span></button>
               </div>
-              <div class="panel" role="tabpanel" id="s3-before" aria-labelledby="s3-t-before"><h4>Before · 원래 문제</h4><p>판정을 높이 2.75m짜리 원기둥으로 계산하던 때에는, 땅에서 뻗은 주먹이 머리 위 허공에 떠 있는 상대를 때렸습니다.</p></div>
-              <div class="panel" role="tabpanel" id="s3-how" aria-labelledby="s3-t-how"><h4>원리 · 30초 설명</h4><p>애니메이션의 뼈대를 프레임마다 계산해서 관절 각도와 속도로 “어느 손발이, 몇 번째 프레임에, 어느 높이에서” 닿는지 구합니다. 그 높이 구간이 상대 몸통 구간과 0.16m 이상 실제로 겹칠 때만 맞습니다.</p></div>
-              <div class="panel" role="tabpanel" id="s3-after" aria-labelledby="s3-t-after"><h4>After · 해결 결과</h4><p>v1.6.2·v2.0.1 실측에서 상공 1.65m와 2.20m에 띄운 상대에게 지상 펀치는 0 HIT. 바운드 정점은 가슴 높이(약 1.05~1.11m)로 맞췄습니다.</p></div>
-              <p class="evidence mono">측정 근거 · v1.6.2·v2.0.1 실측, 뼈대 검사 66/66</p>
-            </div>
-          </article>
-
-          <!-- Skill #4 -->
-          <article class="exhibit" id="skill-4" data-tab="before">
-            <figure class="short">
-              <div class="short__stage">
-                <svg class="sch" viewBox="0 0 90 160" aria-hidden="true">
-                  <defs><symbol id="rig" viewBox="0 0 40 60" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="8" r="4"/><path d="M20 12v20M20 16l8 4 8-3M20 16l-6 6 3 6M20 32l6 11-1 13M20 32l-7 12-4 12"/></symbol></defs>
-                  <path d="M8 96h74"/>
-                  <circle class="sch__gate" cx="45" cy="66" r="27"/>
-                  <use class="sch__host" href="#rig" x="25" y="36" width="40" height="60"/>
-                  <use class="sch__guest" href="#rig" x="25" y="36" width="40" height="60"/>
-                  <path d="M10 112h70M10 120h70M10 128h70"/>
-                  <circle class="pk" cx="10" cy="112" r="1.8"/><circle class="pk pk--80" cx="10" cy="120" r="1.8"/><circle class="pk pk--140" cx="10" cy="128" r="1.8"/>
-                </svg>
-                <p class="plate" data-for="before"><b>20건</b><span>코드 감사로 찾은 원인</span></p>
-                <p class="plate" data-for="how"><b>0·80·140 ms</b><span>3-프로세스 지연 흔들림</span></p>
-                <p class="plate" data-for="after"><b>0.00%</b><span>상태 불일치 · 리깅 재조립 0</span></p>
-              </div>
-              <figcaption class="short__meta mono"><b>실측 도식</b>AWS 서울 RTT 8.85ms</figcaption>
-            </figure>
-            <header class="exhibit__head">
-              <p class="exhibit__no mono">Skill #4</p>
-              <h3 class="exhibit__name">Netcode X-Ray</h3>
-              <p class="exhibit__tag">멀티플레이 넷코드 투시경 · 전용 서버 검증기</p>
-            </header>
-            <div class="exhibit__body">
-              <div class="tabs" role="tablist" aria-label="Netcode X-Ray 설명 단계">
-                <button class="tab" type="button" role="tab" id="s4-t-before" aria-controls="s4-before" data-tab="before" aria-selected="true"><span class="tab__k">Before</span><span class="tab__v">원래 문제</span></button>
-                <button class="tab" type="button" role="tab" id="s4-t-how" aria-controls="s4-how" data-tab="how" aria-selected="false"><span class="tab__k">원리</span><span class="tab__v">30초 설명</span></button>
-                <button class="tab" type="button" role="tab" id="s4-t-after" aria-controls="s4-after" data-tab="after" aria-selected="false"><span class="tab__k">After</span><span class="tab__v">해결 결과</span></button>
-              </div>
-              <div class="panel" role="tabpanel" id="s4-before" aria-labelledby="s4-t-before"><h4>Before · 원래 문제</h4><p>“내 화면에선 맞았는데 상대 화면에선 빗나갔다.” 동기화 코드를 끝까지 읽어 원인 20건(긴급 2 · 중요 6 · 보통 12)을 찾았습니다. 게스트는 매치 시작 신호를 두 번 받아 등장 직후 캐릭터를 다시 조립하고 있었습니다.</p></div>
-              <div class="panel" role="tabpanel" id="s4-how" aria-labelledby="s4-t-how"><h4>원리 · 30초 설명</h4><p>서울 전용 서버(Dedicated Worker)와 2인 클라이언트를 0 · 80 · 140ms 지연 흔들림에 통과시켜 같은 시각의 위치 오차, 상태 불일치, 타격 불일치, 헤드리스 뼈대 동일성을 자동으로 잽니다.</p></div>
-              <div class="panel" role="tabpanel" id="s4-after" aria-labelledby="s4-t-after"><h4>After · 해결 결과</h4><p>0 · 80 · 140ms 3단계 전부 PASS(상태 불일치 0.000%, 140ms 위치 오차 p95 0.252m, 타격 100% 일치, 리깅 재조립 0건). 서버 팩 다이어트로 RAM 74.3% 절감(291MB), 서울 실측 RTT 8.85ms 운영 중입니다.</p></div>
-              <p class="evidence mono">측정 근거 · Dedicated 3-프로세스 X-Ray, AWS 서울 실측 8.85ms</p>
-            </div>
-          </article>
-
-          <!-- Skill #5 -->
-          <article class="exhibit" id="skill-5" data-tab="before">
-            <figure class="short" data-video>
-              <div class="short__stage">
-                <video class="short__video" src="../assets/media/v140_jungwon_92motions_3s.mp4" poster="../assets/media/v140_jungwon_92motions_3s.jpg" preload="none" muted loop playsinline></video>
-                <p class="plate" data-for="before"><b>17 → 5</b><span>피격 17종이 클립 5개로</span></p>
-                <p class="plate" data-for="how"><b>189 클립</b><span>뼈대를 직접 잰 시그니처</span></p>
-                <p class="plate" data-for="after"><b>41종 적용</b><span>자체 검증 47/47 · 인과 11/11</span></p>
-                <button class="short__play" type="button" aria-label="Motion Choreography 실제 화면 재생"><span><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2l12 7-12 7z"/></svg></span></button>
-                <p class="short__error">영상을 불러오지 못했습니다. 새로고침 후 다시 눌러 주세요.</p>
-              </div>
-              <figcaption class="short__meta mono"><b>실플레이 9:16 크롭 · 3.0초</b>41종 피격 인과 매핑</figcaption>
-            </figure>
-            <header class="exhibit__head">
-              <p class="exhibit__no mono">Skill #5</p>
-              <h3 class="exhibit__name">Motion Choreography</h3>
-              <p class="exhibit__tag">3D Motion Matching 콤보 큐레이터 · 피격 인과 매핑</p>
-            </header>
-            <div class="exhibit__body">
-              <div class="tabs" role="tablist" aria-label="Motion Choreography 설명 단계">
-                <button class="tab" type="button" role="tab" id="s5-t-before" aria-controls="s5-before" data-tab="before" aria-selected="true"><span class="tab__k">Before</span><span class="tab__v">원래 문제</span></button>
-                <button class="tab" type="button" role="tab" id="s5-t-how" aria-controls="s5-how" data-tab="how" aria-selected="false"><span class="tab__k">원리</span><span class="tab__v">30초 설명</span></button>
-                <button class="tab" type="button" role="tab" id="s5-t-after" aria-controls="s5-after" data-tab="after" aria-selected="false"><span class="tab__k">After</span><span class="tab__v">해결 결과</span></button>
-              </div>
-              <div class="panel" role="tabpanel" id="s5-before" aria-labelledby="s5-t-before"><h4>Before · 원래 문제</h4><p>모션을 파일 이름으로 고르면 발차기 클립이 손 판정에 묶이고(19건), 배를 맞았는데 상체가 뒤로 0.54m 젖혀집니다. 피격 종류 17가지가 클립 5개로 뭉개져 있었습니다.</p></div>
-              <div class="panel" role="tabpanel" id="s5-how" aria-labelledby="s5-t-how"><h4>원리 · 30초 설명</h4><p>189개 클립의 뼈대를 직접 재서 타격 부위, 3D 속도, 높이 변화를 시그니처로 만듭니다. 공격마다 실제 타격 높이와 좌우 방향, 수직 충격을 계산해 41종 피격 클립과 1:1로 연결합니다.</p></div>
-              <div class="panel" role="tabpanel" id="s5-after" aria-labelledby="s5-t-after"><h4>After · 해결 결과</h4><p>큐레이터 자체 검증 47/47, 6바디 뼈대 인과 테스트 11/11 PASS. v2.1.0 본게임과 서울 전용 서버에 반영했고, HeroCraft Studio에서 공격·피격 짝맞춤을 3D 샌드백으로 바로 편집할 수 있습니다.</p></div>
-              <p class="evidence mono">측정 근거 · v2.1.0 본게임·서버 적용, 인과 검증 11/11 · 큐레이터 47/47</p>
+              <div class="panel" role="tabpanel" id="s3-before" aria-labelledby="s3-t-before"><h4>Before · 원래 문제</h4><p>새 무기 모션을 파일 이름만 보고 연결하면 발차기가 손 판정에 묶이고(19건), 칼날 방향이 틀어지거나, 17가지 피격이 클립 5개로 뭉개져 타격 방향과 다른 방향으로 꺾입니다.</p></div>
+              <div class="panel" role="tabpanel" id="s3-how" aria-labelledby="s3-t-how"><h4>원리 · 30초 설명</h4><p>아티스트 GLB 모션이 들어오면 뼈대 궤적과 무기 칼날 축을 자동 계측·보정하고, 뻘모션을 차단한 뒤 6무기 45콤보를 3×3 사운드 바둑판으로 자동 촬영합니다. 공격 타격 높이와 충격 벡터는 41종 피격 클립과 1:1로 매핑됩니다.</p></div>
+              <div class="panel" role="tabpanel" id="s3-after" aria-labelledby="s3-t-after"><h4>After · 해결 결과</h4><p>6무기 45/45 콤보 게이트 전수 통과, 큐레이터 자체 검증 47/47, 6바디 뼈대 인과 테스트 11/11 PASS. HeroCraft Studio에서 공격·피격 짝맞춤과 3D 히트박스를 실시간 편집해 본게임에 즉시 반영합니다.</p></div>
+              <p class="evidence mono">측정 근거 · v2.4.0·v2.4.2 6무기 45/45 게이트, 인과 11/11, 큐레이터 47/47</p>
             </div>
           </article>
         </div>

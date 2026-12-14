@@ -1,56 +1,56 @@
 {
-  "pilot_01_combat_xray_30s.mp4": {
-    "source": "site/assets/media/pilot_01_combat_xray_30s.mp4",
-    "bytes": 12228904,
-    "poster": "ffmpeg",
-    "width": 1080,
-    "height": 1920,
-    "duration_s": 25.92,
-    "fps": 30.0
-  },
-  "v150_kinematics_3s.mp4": {
-    "source": "site/assets/clips/v150_kinematics_3s.mp4",
-    "bytes": 1021728,
-    "poster": "ffmpeg",
+  "herocraft_trailer_v242.mp4": {
+    "source": "site/assets/media/herocraft_trailer_v242.mp4",
+    "bytes": 7250107,
+    "poster": "herocraft_trailer_v242.jpg",
     "width": 1280,
     "height": 720,
-    "duration_s": 3.0,
+    "duration_s": 21.4,
     "fps": 30.0
   },
-  "v140_jungwon_92motions_3s.mp4": {
-    "source": "site/assets/clips/v140_jungwon_92motions_3s.mp4",
-    "bytes": 1121402,
-    "poster": "ffmpeg",
+  "herocraft_3bodies_same_weapon.mp4": {
+    "source": "site/assets/media/herocraft_3bodies_same_weapon.mp4",
+    "bytes": 6456236,
+    "poster": "herocraft_3bodies_same_weapon.jpg",
     "width": 1280,
     "height": 720,
-    "duration_s": 3.0,
+    "duration_s": 15.1,
     "fps": 30.0
   },
-  "v200_ls_bounce_5s.mp4": {
-    "source": "site/assets/clips/v200_ls_bounce_5s.mp4",
-    "bytes": 4387728,
-    "poster": "ffmpeg",
-    "width": 1920,
-    "height": 1080,
-    "duration_s": 5.8,
-    "fps": 30.0
-  },
-  "v200_studio_browser_5s.mp4": {
-    "source": "site/assets/clips/v200_studio_browser_5s.mp4",
-    "bytes": 1006318,
-    "poster": "ffmpeg",
+  "herocraft_v242_combat_craft.mp4": {
+    "source": "site/assets/media/herocraft_v242_combat_craft.mp4",
+    "bytes": 6032229,
+    "poster": "herocraft_v242_combat_craft.jpg",
     "width": 1280,
     "height": 720,
-    "duration_s": 5.8,
+    "duration_s": 13.8,
     "fps": 30.0
   },
-  "v200_studio_vfx_5s.mp4": {
-    "source": "site/assets/clips/v200_studio_vfx_5s.mp4",
-    "bytes": 1044482,
-    "poster": "ffmpeg",
+  "skill_01_combat_xray.mp4": {
+    "source": "site/assets/media/skill_01_combat_xray.mp4",
+    "bytes": 6030680,
+    "poster": "skill_01_combat_xray.jpg",
     "width": 1280,
     "height": 720,
-    "duration_s": 5.8,
+    "duration_s": 14.2,
+    "fps": 30.0
+  },
+  "skill_02_netcode_xray.mp4": {
+    "source": "site/assets/media/skill_02_netcode_xray.mp4",
+    "bytes": 5752468,
+    "poster": "skill_02_netcode_xray.jpg",
+    "width": 1280,
+    "height": 720,
+    "duration_s": 15.0,
+    "fps": 30.0
+  },
+  "skill_03_motion_intake_gate.mp4": {
+    "source": "site/assets/media/skill_03_motion_intake_gate.mp4",
+    "bytes": 6071439,
+    "poster": "skill_03_motion_intake_gate.jpg",
+    "width": 1280,
+    "height": 720,
+    "duration_s": 15.1,
     "fps": 30.0
   }
 }
