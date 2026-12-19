@@ -1419,13 +1419,20 @@ body.page-home #intelligence,
 .build__ver span { font-size: 13px; color: var(--ink-3); }
 .build__actions { display: grid; gap: 10px; }
 .build__actions .btn {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 2px 0.35em;
   width: 100%;
   white-space: normal;
   text-wrap: balance;
   text-align: center;
-  padding: 11px 16px;
+  padding: 11px 12px;
+  font-size: 14px;
   line-height: 1.35;
 }
+.btn__part { white-space: nowrap; }
 .build__actions .btn--ghost {
   min-height: 44px;
   font-size: 13.5px;

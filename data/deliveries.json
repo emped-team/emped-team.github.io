@@ -323,6 +323,7 @@
     "tag": "v2.5.0",
     "date": "2026-12-17",
     "game_exe_url": "https://github.com/emped-team/emped-team.github.io/releases/download/v2.5.0/HeroCraft.exe",
+    "macos_dmg_url": "https://github.com/emped-team/emped-team.github.io/releases/download/v2.5.0/HeroCraft-macOS.dmg",
     "macos_zip_url": "https://github.com/emped-team/emped-team.github.io/releases/download/v2.5.0/HeroCraft-macos.zip",
     "studio_exe_url": "https://github.com/emped-team/emped-team.github.io/releases/download/v2.5.0/HeroCraft_Studio.exe"
   }
