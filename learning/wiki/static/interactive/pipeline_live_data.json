@@ -1,0 +1,269 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-18 22:54:57 KST",
+  "generator": "tools/update_pipeline_inventory_data.py",
+  "summary": {
+    "raw_vault_total": 2053,
+    "mounted_total": 316,
+    "mounted_glb_only": 305,
+    "mounted_pct": 15.4,
+    "unused_pct": 84.6,
+    "unused_gems_total": 506,
+    "reference_meshes_count": 35,
+    "active_categories": [
+      {
+        "id": "fighting",
+        "label": "맨손 · 격투",
+        "en": "Unarmed & Martial Arts",
+        "vault_count": 429,
+        "mounted_count": 89,
+        "status": "in_use",
+        "sources": "Frank Fighting Set3/4·Fighter (356) + Mixamo Loose·Action (73)",
+        "note": "펀치·킥·회피·콤보 핵심 풀 — 400+ 원본 중 일부만 탑재 중"
+      },
+      {
+        "id": "blade",
+        "label": "검 · 카타나 · 어쌔신",
+        "en": "Katana / Assassin / Warrior",
+        "vault_count": 472,
+        "mounted_count": 44,
+        "status": "in_use",
+        "sources": "Frank Assassin (166) · Katana (149) · Warrior (135) · Sword2 (22)",
+        "note": "현재 카타나 1종(44개)만 실장착 — 어쌔신·워리어 스탠스 즉시 확장 가능"
+      },
+      {
+        "id": "heavy",
+        "label": "창 · 대검 · 양손 · 도끼",
+        "en": "Spear / GreatSword / 2H / Axe",
+        "vault_count": 334,
+        "mounted_count": 132,
+        "status": "in_use",
+        "sources": "Frank Spear/GS/2H (234) + Mixamo GreatSword/Axe (100)",
+        "note": "창·대검·양손 3종 탑재 중 — 배틀액스 48개는 아직 미개봉"
+      },
+      {
+        "id": "dual",
+        "label": "쌍수 · 단검",
+        "en": "Dual Blade / Rogue",
+        "vault_count": 119,
+        "mounted_count": 44,
+        "status": "in_use",
+        "sources": "Frank Dual (113) · Rogue (6)",
+        "note": "쌍단검 44개 탑재 완료 — 추가 75개 클립으로 2차 스탠스 변주 가능"
+      },
+      {
+        "id": "damages",
+        "label": "피격 · 다운 · 리액션",
+        "en": "Hit Reactions & Knockdowns",
+        "vault_count": 158,
+        "mounted_count": 7,
+        "status": "in_use",
+        "sources": "Frank Damages (158)",
+        "note": "방향별 경직·날아가기·기상 모션 158개 보유 — 타격감 업그레이드 직행"
+      }
+    ],
+    "unused_gems": [
+      {
+        "id": "mage",
+        "label": "마법사",
+        "en": "Mage / Caster",
+        "count": 100,
+        "sources": "Frank_Mage (100)",
+        "note": "지팡이 시전·공중 부양·광역 캐스팅 풀세트 (0원 보유)"
+      },
+      {
+        "id": "sword_shield",
+        "label": "방패 + 검",
+        "en": "Sword & Shield",
+        "count": 102,
+        "sources": "Mixamo Pro Sword & Shield (52) + Standard (50)",
+        "note": "가드·방패 밀치기·카운터 특화 신규 무기군 즉시 개방"
+      },
+      {
+        "id": "gunslinger",
+        "label": "총잡이",
+        "en": "Gunslinger",
+        "count": 84,
+        "sources": "Frank_Gunslinger (84)",
+        "note": "쌍권총 구르기 사격·장전·공중 난사 풀세트 (0원 보유)"
+      },
+      {
+        "id": "archer",
+        "label": "궁수",
+        "en": "Archer",
+        "count": 75,
+        "sources": "Frank_Archer (75)",
+        "note": "활 시위 당기기·4방향 조준 이동·속사 모션 (0원 보유)"
+      },
+      {
+        "id": "platformer",
+        "label": "플랫포머 · 기믹",
+        "en": "Platformer & Interaction",
+        "count": 71,
+        "sources": "Frank Platformer 1/2/Interaction (71)",
+        "note": "벽 매달리기·난간 오르기·오브젝트 상호작용 (입체 챌린지용)"
+      },
+      {
+        "id": "capoeira",
+        "label": "카포에라",
+        "en": "Capoeira Martial Arts",
+        "count": 40,
+        "sources": "Mixamo Capoeira Pack (40)",
+        "note": "물구나무 발차기·아크로바틱 댄스 격투 신규 스타일"
+      },
+      {
+        "id": "special_trio",
+        "label": "채찍 · 암살 · 필살기",
+        "en": "Whip / StealthKill / Critical",
+        "count": 32,
+        "extra_reaper": 2,
+        "sources": "Whip (13) · StealthKill (11) · Critical (8) · Reaper (2)",
+        "note": "특수 무기 채찍 + 처형 연출 + 크리티컬 피니셔 보물창고"
+      }
+    ]
+  },
+  "frank_pack_21": {
+    "available": true,
+    "source_path": "shared/paid_assets/frank_pack_21/inventory.json",
+    "total_fbx": 1738,
+    "anim_files_count": 221,
+    "categories": {
+      "Frank_Fighting_Set3": 220,
+      "Frank_Pack_Assassin": 166,
+      "Frank_Pack_Damages": 158,
+      "Frank_Pack_Katana": 149,
+      "Frank_Pack_Warrior": 135,
+      "Frank_Pack_Dual": 113,
+      "Frank_Fighter": 112,
+      "Frank_Mage": 100,
+      "Frank_Gunslinger": 84,
+      "Frank_Pack_Spear": 83,
+      "Frank_Pack_GreatSword": 76,
+      "Frank_Archer": 75,
+      "Frank_Pack_2Handed": 75,
+      "Meshes": 35,
+      "Frank_Platformer_2": 32,
+      "Frank_Platformer_1": 26,
+      "Frank_Fighting_Set4": 24,
+      "Frank_Pack_Sword2": 22,
+      "Frank_Pack_Whip": 13,
+      "Frank_Platformer_2 Interaction": 13,
+      "Frank_Pack_StealthKill": 11,
+      "Frank_Pack_Critical_Skills": 8,
+      "Frank_Rogue_(Dual_Blade)": 6,
+      "Frank_Reaper_Combo_Demo (Generic)": 2
+    }
+  },
+  "mixamo_raw": {
+    "available": true,
+    "source_path": "shared/mixamo_raw",
+    "loose_fbx": 50,
+    "zip_fbx": 265,
+    "zip_count": 6,
+    "total_fbx": 315,
+    "zip_packs": {
+      "Action Adventure Pack": 23,
+      "Capoeira Pack": 40,
+      "Great Sword Pack": 52,
+      "Pro Melee Axe Pack": 48,
+      "Pro Sword and Shield Pack": 52,
+      "Sword and Shield Pack": 50
+    }
+  },
+  "herocraft_motions": {
+    "available": true,
+    "source_path": "herocraft/assets/jungwon_mount/motions",
+    "total_clips_glb": 305,
+    "total_libraries_res": 11,
+    "total_mounted_assets": 316,
+    "weapons_count": 5,
+    "weapons_glb": 215,
+    "weapons_res": 5,
+    "weapons_total": 220,
+    "bare_glb": 90,
+    "bare_res": 6,
+    "bare_total": 96,
+    "weapons": {
+      "dual_dagger": {
+        "glb": 43,
+        "res": 1,
+        "total": 44
+      },
+      "greatsword": {
+        "glb": 43,
+        "res": 1,
+        "total": 44
+      },
+      "katana": {
+        "glb": 43,
+        "res": 1,
+        "total": 44
+      },
+      "spear": {
+        "glb": 43,
+        "res": 1,
+        "total": 44
+      },
+      "two_handed": {
+        "glb": 43,
+        "res": 1,
+        "total": 44
+      }
+    },
+    "bare": {
+      "attacks": {
+        "glb": 30,
+        "res": 1,
+        "total": 31
+      },
+      "combos": {
+        "glb": 21,
+        "res": 1,
+        "total": 22
+      },
+      "locomotion": {
+        "glb": 12,
+        "res": 1,
+        "total": 13
+      },
+      "reactions": {
+        "glb": 6,
+        "res": 1,
+        "total": 7
+      },
+      "specials": {
+        "glb": 18,
+        "res": 1,
+        "total": 19
+      },
+      "standing": {
+        "glb": 3,
+        "res": 1,
+        "total": 4
+      }
+    }
+  },
+  "outfits": {
+    "tripo_available": true,
+    "tripo_source_path": "shared/paid_assets/tripo_urban_outfits",
+    "tripo_raw_total_glb": 255,
+    "tripo_batches": {
+      "2026-12-16_HQ_MWU": 175,
+      "BOTTOM": 20,
+      "HEAD": 20,
+      "SHOES": 20,
+      "TOP": 20
+    },
+    "mounted_available": true,
+    "mounted_source_path": "herocraft/assets/jungwon_mount/outfits",
+    "mounted_total_glb": 28,
+    "mounted_slots": {
+      "btm": 6,
+      "hair": 10,
+      "head": 0,
+      "shoe": 6,
+      "top": 6
+    },
+    "mount_rate_pct": 11.0
+  }
+}
