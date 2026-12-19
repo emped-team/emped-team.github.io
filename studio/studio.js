@@ -2,8 +2,9 @@
 (() => {
   const MODEL_COLORS = ['var(--m-0)', 'var(--m-1)', 'var(--m-2)', 'var(--m-3)', 'var(--m-4)', 'var(--m-5)'];
   const LATEST_GAME_EXE_URL = 'https://github.com/emped-team/emped-team.github.io/releases/latest/download/HeroCraft.exe';
+  const LATEST_MAC_ZIP_URL = 'https://github.com/emped-team/emped-team.github.io/releases/latest/download/HeroCraft-macos.zip';
   const LATEST_STUDIO_EXE_URL = 'https://github.com/emped-team/emped-team.github.io/releases/latest/download/HeroCraft_Studio.exe';
-  const MIN_RELEASE = { version: '2.4.2', tag: 'v2.4.2', date: '2026-12-13' };
+  const MIN_RELEASE = { version: '2.5.0', tag: 'v2.5.0', date: '2026-12-17' };
 
   function compareVer(a, b) {
     const pa = String(a || '').replace(/^v/, '').split('.').map(Number);
@@ -279,15 +280,35 @@
   function renderDeliveries(delivJson, gitJson) {
     const lr = delivJson && delivJson.latest_release;
     const lrVer = lr ? String(lr.version || lr.tag || '').replace(/^v/, '') : '';
-    const useLive = Boolean(lrVer && compareVer(lrVer, MIN_RELEASE.version) > 0);
+    const useLive = Boolean(lrVer && compareVer(lrVer, MIN_RELEASE.version) >= 0);
     const relTag = useLive ? (lr.tag || 'v' + lrVer) : MIN_RELEASE.tag;
     const relDate = useLive ? (lr.date || '') : MIN_RELEASE.date;
+    const rawMac = String((lr && lr.macos_zip_url) || '');
+    const macHref = rawMac.endsWith('.zip')
+      ? LATEST_MAC_ZIP_URL
+      : (rawMac.startsWith('https://github.com/') ? rawMac : LATEST_MAC_ZIP_URL);
+    const relBar = $('#latest-release-bar');
+    if (relBar) {
+      const pill = relBar.querySelector('.pill');
+      if (pill) pill.textContent = 'LATEST RELEASE · WIN & MACOS';
+      const sub = relBar.querySelector('.panel-sub');
+      if (sub) sub.textContent = 'Windows 단일 EXE 자동 업데이트 · macOS Universal (.zip)';
+    }
     const titleEl = $('#rel-ver-title');
     if (titleEl) titleEl.textContent = relDate ? `HeroCraft ${relTag} (${relDate})` : `HeroCraft ${relTag}`;
     const gameBtn = $('#rel-game-btn');
     if (gameBtn) gameBtn.href = LATEST_GAME_EXE_URL;
     const studioBtn = $('#rel-studio-btn');
     if (studioBtn) studioBtn.href = LATEST_STUDIO_EXE_URL;
+    let macBtn = $('#rel-mac-btn');
+    if (!macBtn && studioBtn && studioBtn.parentElement) {
+      macBtn = document.createElement('a');
+      macBtn.id = 'rel-mac-btn';
+      macBtn.className = 'btn btn--ghost';
+      macBtn.textContent = 'HeroCraft-macos.zip (macOS)';
+      studioBtn.parentElement.insertBefore(macBtn, studioBtn);
+    }
+    if (macBtn) macBtn.href = macHref;
 
     const items = ((delivJson && delivJson.deliveries) || []).slice(0, 6);
     $('#deliv-count').textContent = `최근 ${items.length}건`;

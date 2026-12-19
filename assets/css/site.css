@@ -32,6 +32,7 @@
   --amber: #D69E4E;
   --bronze: #BD873B;
   --amber-wash: rgba(214, 158, 78, 0.12);
+  --amber-wash-strong: rgba(214, 158, 78, 0.22);
   --hairline: rgba(243, 239, 230, 0.10);
   --hairline-strong: rgba(243, 239, 230, 0.24);
   --scrim: rgba(12, 13, 16, 0.82);
@@ -47,6 +48,9 @@
   --grana-sky-ink: #F6F4EE;
   --grana-sky-ink-2: rgba(246, 244, 238, 0.90);
   --grana-sky-hairline: rgba(246, 244, 238, 0.24);
+  --grana-sky-border-strong: rgba(246, 244, 238, 0.46);
+  --grana-cta-ghost-bg: rgba(10, 28, 46, 0.48);
+  --grana-cta-ghost-hover: rgba(10, 28, 46, 0.76);
   --grana-nav-sky: rgba(18, 52, 80, 0.34);
   --grana-nav-light: rgba(245, 241, 232, 0.86);
   --grana-nav-dark: rgba(12, 13, 16, 0.88);
@@ -319,8 +323,9 @@ body.page-home .portal-nav[data-grana-nav] {
   border-bottom-color: var(--hairline);
 }
 body.page-home #play,
-body.page-home #intelligence {
-  scroll-margin-top: var(--nav-h);
+body.page-home #intelligence,
+#build-title {
+  scroll-margin-top: calc(var(--nav-h) + 20px);
 }
 
 /* ── Shared Buttons ──────────────────────────────────────────────────────── */
@@ -338,6 +343,11 @@ body.page-home #intelligence {
   font: 600 14.5px/1.2 var(--font-body);
   white-space: nowrap;
   transition: background-color 140ms var(--ease), border-color 140ms var(--ease), color 140ms var(--ease), transform 140ms ease-out;
+}
+.btn--macos {
+  background: var(--amber-wash);
+  border-color: var(--amber);
+  color: var(--ivory);
 }
 .btn--ghost {
   background: transparent;
@@ -652,7 +662,7 @@ body.page-home #intelligence {
   align-items: flex-end;
   padding-bottom: clamp(46px, 7.5vh, 88px);
 }
-.grana-act--sky .grana-act__in { max-width: clamp(256px, 29.5vw, 376px); }
+.grana-act--sky .grana-act__in { max-width: clamp(290px, 33vw, 430px); }
 .grana-act--slender {
   color: var(--studio-ink);
   padding-bottom: clamp(56px, 9vh, 108px);
@@ -736,17 +746,32 @@ body.page-home #intelligence {
 
 .grana-actions {
   display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 4px;
+}
+.grana-cta-group {
+  display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px 18px;
-  margin-top: 4px;
+  gap: 10px;
 }
 .grana-cta {
   border-radius: var(--r-pill);
   background: var(--grana-sky-ink);
   border-color: var(--grana-sky-ink);
   color: var(--studio-ink);
-  padding-inline: 24px;
+  min-height: 46px;
+  padding-inline: 18px;
+  font-size: 14px;
+}
+.grana-cta--ghost {
+  background: var(--grana-cta-ghost-bg);
+  border-color: var(--grana-sky-border-strong);
+  color: var(--grana-sky-ink);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
 }
 .grana-scroll-cue {
   min-height: 44px;
@@ -1393,7 +1418,34 @@ body.page-home #intelligence {
 }
 .build__ver span { font-size: 13px; color: var(--ink-3); }
 .build__actions { display: grid; gap: 10px; }
+.build__actions .btn {
+  width: 100%;
+  white-space: normal;
+  text-wrap: balance;
+  text-align: center;
+  padding: 11px 16px;
+  line-height: 1.35;
+}
+.build__actions .btn--ghost {
+  min-height: 44px;
+  font-size: 13.5px;
+  color: var(--ink-2);
+}
 .build__note { font-size: 13.5px; color: var(--ink-3); line-height: 1.5; }
+.build__gatekeeper {
+  padding: 11px 13px;
+  border: 1px solid var(--hairline);
+  border-left: 2px solid var(--amber);
+  border-radius: var(--r-in);
+  background: var(--obsidian);
+  font-size: 13px;
+  line-height: 1.58;
+  color: var(--ink-2);
+}
+.build__gatekeeper strong {
+  color: var(--ivory);
+  font-weight: 600;
+}
 .steps { display: grid; gap: 8px; padding-top: 14px; border-top: 1px solid var(--hairline); counter-reset: step; }
 .steps li { position: relative; padding-left: 28px; font-size: 14px; line-height: 1.5; counter-increment: step; }
 .steps li::before {
@@ -1801,15 +1853,17 @@ kbd, .file {
   .nav-cta:hover { background: var(--studio-accent); color: var(--studio-ground); }
   .portal-nav[data-tone="sky"] .nav-cta:hover { background: var(--grana-gold-bright); color: var(--studio-ink); }
   .portal-nav.is-dark .nav-cta:hover { background: var(--bronze); color: var(--obsidian); }
-  .grana-cta:hover { background: var(--grana-gold-bright); border-color: var(--grana-gold-bright); color: var(--studio-ink); }
+  .btn:hover { background: var(--bronze); border-color: var(--bronze); }
+  .btn.btn--macos:hover { background: var(--amber-wash-strong); border-color: var(--grana-gold-bright); color: var(--ivory); }
+  .btn.btn--ghost:hover { background: transparent; border-color: var(--amber); color: var(--ivory); }
+  .btn.grana-cta:hover { background: var(--grana-gold-bright); border-color: var(--grana-gold-bright); color: var(--studio-ink); }
+  .btn.grana-cta--ghost:hover { background: var(--grana-cta-ghost-hover); border-color: var(--grana-gold-bright); color: var(--grana-gold-bright); }
   .grana-scroll-cue:hover { border-bottom-color: var(--grana-gold-bright); color: var(--grana-gold-bright); }
   .grana-rail__grid:hover { color: var(--rail-accent); }
   .grana-chapter:hover { color: var(--rail-accent); }
   .grana-chapter:hover .grana-chapter__label { opacity: 1; transform: translateY(-50%) translateX(0); }
   .grana-weapon-btn:hover { background: var(--slate); color: var(--ivory); }
-  .btn:hover { background: var(--bronze); border-color: var(--bronze); }
-  .btn--ghost:hover { background: transparent; border-color: var(--amber); color: var(--ivory); }
-  .btn--pill-dark:hover { background: var(--studio-accent); border-color: var(--studio-accent); color: var(--studio-ground); }
+  .btn.btn--pill-dark:hover { background: var(--studio-accent); border-color: var(--studio-accent); color: var(--studio-ground); }
   .stage-arrow:hover { background: var(--studio-ink); border-color: var(--studio-ink); color: var(--studio-ground); }
   .avatar-btn:hover { border-color: var(--studio-ink); }
   .avatar-btn:hover .avatar-btn__tip { opacity: 1; transform: translateY(-50%) translateX(0); }
@@ -1941,8 +1995,9 @@ kbd, .file {
   .grana-title { font-size: clamp(24px, 6.8vw, 32px); line-height: 1.13; }
   .grana-copy { font-size: 13.5px; line-height: 1.48; max-width: 40ch; }
   .grana-spec { font-size: 10.5px; padding-top: 8px; }
-  .grana-actions { gap: 10px 14px; }
-  .grana-cta { min-height: 44px; padding-inline: 18px; font-size: 13.5px; }
+  .grana-actions { gap: 8px; }
+  .grana-cta-group { gap: 8px; width: 100%; }
+  .grana-cta { min-height: 44px; padding-inline: 14px; font-size: 13px; }
 
   .grana-weapons { left: 0; }
   .grana-weapons__in { padding: 8px 14px 10px; gap: 6px; }

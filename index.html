@@ -28,7 +28,7 @@
           </svg>
           BIOFORGE
         </a>
-        <span class="brand-ver mono">HEROCRAFT · v2.4.2</span>
+        <span class="brand-ver mono">HEROCRAFT · v2.5.0</span>
       </div>
       <nav class="portal-links" aria-label="주요 섹션">
         <a href="#story" aria-current="page">THE IDEA</a>
@@ -36,7 +36,7 @@
         <a href="#intelligence">INTELLIGENCE</a>
         <a href="./learning/wiki/index.html">WIKI</a>
       </nav>
-      <a class="nav-cta" href="#play">Download EXE</a>
+      <a class="nav-cta" href="#play">Download</a>
     </div>
   </header>
 
@@ -153,7 +153,10 @@
               <h1 id="grana-h1" class="grana-title">같은 무기.<br>세 가지 싸움.</h1>
               <p class="grana-copy">무기 하나를 들어도, 체형에 따라 손에 쥐는 순간부터 상대가 날아가는 법칙까지 완전히 달라집니다.</p>
               <div class="grana-actions">
-                <a class="btn grana-cta" href="https://github.com/emped-team/emped-team.github.io/releases/latest/download/HeroCraft.exe">HeroCraft.exe 내려받기</a>
+                <div class="grana-cta-group">
+                  <a class="btn grana-cta" href="https://github.com/emped-team/emped-team.github.io/releases/latest/download/HeroCraft.exe">Windows 내려받기 (.exe)</a>
+                  <a class="btn grana-cta grana-cta--ghost" href="https://github.com/emped-team/emped-team.github.io/releases/latest/download/HeroCraft-macos.zip">macOS 내려받기 (.zip)</a>
+                </div>
                 <button class="grana-scroll-cue mono" type="button" data-grana-jump="1">
                   <span>SCROLL TO GRIP</span>
                   <span class="grana-scroll-cue__arrow" aria-hidden="true">↓</span>
@@ -222,9 +225,9 @@
     <section class="band-dark section play-flow" id="play" aria-labelledby="play-title">
       <div class="container">
         <div class="section__head">
-          <p class="label">PLAY &amp; DOWNLOAD · FORWARD+ 1.00×</p>
-          <h2 id="play-title">압축 해제 없는 단일 EXE. 켜면 바로 서울 서버 대전.</h2>
-          <p>Windows PC Native Godot 4.7.2 Forward+. 1.00× 정속 실플레이 영상과 자동 업데이트 실행기를 지금 내려받으세요.</p>
+          <p class="label">PLAY &amp; DOWNLOAD · WINDOWS &amp; MACOS NATIVE</p>
+          <h2 id="play-title">Windows 단일 EXE · macOS Universal. 켜면 바로 서울 서버 대전.</h2>
+          <p>Windows &amp; macOS Native Godot 4.7.2 Forward+ (Apple Silicon · Intel Universal). 1.00× 정속 실플레이 영상과 최신 빌드를 지금 내려받으세요.</p>
         </div>
 
         <div class="play-grid">
@@ -254,17 +257,19 @@
           <div class="build-rail">
             <div class="build-box">
               <div class="build__ver">
-                <strong data-build-version>v2.4.2</strong>
-                <span class="mono" data-build-date>2026-12-13 납품</span>
+                <strong data-build-version>v2.5.0</strong>
+                <span class="mono" data-build-date>2026-12-17 납품</span>
               </div>
               <div class="build__actions">
-                <a class="btn" data-build-download href="https://github.com/emped-team/emped-team.github.io/releases/latest/download/HeroCraft.exe">HeroCraft.exe 내려받기 (v2.4.2 본게임)</a>
-                <a class="btn btn--ghost" data-studio-download href="https://github.com/emped-team/emped-team.github.io/releases/latest/download/HeroCraft_Studio.exe">HeroCraft_Studio.exe 내려받기 (모션·피격 도구)</a>
+                <a class="btn" data-build-download href="https://github.com/emped-team/emped-team.github.io/releases/latest/download/HeroCraft.exe">Windows 내려받기 · HeroCraft.exe (v2.5.0)</a>
+                <a class="btn btn--macos" data-macos-download href="https://github.com/emped-team/emped-team.github.io/releases/latest/download/HeroCraft-macos.zip">macOS 내려받기 · HeroCraft-macos.zip (v2.5.0 · Universal)</a>
+                <a class="btn btn--ghost" data-studio-download href="https://github.com/emped-team/emped-team.github.io/releases/latest/download/HeroCraft_Studio.exe">HeroCraft_Studio.exe 내려받기 (Windows 모션·피격 도구)</a>
               </div>
+              <p class="build__gatekeeper"><strong>macOS(Apple Silicon · Intel):</strong> 압축 해제 후 <span class="file">HeroCraft.app</span> 최초 실행 시 보안 경고가 뜨면 <strong>우클릭 → 열기</strong>(또는 <strong>시스템 설정 → 개인정보 보호 및 보안 → 확인 없이 열기</strong>)를 1회 허용해 주세요.</p>
               <ol class="steps">
-                <li><span class="file">HeroCraft.exe</span>를 내려받아 바로 더블클릭합니다.</li>
-                <li>최초 1회 자동 설치 후, 다음부터는 바뀐 패치만 자동 반영됩니다.</li>
-                <li>온라인 로비에서 <strong>서울 전용 서버(SEUL)</strong> 원클릭으로 1:1 대전합니다.</li>
+                <li><strong>Windows:</strong> <span class="file">HeroCraft.exe</span>를 내려받아 더블클릭하면 최초 설치 후 바뀐 패치만 자동 반영됩니다.</li>
+                <li><strong>macOS:</strong> <span class="file">HeroCraft-macos.zip</span> 압축 해제 후 <span class="file">HeroCraft.app</span>을 실행합니다.</li>
+                <li>온라인 로비에서 <strong>서울 전용 서버(SEUL)</strong> 원클릭으로 바로 1:1 대전합니다.</li>
               </ol>
             </div>
 
@@ -293,6 +298,11 @@
           </div>
           <ol class="timeline">
             <li class="tl tl--latest">
+              <span class="tl__date mono">2026-12-17</span>
+              <span class="tl__ver mono">v2.5.0</span>
+              <p class="tl__note">성수 지하철·성수 아카데미 신규 2개 스테이지와 서울 전용 서버(SEUL) 실시간 스테이지 선택, 4슬롯 온라인 대기실, 신화 5무기 스킨 + 4레이어 검기 VFX + 전용 33종 사운드, 최초 실행 닉네임 설정을 정식 탑재했어요. macOS(Apple Silicon · Intel) 유니버설 빌드도 함께 제공합니다.</p>
+            </li>
+            <li class="tl">
               <span class="tl__date mono">2026-12-13</span>
               <span class="tl__ver mono">v2.4.2</span>
               <p class="tl__note">6무기 전용 4층 정밀 사운드 리마스터와 실시간 믹싱(배경음 덕킹·마스터 리미터), 전 무기 3D 셀 VFX 전면 업그레이드, 그리고 곡면 반투명 방어 결계 쉴드(게이지 감소 시 균열)·지면 밀착 전술 락온 조준 표시로 전면 개편했어요.</p>

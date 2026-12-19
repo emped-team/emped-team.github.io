@@ -1,6 +1,7 @@
 // HeroCraft deep-dive portal · live deliveries.json sync + 1.00x clip switcher.
 (() => {
   const NOTES = {
+    '2.5.0': '성수 지하철·성수 아카데미 신규 2개 스테이지와 서울 전용 서버(SEUL) 실시간 스테이지 선택, 4슬롯 온라인 대기실, 신화 5무기 스킨 + 4레이어 검기 VFX + 전용 33종 사운드, 최초 실행 닉네임 설정을 정식 탑재했어요. macOS(Apple Silicon · Intel) 유니버설 빌드도 함께 제공합니다.',
     '2.4.2': '6무기 전용 4층 정밀 사운드 리마스터와 실시간 믹싱(배경음 덕킹·마스터 리미터), 전 무기 3D 셀 VFX 전면 업그레이드, 그리고 곡면 반투명 방어 결계 쉴드(게이지 감소 시 균열)·지면 밀착 전술 락온 조준 표시로 전면 개편했어요.',
     '2.4.1': '구형 맨손 중복 무기 2종을 제거해 6종 정예 무기(맨손·양손무기·대검·카타나·창·쌍단검) 3×2 체계로 개편했어요. 전 체형 점프 X와 필살기의 허공 뻥범위를 완전히 근절하고, 3중 재발방지 자동 검증 락을 적용했어요.',
     '2.4.0': '정원님 전용 5무기 풀세트(양손무기·대검·카타나·창·쌍단검)를 정식 탑재해 총 8종 무기 체계를 완성했어요. 로비 4×2 퀵 스위치와 마이페이지 8무기 UI를 정리하고, 임시 스타일 실험을 걷어냈으며, 자동 모션 검수 45/45 전수 통과를 확인했어요.',
@@ -26,11 +27,13 @@
   const GENERIC = '새 빌드가 올라왔어요. 자세한 변경 내용은 납품 보고서에서 확인하세요.';
   const DOWNLOAD_HOST = 'https://github.com/';
   const LATEST_GAME_EXE_URL = 'https://github.com/emped-team/emped-team.github.io/releases/latest/download/HeroCraft.exe';
+  const LATEST_MAC_ZIP_URL = 'https://github.com/emped-team/emped-team.github.io/releases/latest/download/HeroCraft-macos.zip';
   const LATEST_STUDIO_EXE_URL = 'https://github.com/emped-team/emped-team.github.io/releases/latest/download/HeroCraft_Studio.exe';
   const FALLBACK_BUILD = {
-    version: '2.4.2',
-    date: '2026-12-13',
+    version: '2.5.0',
+    date: '2026-12-17',
     url: LATEST_GAME_EXE_URL,
+    macUrl: LATEST_MAC_ZIP_URL,
     studioUrl: LATEST_STUDIO_EXE_URL,
     report: '',
   };
@@ -51,11 +54,15 @@
     const lr = json && json.latest_release;
     if (lr && lr.version && String(lr.game_exe_url || '').startsWith(DOWNLOAD_HOST)) {
       const v = String(lr.version).replace(/^v/, '');
+      const rawMac = String(lr.macos_zip_url || '');
       seen.add(v);
       builds.push({
         version: v,
-        date: String(lr.date || '2026-12-12'),
+        date: String(lr.date || '2026-12-17'),
         url: String(lr.game_exe_url).endsWith('.exe') ? LATEST_GAME_EXE_URL : lr.game_exe_url,
+        macUrl: rawMac.endsWith('.zip')
+          ? LATEST_MAC_ZIP_URL
+          : (rawMac.startsWith(DOWNLOAD_HOST) ? rawMac : LATEST_MAC_ZIP_URL),
         studioUrl: String(lr.studio_exe_url || '').endsWith('.exe')
           ? LATEST_STUDIO_EXE_URL
           : (String(lr.studio_exe_url || '').startsWith(DOWNLOAD_HOST) ? lr.studio_exe_url : LATEST_STUDIO_EXE_URL),
@@ -70,7 +77,7 @@
       seen.add(m[1]);
       const rid = String(d.id || '');
       const reportHref = Boolean(d.has_report) && rid ? `../reports/${rid}/` : '';
-      builds.push({ version: m[1], date: d.date, url, studioUrl: '', report: reportHref });
+      builds.push({ version: m[1], date: d.date, url, macUrl: '', studioUrl: '', report: reportHref });
     }
 
     if (!seen.has(FALLBACK_BUILD.version)) {
@@ -90,8 +97,14 @@
     if (button) {
       button.href = gameHref;
       button.textContent = gameHref.endsWith('.exe')
-        ? `HeroCraft.exe 내려받기 (v${latest.version} 본게임)`
+        ? `Windows 내려받기 · HeroCraft.exe (v${latest.version})`
         : `HeroCraft v${latest.version} 내려받기`;
+    }
+    const macHref = latest.macUrl && latest.macUrl.endsWith('.zip') ? LATEST_MAC_ZIP_URL : (latest.macUrl || LATEST_MAC_ZIP_URL);
+    const macBtn = document.querySelector('[data-macos-download]');
+    if (macBtn) {
+      macBtn.href = macHref;
+      macBtn.textContent = `macOS 내려받기 · HeroCraft-macos.zip (v${latest.version} · Universal)`;
     }
     const studioBtn = document.querySelector('[data-studio-download]');
     if (studioBtn) {
