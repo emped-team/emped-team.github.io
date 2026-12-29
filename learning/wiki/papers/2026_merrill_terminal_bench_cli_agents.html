@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ko" dir="ltr"><head><title>[평가·CLI하네스] Terminal-Bench · 실제 터미널 89과제와 하네스·오류 해부 (2026) · BioForge Intelligence</title><meta charset="utf-8"/><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source Serif 4:wght@400;700&amp;family=Inter:ital,wght@0,400;0,600;1,400;1,600&amp;family=JetBrains Mono:wght@400;600&amp;display=swap"/><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin="anonymous"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="og:site_name" content="BioForge Intelligence"/><meta property="og:title" content="[평가·CLI하네스] Terminal-Bench · 실제 터미널 89과제와 하네스·오류 해부 (2026) · BioForge Intelligence"/><meta property="og:type" content="website"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="[평가·CLI하네스] Terminal-Bench · 실제 터미널 89과제와 하네스·오류 해부 (2026) · BioForge Intelligence"/><meta name="twitter:description" content="Merrill, Shaw, Carlini et al."/><meta property="og:description" content="Merrill, Shaw, Carlini et al."/><meta property="og:image:alt" content="Merrill, Shaw, Carlini et al."/><meta property="og:image" content="https://emped-team.github.io/learning/wiki/static/og-image.png"/><meta property="og:image:url" content="https://emped-team.github.io/learning/wiki/static/og-image.png"/><meta name="twitter:image" content="https://emped-team.github.io/learning/wiki/static/og-image.png"/><meta property="og:image:type" content="image/.png"/><meta property="twitter:domain" content="emped-team.github.io/learning/wiki"/><meta property="og:url" content="https://emped-team.github.io/learning/wiki/papers/2026_merrill_terminal_bench_cli_agents"/><meta property="twitter:url" content="https://emped-team.github.io/learning/wiki/papers/2026_merrill_terminal_bench_cli_agents"/><link rel="icon" type="image/svg+xml" href="../static/bioforge_mark.svg"/><link rel="icon" type="image/png" href="../static/icon.png"/><link rel="apple-touch-icon" href="../static/icon.png"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,500..700;1,8..60,400&amp;display=swap"/><link rel="stylesheet" as="style" crossorigin="anonymous" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"/><meta name="description" content="Merrill, Shaw, Carlini et al."/><meta name="generator" content="Quartz"/><link href="../index.css" rel="stylesheet" type="text/css" data-persist="true"/><style>.expand-button {
+  position: absolute;
+  display: flex;
+  float: right;
+  padding: 0.4rem;
+  margin: 0.3rem;
+  right: 0;
+  color: var(--gray);
+  border-color: var(--dark);
+  background-color: var(--light);
+  border: 1px solid;
+  border-radius: 5px;
+  opacity: 0;
+  transition: 0.2s;
+}
+.expand-button > svg {
+  fill: var(--light);
+  filter: contrast(0.3);
+}
+.expand-button:hover {
+  cursor: pointer;
+  border-color: var(--secondary);
+}
+.expand-button:focus {
+  outline: 0;
+}
+
+pre:hover > .expand-button {
+  opacity: 1;
+  transition: 0.2s;
+}
+
+#mermaid-container {
+  position: fixed;
+  contain: layout;
+  z-index: 999;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  display: none;
+  backdrop-filter: blur(4px);
+  background: rgba(0, 0, 0, 0.5);
+}
+#mermaid-container.active {
+  display: inline-block;
+}
+#mermaid-container > #mermaid-space {
+  border: 1px solid var(--lightgray);
+  background-color: var(--light);
+  border-radius: 5px;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  height: 80vh;
+  width: 80vw;
+  overflow: hidden;
+}
+#mermaid-container > #mermaid-space > .mermaid-content {
+  position: relative;
+  transform-origin: 0 0;
+  transition: transform 0.1s ease;
+  overflow: visible;
+  min-height: 200px;
+  min-width: 200px;
+}
+#mermaid-container > #mermaid-space > .mermaid-content pre {
+  margin: 0;
+  border: none;
+}
+#mermaid-container > #mermaid-space > .mermaid-content svg {
+  max-width: none;
+  height: auto;
+}
+#mermaid-container > #mermaid-space > .mermaid-controls {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  display: flex;
+  gap: 8px;
+  padding: 8px;
+  background: var(--light);
+  border: 1px solid var(--lightgray);
+  border-radius: 6px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  z-index: 2;
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--lightgray);
+  background: var(--light);
+  color: var(--dark);
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  font-family: var(--bodyFont);
+  transition: all 0.2s ease;
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button:hover {
+  background: var(--lightgray);
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button:active {
+  transform: translateY(1px);
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button:nth-child(2) {
+  width: auto;
+  padding: 0 12px;
+  font-size: 14px;
+}
+/*# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VSb290IjoiQzpcXGRldlxcYmlvZm9yZ2VcXGludGVsbGlnZW5jZVxcd2lraVxccXVhcnR6XFxxdWFydHpcXGNvbXBvbmVudHNcXHN0eWxlcyIsInNvdXJjZXMiOlsibWVybWFpZC5pbmxpbmUuc2NzcyJdLCJuYW1lcyI6W10sIm1hcHBpbmdzIjoiQUFBQTtFQUNFO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBOztBQUVBO0VBQ0U7RUFDQTs7QUFHRjtFQUNFO0VBQ0E7O0FBR0Y7RUFDRTs7O0FBS0Y7RUFDRTtFQUNBOzs7QUFJSjtFQUNFO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7O0FBRUE7RUFDRTs7QUFHRjtFQUNFO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBOztBQUVBO0VBQ0U7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBOztBQUVBO0VBQ0U7RUFDQTs7QUFHRjtFQUNFO0VBQ0E7O0FBSUo7RUFDRTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBOztBQUVBO0VBQ0U7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTs7QUFFQTtFQUNFOztBQUdGO0VBQ0U7O0FBSUY7RUFDRTtFQUNBO0VBQ0EiLCJzb3VyY2VzQ29udGVudCI6WyIuZXhwYW5kLWJ1dHRvbiB7XG4gIHBvc2l0aW9uOiBhYnNvbHV0ZTtcbiAgZGlzcGxheTogZmxleDtcbiAgZmxvYXQ6IHJpZ2h0O1xuICBwYWRkaW5nOiAwLjRyZW07XG4gIG1hcmdpbjogMC4zcmVtO1xuICByaWdodDogMDsgLy8gTk9URTogcmlnaHQgd2lsbCBiZSBzZXQgaW4gbWVybWFpZC5pbmxpbmUudHNcbiAgY29sb3I6IHZhcigtLWdyYXkpO1xuICBib3JkZXItY29sb3I6IHZhcigtLWRhcmspO1xuICBiYWNrZ3JvdW5kLWNvbG9yOiB2YXIoLS1saWdodCk7XG4gIGJvcmRlcjogMXB4IHNvbGlkO1xuICBib3JkZXItcmFkaXVzOiA1cHg7XG4gIG9wYWNpdHk6IDA7XG4gIHRyYW5zaXRpb246IDAuMnM7XG5cbiAgJiA+IHN2ZyB7XG4gICAgZmlsbDogdmFyKC0tbGlnaHQpO1xuICAgIGZpbHRlcjogY29udHJhc3QoMC4zKTtcbiAgfVxuXG4gICY6aG92ZXIge1xuICAgIGN1cnNvcjogcG9pbnRlcjtcbiAgICBib3JkZXItY29sb3I6IHZhcigtLXNlY29uZGFyeSk7XG4gIH1cblxuICAmOmZvY3VzIHtcbiAgICBvdXRsaW5lOiAwO1xuICB9XG59XG5cbnByZSB7XG4gICY6aG92ZXIgPiAuZXhwYW5kLWJ1dHRvbiB7XG4gICAgb3BhY2l0eTogMTtcbiAgICB0cmFuc2l0aW9uOiAwLjJzO1xuICB9XG59XG5cbiNtZXJtYWlkLWNvbnRhaW5lciB7XG4gIHBvc2l0aW9uOiBmaXhlZDtcbiAgY29udGFpbjogbGF5b3V0O1xuICB6LWluZGV4OiA5OTk7XG4gIGxlZnQ6IDA7XG4gIHRvcDogMDtcbiAgd2lkdGg6IDEwMHZ3O1xuICBoZWlnaHQ6IDEwMHZoO1xuICBvdmVyZmxvdzogaGlkZGVuO1xuICBkaXNwbGF5OiBub25lO1xuICBiYWNrZHJvcC1maWx0ZXI6IGJsdXIoNHB4KTtcbiAgYmFja2dyb3VuZDogcmdiYSgwLCAwLCAwLCAwLjUpO1xuXG4gICYuYWN0aXZlIHtcbiAgICBkaXNwbGF5OiBpbmxpbmUtYmxvY2s7XG4gIH1cblxuICAmID4gI21lcm1haWQtc3BhY2Uge1xuICAgIGJvcmRlcjogMXB4IHNvbGlkIHZhcigtLWxpZ2h0Z3JheSk7XG4gICAgYmFja2dyb3VuZC1jb2xvcjogdmFyKC0tbGlnaHQpO1xuICAgIGJvcmRlci1yYWRpdXM6IDVweDtcbiAgICBwb3NpdGlvbjogZml4ZWQ7XG4gICAgdG9wOiA1MCU7XG4gICAgbGVmdDogNTAlO1xuICAgIHRyYW5zZm9ybTogdHJhbnNsYXRlKC01MCUsIC01MCUpO1xuICAgIGhlaWdodDogODB2aDtcbiAgICB3aWR0aDogODB2dztcbiAgICBvdmVyZmxvdzogaGlkZGVuO1xuXG4gICAgJiA+IC5tZXJtYWlkLWNvbnRlbnQge1xuICAgICAgcG9zaXRpb246IHJlbGF0aXZlO1xuICAgICAgdHJhbnNmb3JtLW9yaWdpbjogMCAwO1xuICAgICAgdHJhbnNpdGlvbjogdHJhbnNmb3JtIDAuMXMgZWFzZTtcbiAgICAgIG92ZXJmbG93OiB2aXNpYmxlO1xuICAgICAgbWluLWhlaWdodDogMjAwcHg7XG4gICAgICBtaW4td2lkdGg6IDIwMHB4O1xuXG4gICAgICBwcmUge1xuICAgICAgICBtYXJnaW46IDA7XG4gICAgICAgIGJvcmRlcjogbm9uZTtcbiAgICAgIH1cblxuICAgICAgc3ZnIHtcbiAgICAgICAgbWF4LXdpZHRoOiBub25lO1xuICAgICAgICBoZWlnaHQ6IGF1dG87XG4gICAgICB9XG4gICAgfVxuXG4gICAgJiA+IC5tZXJtYWlkLWNvbnRyb2xzIHtcbiAgICAgIHBvc2l0aW9uOiBhYnNvbHV0ZTtcbiAgICAgIGJvdHRvbTogMjBweDtcbiAgICAgIHJpZ2h0OiAyMHB4O1xuICAgICAgZGlzcGxheTogZmxleDtcbiAgICAgIGdhcDogOHB4O1xuICAgICAgcGFkZGluZzogOHB4O1xuICAgICAgYmFja2dyb3VuZDogdmFyKC0tbGlnaHQpO1xuICAgICAgYm9yZGVyOiAxcHggc29saWQgdmFyKC0tbGlnaHRncmF5KTtcbiAgICAgIGJvcmRlci1yYWRpdXM6IDZweDtcbiAgICAgIGJveC1zaGFkb3c6IDAgMnB4IDRweCByZ2JhKDAsIDAsIDAsIDAuMSk7XG4gICAgICB6LWluZGV4OiAyO1xuXG4gICAgICAubWVybWFpZC1jb250cm9sLWJ1dHRvbiB7XG4gICAgICAgIGRpc3BsYXk6IGZsZXg7XG4gICAgICAgIGFsaWduLWl0ZW1zOiBjZW50ZXI7XG4gICAgICAgIGp1c3RpZnktY29udGVudDogY2VudGVyO1xuICAgICAgICB3aWR0aDogMzJweDtcbiAgICAgICAgaGVpZ2h0OiAzMnB4O1xuICAgICAgICBwYWRkaW5nOiAwO1xuICAgICAgICBib3JkZXI6IDFweCBzb2xpZCB2YXIoLS1saWdodGdyYXkpO1xuICAgICAgICBiYWNrZ3JvdW5kOiB2YXIoLS1saWdodCk7XG4gICAgICAgIGNvbG9yOiB2YXIoLS1kYXJrKTtcbiAgICAgICAgYm9yZGVyLXJhZGl1czogNHB4O1xuICAgICAgICBjdXJzb3I6IHBvaW50ZXI7XG4gICAgICAgIGZvbnQtc2l6ZTogMTZweDtcbiAgICAgICAgZm9udC1mYW1pbHk6IHZhcigtLWJvZHlGb250KTtcbiAgICAgICAgdHJhbnNpdGlvbjogYWxsIDAuMnMgZWFzZTtcblxuICAgICAgICAmOmhvdmVyIHtcbiAgICAgICAgICBiYWNrZ3JvdW5kOiB2YXIoLS1saWdodGdyYXkpO1xuICAgICAgICB9XG5cbiAgICAgICAgJjphY3RpdmUge1xuICAgICAgICAgIHRyYW5zZm9ybTogdHJhbnNsYXRlWSgxcHgpO1xuICAgICAgICB9XG5cbiAgICAgICAgLy8gU3R5bGUgdGhlIHJlc2V0IGJ1dHRvbiBkaWZmZXJlbnRseVxuICAgICAgICAmOm50aC1jaGlsZCgyKSB7XG4gICAgICAgICAgd2lkdGg6IGF1dG87XG4gICAgICAgICAgcGFkZGluZzogMCAxMnB4O1xuICAgICAgICAgIGZvbnQtc2l6ZTogMTRweDtcbiAgICAgICAgfVxuICAgICAgfVxuICAgIH1cbiAgfVxufVxuIl19 */</style><link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet" type="text/css" data-persist="true"/><script src="../prescript.js" type="application/javascript" data-persist="true"></script><script type="application/javascript" data-persist="true">const fetchData = fetch("../static/contentIndex.json").then(data => data.json())</script></head><body data-slug="papers/2026_merrill_terminal_bench_cli_agents"><div id="quartz-root" class="page"><div class="inst-topbar-slot"><header><div class="inst-masthead" role="banner"><div class="inst-masthead-inner"><div class="inst-masthead-left"><button type="button" class="inst-mobile-index-btn" aria-label="Open research index" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><line x1="3" y1="5" x2="17" y2="5"></line><line x1="3" y1="10" x2="17" y2="10"></line><line x1="3" y1="15" x2="17" y2="15"></line></svg><span class="inst-mobile-index-label">Index</span></button><a href=".." class="inst-brand internal" aria-label="BioForge Intelligence Home"><img class="inst-mark inst-mark-light" src="../static/bioforge_mark.svg" alt width="26" height="26"/><img class="inst-mark inst-mark-dark" src="../static/bioforge_mark_dark.svg" alt width="26" height="26"/><span class="inst-brand-text"><span class="inst-wordmark">BioForge Intelligence</span><span class="inst-division-tag">RESEARCH ARCHIVE</span></span></a></div><div class="inst-masthead-actions"><div class="inst-masthead-search"><div class="search"><button class="search-button"><svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19.9 19.7"><title>Search</title><g class="search-path" fill="none"><path stroke-linecap="square" d="M18.5 18.3l-5.4-5.4"></path><circle cx="8" cy="8" r="7"></circle></g></svg><p>검색</p></button><div class="search-container"><div class="search-space"><input autocomplete="off" class="search-bar" name="search" type="text" aria-label="검색어를 입력하세요" placeholder="검색어를 입력하세요"/><div class="search-layout" data-preview="true"></div></div></div></div></div><button type="button" class="inst-nav-btn global-graph-icon" aria-label="Open interactive knowledge graph" title="Knowledge Graph (Ctrl+G)"><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="5" cy="6" r="2.2"></circle><circle cx="15" cy="5.5" r="2.2"></circle><circle cx="10" cy="14.5" r="2.4"></circle><line x1="6.9" y1="7.3" x2="8.8" y2="12.5"></line><line x1="13.5" y1="7.3" x2="11.3" y2="12.5"></line><line x1="7.2" y1="5.9" x2="12.8" y2="5.6"></line></svg><span class="inst-nav-btn-label">Graph</span></button><div class="inst-masthead-theme"><button class="darkmode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="dayIcon" x="0px" y="0px" viewBox="0 0 35 35" style="enable-background:new 0 0 35 35" xml:space="preserve" aria-label="다크 모드"><title>다크 모드</title><path d="M6,17.5C6,16.672,5.328,16,4.5,16h-3C0.672,16,0,16.672,0,17.5    S0.672,19,1.5,19h3C5.328,19,6,18.328,6,17.5z M7.5,26c-0.414,0-0.789,0.168-1.061,0.439l-2,2C4.168,28.711,4,29.086,4,29.5    C4,30.328,4.671,31,5.5,31c0.414,0,0.789-0.168,1.06-0.44l2-2C8.832,28.289,9,27.914,9,27.5C9,26.672,8.329,26,7.5,26z M17.5,6    C18.329,6,19,5.328,19,4.5v-3C19,0.672,18.329,0,17.5,0S16,0.672,16,1.5v3C16,5.328,16.671,6,17.5,6z M27.5,9    c0.414,0,0.789-0.168,1.06-0.439l2-2C30.832,6.289,31,5.914,31,5.5C31,4.672,30.329,4,29.5,4c-0.414,0-0.789,0.168-1.061,0.44    l-2,2C26.168,6.711,26,7.086,26,7.5C26,8.328,26.671,9,27.5,9z M6.439,8.561C6.711,8.832,7.086,9,7.5,9C8.328,9,9,8.328,9,7.5    c0-0.414-0.168-0.789-0.439-1.061l-2-2C6.289,4.168,5.914,4,5.5,4C4.672,4,4,4.672,4,5.5c0,0.414,0.168,0.789,0.439,1.06    L6.439,8.561z M33.5,16h-3c-0.828,0-1.5,0.672-1.5,1.5s0.672,1.5,1.5,1.5h3c0.828,0,1.5-0.672,1.5-1.5S34.328,16,33.5,16z     M28.561,26.439C28.289,26.168,27.914,26,27.5,26c-0.828,0-1.5,0.672-1.5,1.5c0,0.414,0.168,0.789,0.439,1.06l2,2    C28.711,30.832,29.086,31,29.5,31c0.828,0,1.5-0.672,1.5-1.5c0-0.414-0.168-0.789-0.439-1.061L28.561,26.439z M17.5,29    c-0.829,0-1.5,0.672-1.5,1.5v3c0,0.828,0.671,1.5,1.5,1.5s1.5-0.672,1.5-1.5v-3C19,29.672,18.329,29,17.5,29z M17.5,7    C11.71,7,7,11.71,7,17.5S11.71,28,17.5,28S28,23.29,28,17.5S23.29,7,17.5,7z M17.5,25c-4.136,0-7.5-3.364-7.5-7.5    c0-4.136,3.364-7.5,7.5-7.5c4.136,0,7.5,3.364,7.5,7.5C25,21.636,21.636,25,17.5,25z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="nightIcon" x="0px" y="0px" viewBox="0 0 100 100" style="enable-background:new 0 0 100 100" xml:space="preserve" aria-label="라이트 모드"><title>라이트 모드</title><path d="M96.76,66.458c-0.853-0.852-2.15-1.064-3.23-0.534c-6.063,2.991-12.858,4.571-19.655,4.571  C62.022,70.495,50.88,65.88,42.5,57.5C29.043,44.043,25.658,23.536,34.076,6.47c0.532-1.08,0.318-2.379-0.534-3.23  c-0.851-0.852-2.15-1.064-3.23-0.534c-4.918,2.427-9.375,5.619-13.246,9.491c-9.447,9.447-14.65,22.008-14.65,35.369  c0,13.36,5.203,25.921,14.65,35.368s22.008,14.65,35.368,14.65c13.361,0,25.921-5.203,35.369-14.65  c3.872-3.871,7.064-8.328,9.491-13.246C97.826,68.608,97.611,67.309,96.76,66.458z"></path></svg></button></div><span class="inst-masthead-divider" aria-hidden="true"></span><a href="https://emped-team.github.io/studio/#reels" class="inst-studio-link" target="_blank" rel="noopener noreferrer"><span>BioForge Studio</span><span class="inst-ext-arrow" aria-hidden="true">↗</span></a></div></div></div><div class="inst-drawer-backdrop" aria-hidden="true"></div></header></div><div id="quartz-body"><div class="left sidebar"><div class="explorer" data-behavior="collapse" data-collapsed="collapsed" data-savestate="true" data-data-fns="{&quot;order&quot;:[&quot;filter&quot;,&quot;map&quot;,&quot;sort&quot;],&quot;sortFn&quot;:&quot;(a,b)=>{let folderOrder={skills:1,reviews:2,algorithms:3,bio_ai:4,papers:5,troubleshooting:6,game_engineering:7},itemOrder={bioforge_signature_skills_showcase:1,rfc_004_skill_1_godot_combat_xray:2,rfc_005_skill_2_godot_vram_diet:3,rfc_007_skill_3_godot_move_showcase_ci:4,gamedev_skill_ecosystem_gap_analysis:5,ch0_ai_agent_empirical_review:20,ch1_context_window_physics:21,ch2_prompt_to_context_engineering:22,ch3_agent_loops_and_tool_interfaces:23,ch4_modern_harness_4_layers:24,ch5_memory_persistence_and_llm_wiki:25,ch6_workflows_vs_autonomous_agents:26,ch7_multi_agent_topology_and_modularity:27,ch8_critics_debate_and_physical_verifiers:28,ch9_eval_observability_and_token_economics:29,ch10_2026_frontier_living_chapter:30,harness_4_layers:31,multi_agent_scaling_and_failure:32,algo00_practical_cs_roadmap:40,algo01_big_o_and_data_structures:41,algo02_sorting_and_binary_search:42,algo03_trees_graphs_and_astar:43,algo04_aabb_sphere_bvh_collision:44,algo05_dp_edit_distance_sequence_alignment:45,algo06_fsm_behavior_trees_async_loops:46,critic_and_physical_verifiers:50,\&quot;2025_swanson_virtual_lab\&quot;:51,\&quot;2026_gottweis_ai_coscientist\&quot;:52,\&quot;2026_huang_biomni\&quot;:53,\&quot;2024_abramson_alphafold3_biomolecular_interactions\&quot;:54,\&quot;2025_passaro_boltz2_binding_affinity\&quot;:54.5,\&quot;2025_pacesa_bindcraft_protein_binders\&quot;:54.7,\&quot;2026_brixi_evo2_genome_foundation_model\&quot;:55,rfc_008_action_boss_and_stage_design:59,combat_moveset_pattern_db:59.5,rfc_002_herocraft_rule_hygiene_and_godot_aci:60,rfc_003_herocraft_verified_godot_skills:61,rfc_009_godot_netcode_ui_audio_skills_wave2:61.5,herocraft_asset_sourcing_catalog:62,rfc_006_herocraft_free_vfx_motion_sfx_pilot:63,rfc_001_studio_4plus1_architecture:64,\&quot;2024_liu_lost_in_the_middle\&quot;:71,\&quot;2025_modarressi_nolima\&quot;:72,\&quot;2022_wei_chain_of_thought\&quot;:73,\&quot;2024_zheng_personas_system_prompts\&quot;:74,\&quot;2024_tam_speak_freely_format_restrictions\&quot;:75,\&quot;2023_yao_react\&quot;:76,\&quot;2024_yang_swe_agent_aci\&quot;:77,\&quot;2024_wang_codeact\&quot;:78,\&quot;2026_kassis_scientific_agent_skills\&quot;:79,\&quot;2025_gan_rag_mcp_prompt_bloat\&quot;:80,\&quot;2025_xu_amem_agentic_memory\&quot;:81,\&quot;2025_chhikara_mem0_scalable_memory\&quot;:82,\&quot;2024_xia_agentless\&quot;:83,\&quot;2025_xia_live_swe_agent\&quot;:84,\&quot;2025_cemri_mast_multi_agent_failure\&quot;:85,\&quot;2025_kim_scaling_agent_systems\&quot;:86,\&quot;2025_cui_free_mad\&quot;:87,\&quot;2025_zhang_swebench_live\&quot;:88,\&quot;2025_yang_swebench_multimodal\&quot;:88.5,\&quot;2025_si_design2code_frontend\&quot;:88.7,\&quot;2024_xie_osworld_computer_agents\&quot;:88.8,\&quot;2025_snell_test_time_compute\&quot;:89,\&quot;2025_guo_deepseek_r1\&quot;:90,\&quot;2026_guo_underpar_budget_harness\&quot;:91,\&quot;2026_zhou_joytwin_realtime_3d_games\&quot;:92,\&quot;2025_lindenbauer_complexity_trap_observation_masking\&quot;:93,\&quot;2026_zhou_featurebench_agentic_coding\&quot;:94,\&quot;2025_tevet_closd_simulation_diffusion_control\&quot;:95,\&quot;2025_jain_r2e_gym_hybrid_verifiers\&quot;:96,\&quot;2026_deng_swebench_pro_long_horizon\&quot;:97,\&quot;2024_tessler_maskedmimic_physics_control\&quot;:98,\&quot;2026_zhang_agentic_context_engineering\&quot;:99,\&quot;2026_barres_tau2_bench_dual_control\&quot;:100,\&quot;2026_merrill_terminal_bench_cli_agents\&quot;:101,\&quot;2026_ouyang_reasoningbank_test_time_memory\&quot;:102,\&quot;2026_araujo_retargeting_matters_gmr\&quot;:103,\&quot;2026_lee_meta_harness_optimization\&quot;:104,\&quot;2026_xia_skillrl_recursive_skills\&quot;:105,case00_troubleshooting_compendium_hub:110,case01_multiplayer_guest_motion_drop:111,case02_lobby_background_combat_audio_leak:112,case03_intel_arc_d3d12_crash_and_vram_diet:113,case04_phantom_hitbox_224m_combat_xray:114,case05_heavy_winrate_skew_and_270match_convergence:115,net01_herocraft_v220_netcode_and_math:120,pipe01_garment_and_motion_pipeline:121,rig01_3d_rigging_and_outfit_basics:122};if(a.isFolder&amp;&amp;b.isFolder){let oa=folderOrder[a.slugSegment]??99,ob=folderOrder[b.slugSegment]??99;return oa!==ob?oa-ob:a.displayName.localeCompare(b.displayName,\&quot;ko\&quot;,{numeric:!0,sensitivity:\&quot;base\&quot;})}if(!a.isFolder&amp;&amp;!b.isFolder){let ia=itemOrder[a.slugSegment]??999,ib=itemOrder[b.slugSegment]??999;return ia!==ib?ia-ib:a.displayName.localeCompare(b.displayName,\&quot;ko\&quot;,{numeric:!0,sensitivity:\&quot;base\&quot;})}return a.isFolder?-1:1}&quot;,&quot;filterFn&quot;:&quot;node=>node.slugSegment!==\&quot;tags\&quot;&amp;&amp;node.slugSegment!==\&quot;assets\&quot;&quot;,&quot;mapFn&quot;:&quot;node=>{if(node.isFolder){let folderNames={skills:\&quot;01 \\xB7 Signature Skills\&quot;,reviews:\&quot;02 \\xB7 Agent Architecture\&quot;,algorithms:\&quot;03 \\xB7 Practical CS &amp; Algorithms\&quot;,bio_ai:\&quot;04 \\xB7 Bio \\xD7 AI\&quot;,papers:\&quot;05 \\xB7 Papers &amp; Studio R&amp;D\&quot;,troubleshooting:\&quot;06 \\xB7 Troubleshooting\&quot;,game_engineering:\&quot;07 \\xB7 Game Engineering &amp; Netcode\&quot;};folderNames[node.slugSegment]&amp;&amp;(node.displayName=folderNames[node.slugSegment])}}&quot;}"><button type="button" class="explorer-toggle mobile-explorer hide-until-loaded" data-mobile="true" aria-controls="explorer-60"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button><button type="button" class="title-button explorer-toggle desktop-explorer" data-mobile="false" aria-expanded="true"><h2>INDEX</h2><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><div id="explorer-60" class="explorer-content" aria-expanded="false" role="group"><ul class="explorer-ul overflow" id="list-0"><li class="overflow-end"></li></ul></div><template id="template-file"><li><a href="#"></a></li></template><template id="template-folder"><li><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div><button class="folder-button"><span class="folder-title"></span></button></div></div><div class="folder-outer"><ul class="content"></ul></div></li></template></div></div><div class="center"><div class="page-header"><div class="popover-hint"><div class="monograph-header"><div class="monograph-topbar"><a href="../papers" class="monograph-track-crumb internal">05 · Papers &amp; Studio R&amp;D</a><div class="monograph-actions"><button type="button" class="inst-slide-trigger-btn" data-slide-open="true" title="목차부터 슬라이드로 넘겨보기 (단축키: S)"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="9.5" rx="1"></rect><path d="M5.5 14.5h5M8 12v2.5"></path></svg><span>슬라이드 브리핑</span><span class="inst-slide-badge"></span></button><button type="button" class="inst-ghost-btn global-graph-icon">Knowledge Graph</button><a href=".." class="inst-ghost-btn internal">← All Publications</a></div></div><h1 class="article-title monograph-title">[평가·CLI하네스] Terminal-Bench · 실제 터미널 89과제와 하네스·오류 해부 (2026)</h1><div class="monograph-meta-ledger"><div class="monograph-meta-item"><span class="monograph-meta-label">INSTITUTE</span><span class="monograph-meta-value">BioForge Intelligence</span></div><div class="monograph-meta-item"><span class="monograph-meta-label">UPDATED</span><span class="monograph-meta-value is-mono">2026.12.22</span></div><div class="monograph-meta-item"><span class="monograph-meta-label">READING</span><span class="monograph-meta-value is-mono">13 min</span></div><div class="monograph-meta-item"><span class="monograph-meta-label">STATUS</span><span class="inst-status is-verified">verified</span></div></div><details class="monograph-toc"><summary>Contents (5)</summary><ol class="monograph-toc-grid"><li class="d-1"><a href="#1-핵심-약어--어원-사전-abbreviation--왜-이렇게-부를까">1. 핵심 약어 · 어원 사전 (Abbreviation &amp; “왜 이렇게 부를까?“)</a></li><li class="d-1"><a href="#2-harbor-평가-구조--table-2-실측--오류-분류학">2. Harbor 평가 구조 · Table 2 실측 · 오류 분류학</a></li><li class="d-2"><a href="#-주요-모델--에이전트-하네스-실측-table-2-74과제-토큰-합산-기준">① 주요 모델 × 에이전트 하네스 실측 (Table 2, 74과제 토큰 합산 기준)</a></li><li class="d-2"><a href="#-인간-예측-난이도43-자원-상관app-g-궤적명령-실패-지문4445">② 인간 예측 난이도(§4.3), 자원 상관(App. G), 궤적·명령 실패 지문(§4.4–§4.5)</a></li><li class="d-1"><a href="#3-bioforge-하네스--cli-도구-설계-직결-시사점">3. BioForge 하네스 · CLI 도구 설계 직결 시사점</a></li></ol></details></div></div></div><article class="popover-hint"><h1 id="merrill-shaw-carlini-et-al-stanford--laude-institute--iclr-2026--terminal-bench-benchmarking-agents-on-hard-realistic-tasks-in-command-line-interfaces">Merrill, Shaw, Carlini et al. (Stanford · Laude Institute · ICLR 2026) — Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#merrill-shaw-carlini-et-al-stanford--laude-institute--iclr-2026--terminal-bench-benchmarking-agents-on-hard-realistic-tasks-in-command-line-interfaces" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h1>
+<blockquote class="callout tip" data-callout="tip">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>IMPORTANT</p></div>
+                  
+                </div>
+<div class="callout-content">
+<p><strong>30초 핵심 발견 (단일 헤드리스 터미널 <code>Terminus 2</code>가 <code>65×</code> 적은 입력 토큰으로 상용 하네스를 추월하고, “많은 턴 · 긴 출력”은 성공과 무관했다):</strong></p>
+<ul>
+<li><strong>89개 실전 Docker 터미널 과제 &amp; 32,155회 실측 (<code>§2</code>–<code>§4</code> · <code>Table 2</code>):</strong> 93명의 기여자가 모은 229개 후보 중 3명의 숙련 인간 감사자가 과제당 약 <code>~3</code>시간(총 <code>~3 reviewer-hours/task</code>)을 투입해 검증한 <strong>89개 실제 터미널 과제</strong>(<code>Terminal-Bench 2.0</code>)에서 <code>6</code>종 에이전트 × <code>16+</code> 프론티어 모델을 평가했다. 1위는 <strong><code>GPT-5.2 + Codex CLI</code> <code>62.9% ± 3.0%</code></strong> (<code>137.5M</code> 입력 / <code>2.3M</code> 출력 토큰)였고, <strong>단일 Bash 터미널만 쓰는 중립 하네스 <code>Terminus 2</code></strong> + <code>Claude Opus 4.5</code>가 <strong><code>57.8% ± 2.5%</code></strong> 로 <strong><code>Claude Code</code> (<code>52.1%</code>, <code>256.9M</code> 입력)</strong> 와 <strong><code>OpenHands</code> (<code>51.9%</code>, <code>151.4M</code> 입력)</strong> 를 <strong><code>3.9M</code> 입력 토큰(<code>65.9×</code> 절감)</strong> 으로 앞섰다.</li>
+<li><strong>턴 수·토큰량 증가가 성능과 무관 &amp; 인간-에이전트 난이도 괴리 (<code>§4.3</code> · <code>App. G</code>):</strong> <code>Terminus 2</code> 전 모델 집계에서 평균 턴 수(<code>r = -0.028</code>, <code>p = 0.916</code>)와 출력 토큰 수(<code>r = -0.170</code>, <code>p = 0.515</code>) 모두 성공률과 유의한 상관이 없었다(<code>GPT-5-Nano</code>는 평균 <code>~60k</code> 토큰을 생성하고도 <code>~8%</code> 성공에 그침). 인간이 “어렵다(Hard)“고 본 과제의 <strong><code>93.3%</code></strong> 는 모델에게도 어려웠지만, 인간이 “중간(Medium)“이라 본 과제의 <strong><code>54.5%</code></strong> 도 모델에게는 어려움(<code>Hard</code>, <code>&lt;33.3%</code>)으로 판정됐다(<code>r = 0.436, p &lt; 0.001</code>).</li>
+<li><strong>CLI 명령 실패 1위는 <code>PATH</code>·미설치 바이너리 호출 <code>24.1%</code> (<code>§4.4</code>–<code>§4.5</code>):</strong> <code>MAST</code>를 CLI 환경에 맞게 재구성한 <strong>실행(<code>Execution</code>) · 일관성(<code>Coherence</code>) · 검증(<code>Verification</code>)</strong> 3대 궤적 오류에서 <code>Opus 4.5</code>와 <code>GPT-5.2</code>는 <strong>실행 오류</strong>가 지배적이었고(<code>Qwen Coder</code>는 3영역 균형 실패), 3,800건의 개별 명령 실패 중 <strong><code>24.1%</code>가 <code>PATH</code> 누락/미설치 실행 파일 호출</strong>, <code>9.6%</code>가 실행 시점 오류였다.</li>
+</ul>
+</div>
+</blockquote>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th style="text-align:left;">항목</th><th style="text-align:left;">실측 메타데이터 (<code>2026-12-22</code> 검증)</th></tr></thead><tbody><tr><td style="text-align:left;"><strong>저자 / 학회</strong></td><td style="text-align:left;">Mike A. Merrill, Alexander Glenn Shaw, Nicholas Carlini, Boxuan Li, Harsh Raj, Ivan Bercovich 외 총 <code>85</code>명 (Stanford · Laude Institute · Anthropic · UC Berkeley · MIT · CMU 등) — <em><strong>ICLR 2026</strong></em> (<code>arXiv:2601.11868v1</code>, <code>2026-01-17</code>, 출판 <code>2026-04-20</code>) · <a href="https://arxiv.org/html/2601.11868v1" class="external">원문 HTML<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a> · <a href="https://www.tbench.ai/" class="external">공식 사이트<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a></td></tr><tr><td style="text-align:left;"><strong>실측 모델 (<code>tested_models</code>)</strong></td><td style="text-align:left;"><code>GPT-5.2</code>, <code>GPT-5</code>, <code>GPT-5-Mini/Nano</code>, <code>Claude Opus 4.5/4.1</code>, <code>Sonnet 4.5</code>, <code>Haiku 4.5</code>, <code>Gemini 3 Pro/Flash</code>, <code>Gemini 2.5 Pro/Flash</code>, <code>Grok 4</code>, <code>Kimi K2 Thinking/Instruct</code>, <code>Qwen 3 Coder 480B</code>, <code>GLM 4.6</code>, <code>MiniMax M2</code>, <code>GPT-OSS-120B/20B</code> × 6하네스 (<code>32,155</code>회 시도)</td></tr><tr><td style="text-align:left;"><strong>현재 유효성 (<code>validity</code>)</strong></td><td style="text-align:left;"><strong><code>current</code></strong> — <em>ICLR 2026</em> 동료심사 완결 · 2026년 최신 프론티어 모델(<code>GPT-5.2</code> · <code>Opus 4.5</code> · <code>Gemini 3 Pro</code>)과 상용 CLI 하네스를 동일 Docker 샌드박스에서 비교한 표준 실증</td></tr><tr><td style="text-align:left;"><strong>OpenAlex 피인용수</strong></td><td style="text-align:left;"><strong><code>910</code>회</strong> (<code>as of 2026-12-22</code>, <a href="https://openalex.org/W7125193990" class="external">OpenAlex W7125193990<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a>)</td></tr></tbody></table></div>
+<hr/>
+<h2 id="1-핵심-약어--어원-사전-abbreviation--왜-이렇게-부를까">1. 핵심 약어 · 어원 사전 (<code>Abbreviation</code> &amp; “왜 이렇게 부를까?“)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#1-핵심-약어--어원-사전-abbreviation--왜-이렇게-부를까" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th style="text-align:left;">용어 (약어)</th><th style="text-align:left;">영어 원문 (Full Name)</th><th style="text-align:left;">왜 이렇게 부를까? (어원 · 직역)</th><th style="text-align:left;">실전 핵심 뜻 &amp; 주의점</th></tr></thead><tbody><tr><td style="text-align:left;"><strong>Terminal-Bench 2.0</strong></td><td style="text-align:left;"><strong>Terminal</strong> <strong>Bench</strong>mark 2.0</td><td style="text-align:left;">파일 편집기나 IDE 전용 버튼 대신 리눅스 <strong>터미널(Terminal)</strong> 셸 하나만으로 엔지니어 실무를 끝내는지 평가하는 시험지이기 때문이다.</td><td style="text-align:left;"><code>229</code>개 후보에서 특이성(<code>Specificity</code>)·해결가능성(<code>Solvability</code>)·부정방지(<code>Integrity</code>) 3대 기준을 통과한 <strong><code>89</code>개</strong> Docker 과제로 구성된다.</td></tr><tr><td style="text-align:left;"><strong>Terminus 2</strong></td><td style="text-align:left;"><strong>Terminus</strong> (로마 신화 ‘경계·종착역’ + <strong>Terminal</strong> 어근)</td><td style="text-align:left;">특정 회사 모델에 맞춘 화려한 도구를 다 빼고, <strong>종착역(Terminus)</strong> 처럼 가장 최소한의 헤드리스 Bash 터미널 1개만 남겨 모델 본연의 실력을 재기 때문이다.</td><td style="text-align:left;"><code>Claude Opus 4.5</code> 기준 <code>Terminus 2</code> (<code>57.8%</code>, <code>3.9M</code>)가 전용 도구 모음인 <code>Claude Code</code> (<code>52.1%</code>, <code>256.9M</code>)보다 정확도는 높고 입력 토큰은 <code>65×</code> 적었다.</td></tr><tr><td style="text-align:left;"><strong>Harbor</strong></td><td style="text-align:left;"><strong>Harbor</strong> Evaluation Harness</td><td style="text-align:left;">여러 컨테이너 샌드박스와 <code>26</code>개 어댑터 벤치마크가 정박해 병렬 실행(<code>32~100</code> 컨테이너)되는 <strong>항구(Harbor)</strong> 역할을 하기 때문이다.</td><td style="text-align:left;"><code>harbor run -d terminal-bench@2.0</code> 명령 하나로 <code>Codex CLI</code>, <code>Claude Code</code>, <code>OpenHands</code> 등을 동일 컨테이너 조건에서 실행한다.</td></tr><tr><td style="text-align:left;"><strong>MAST (CLI 3축)</strong></td><td style="text-align:left;"><strong>M</strong>ulti-<strong>A</strong>gent <strong>S</strong>ystem <strong>T</strong>axonomy (3-Class CLI Adaptation)</td><td style="text-align:left;">원래 멀티에이전트 실패 분류학(<a href="../papers/2025_cemri_mast_multi_agent_failure" class="internal alias" data-slug="papers/2025_cemri_mast_multi_agent_failure">MAST</a>)에서 단일 터미널 에이전트에 무관한 항목을 덜어내고 <strong>실행·일관성·검증</strong> 3축으로 재편했기 때문이다.</td><td style="text-align:left;">인간 레이블 <code>120</code>개 궤적 대비 <code>GPT-5</code> 심판 일치율 <strong><code>90%</code></strong> (<code>정밀도 92% · 재현율 90%</code>)로 모델별 약점 지문을 갈라낸다.</td></tr><tr><td style="text-align:left;"><strong>ABC Checklist</strong></td><td style="text-align:left;"><strong>A</strong>gentic <strong>B</strong>enchmark <strong>C</strong>hecklist</td><td style="text-align:left;">에이전트 벤치마크 자체의 치팅·누수·불안정성을 점검하는 <strong>기초 기본기(ABC)</strong> 감리표이기 때문이다.</td><td style="text-align:left;"><code>Terminal-Bench</code>도 비결정적 테스트 방지(<code>I.f.2</code>)와 비공개 홀드아웃 세트 부재(<code>III.3</code>)는 <code>0</code>점 한계로 투명하게 공개했다.</td></tr></tbody></table></div>
+<hr/>
+<h2 id="2-harbor-평가-구조--table-2-실측--오류-분류학">2. <code>Harbor</code> 평가 구조 · <code>Table 2</code> 실측 · 오류 분류학<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#2-harbor-평가-구조--table-2-실측--오류-분류학" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<pre><button class="expand-button" aria-label="Expand mermaid diagram" data-view-component="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path fill-rule="evenodd" d="M3.72 3.72a.75.75 0 011.06 1.06L2.56 7h10.88l-2.22-2.22a.75.75 0 011.06-1.06l3.5 3.5a.75.75 0 010 1.06l-3.5 3.5a.75.75 0 11-1.06-1.06l2.22-2.22H2.56l2.22 2.22a.75.75 0 11-1.06 1.06l-3.5-3.5a.75.75 0 010-1.06l3.5-3.5z"></path></svg></button><code class="mermaid" data-clipboard="&quot;flowchart LR\n    TASK[\&quot;89개 Docker 터미널 과제&lt;br/>과제당 ~3h 인간 감사 · Oracle 검증\&quot;] --> HARBOR[\&quot;Harbor 병렬 샌드박스&lt;br/>Daytona 32~100 컨테이너\&quot;]\n    HARBOR --> AG[\&quot;6종 CLI 하네스 비교&lt;br/>Terminus 2 (Bash) vs Codex/Claude/OpenHands\&quot;]\n    AG --> TEST[\&quot;최종 컨테이너 상태 테스트&lt;br/>명령 과정이 아닌 결과 상태만 채점\&quot;]\n    TEST --> ERR[\&quot;실패 궤적 · 명령 이중 해부&lt;br/>실행(PATH 24.1%) · 일관성 · 검증\&quot;]&quot;">flowchart LR
+    TASK[&quot;89개 Docker 터미널 과제&lt;br/>과제당 ~3h 인간 감사 · Oracle 검증&quot;] --> HARBOR[&quot;Harbor 병렬 샌드박스&lt;br/>Daytona 32~100 컨테이너&quot;]
+    HARBOR --> AG[&quot;6종 CLI 하네스 비교&lt;br/>Terminus 2 (Bash) vs Codex/Claude/OpenHands&quot;]
+    AG --> TEST[&quot;최종 컨테이너 상태 테스트&lt;br/>명령 과정이 아닌 결과 상태만 채점&quot;]
+    TEST --> ERR[&quot;실패 궤적 · 명령 이중 해부&lt;br/>실행(PATH 24.1%) · 일관성 · 검증&quot;]
+</code><div id="mermaid-container" role="dialog"><div id="mermaid-space"><div class="mermaid-content"></div></div></div></pre>
+<p><em>도식 1. Terminal-Bench 2.0의 결과 기반 검증 및 이중 오류 해부 파이프라인(<code>§2</code>–<code>§4</code>) — 에이전트가 어떤 도구나 셸 명령을 썼는지 과정에 묶지 않고 최종 컨테이너 상태로만 채점하며, 실패한 32,155회 시도에서 궤적·명령 실패 지문을 정량 분리한다.</em></p>
+<h3 id="-주요-모델--에이전트-하네스-실측-table-2-74과제-토큰-합산-기준">① 주요 모델 × 에이전트 하네스 실측 (<code>Table 2</code>, 74과제 토큰 합산 기준)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#-주요-모델--에이전트-하네스-실측-table-2-74과제-토큰-합산-기준" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th style="text-align:left;">모델 (<code>Model</code>)</th><th style="text-align:left;">하네스 (<code>Agent</code>)</th><th style="text-align:center;">해결률 (<code>95% CI</code>)</th><th style="text-align:right;">입력 토큰</th><th style="text-align:right;">출력 토큰</th><th style="text-align:left;">핵심 공학적 해석</th></tr></thead><tbody><tr><td style="text-align:left;"><strong><code>GPT-5.2</code></strong></td><td style="text-align:left;"><code>Codex CLI</code></td><td style="text-align:center;"><strong><code>62.9% ± 3.0%</code></strong></td><td style="text-align:right;"><code>137.5M</code></td><td style="text-align:right;"><code>2.3M</code></td><td style="text-align:left;">전체 1위 (<code>GPT-5-Nano Codex CLI</code> <code>11.5%</code> 대비 <code>+51.4%p</code> 모델 격차)</td></tr><tr><td style="text-align:left;"><strong><code>Claude Opus 4.5</code></strong></td><td style="text-align:left;"><strong><code>Terminus 2</code></strong></td><td style="text-align:center;"><strong><code>57.8% ± 2.5%</code></strong></td><td style="text-align:right;"><strong><code>3.9M</code></strong></td><td style="text-align:right;"><code>1.3M</code></td><td style="text-align:left;">단일 Bash 도구가 <code>Claude Code</code>(<code>52.1%</code>) · <code>OpenHands</code>(<code>51.9%</code>) 추월</td></tr><tr><td style="text-align:left;"><strong><code>Gemini 3 Pro</code></strong></td><td style="text-align:left;"><strong><code>Terminus 2</code></strong></td><td style="text-align:center;"><strong><code>56.9% ± 2.5%</code></strong></td><td style="text-align:right;"><strong><code>5.1M</code></strong></td><td style="text-align:right;"><code>2.2M</code></td><td style="text-align:left;">최소 중립 하네스 상위권 (<code>Gemini 2.5 Pro</code> <code>32.6%</code> 대비 <code>8</code>개월 내 급등)</td></tr><tr><td style="text-align:left;"><strong><code>GPT-5.2</code></strong></td><td style="text-align:left;"><code>Terminus 2</code></td><td style="text-align:center;"><code>54.0% ± 2.9%</code></td><td style="text-align:right;"><code>12.4M</code></td><td style="text-align:right;"><code>2.6M</code></td><td style="text-align:left;"><code>Codex CLI</code> (<code>62.9%</code>)가 <code>GPT-5.2</code>에 최적화된 전용 하네스 이득 입증 (<code>+8.9%p</code>)</td></tr><tr><td style="text-align:left;"><strong><code>Claude Opus 4.5</code></strong></td><td style="text-align:left;"><code>Claude Code</code></td><td style="text-align:center;"><code>52.1% ± 2.5%</code></td><td style="text-align:right;"><code>256.9M</code></td><td style="text-align:right;"><code>0.8M</code></td><td style="text-align:left;">풍부한 컨텍스트·도구로 입력 토큰은 <code>Terminus 2</code> 대비 <code>65.9×</code> 소모</td></tr><tr><td style="text-align:left;"><strong><code>Gemini 3 Flash</code></strong></td><td style="text-align:left;"><code>Terminus 2</code></td><td style="text-align:center;"><code>51.7% ± 3.1%</code></td><td style="text-align:right;"><code>52.1M</code></td><td style="text-align:right;"><code>2.6M</code></td><td style="text-align:left;">경량 Flash 세대가 직전 세대 Pro(<code>Gemini 2.5 Pro</code> <code>32.6%</code>)를 <code>+19.1%p</code> 역전</td></tr><tr><td style="text-align:left;"><strong><code>Kimi K2 Thinking</code></strong></td><td style="text-align:left;"><code>Terminus 2</code></td><td style="text-align:center;"><strong><code>35.7% ± 2.8%</code></strong></td><td style="text-align:right;"><code>84.5M</code></td><td style="text-align:right;"><code>1.6M</code></td><td style="text-align:left;">오픈가중치 모델 최고 성적 (상위 13개 조합은 독점 모델이 점유)</td></tr><tr><td style="text-align:left;"><strong><code>Gemini 2.5 Pro</code></strong></td><td style="text-align:left;"><code>Terminus 2</code> / <code>OpenHands</code></td><td style="text-align:center;"><code>32.6%</code> vs <code>15.7%</code></td><td style="text-align:right;"><code>6.1M</code> / <code>13.2M</code></td><td style="text-align:right;"><code>2.9M</code> / <code>0.9M</code></td><td style="text-align:left;">동일 모델도 하네스 궁합에 따라 <code>~17%p</code> 성능 격차 발생</td></tr><tr><td style="text-align:left;"><strong><code>Qwen 3 Coder 480B</code></strong></td><td style="text-align:left;"><code>OpenHands</code> / <code>Terminus 2</code></td><td style="text-align:center;"><code>24.3%</code> / <code>23.9%</code></td><td style="text-align:right;"><code>146.9M</code> / <code>81.0M</code></td><td style="text-align:right;"><code>1.1M</code> / <code>0.8M</code></td><td style="text-align:left;"><code>Terminus 2</code> 입력 토큰이 거의 절반이면서 동등 성능</td></tr><tr><td style="text-align:left;"><strong><code>GPT-5-Nano</code></strong></td><td style="text-align:left;"><code>Codex CLI</code> / <code>Terminus 2</code></td><td style="text-align:center;"><code>11.5%</code> / <code>7.9%</code></td><td style="text-align:right;"><code>2.1M</code> / <code>13.7M</code></td><td style="text-align:right;"><code>0.8M</code> / <code>5.3M</code></td><td style="text-align:left;">장황한 출력 토큰(<code>~60k</code>/과제)이 성공과 무관함을 보여주는 반증</td></tr></tbody></table></div>
+<h3 id="-인간-예측-난이도43-자원-상관app-g-궤적명령-실패-지문4445">② 인간 예측 난이도(<code>§4.3</code>), 자원 상관(<code>App. G</code>), 궤적·명령 실패 지문(<code>§4.4</code>–<code>§4.5</code>)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#-인간-예측-난이도43-자원-상관app-g-궤적명령-실패-지문4445" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th style="text-align:left;">분석 항목</th><th style="text-align:left;">실측 수치</th><th style="text-align:left;">공학적 원인 &amp; 실전 시사점</th></tr></thead><tbody><tr><td style="text-align:left;"><strong>인간 vs 모델 난이도 (<code>Figure 7</code>)</strong></td><td style="text-align:left;">전체 상관 <code>r = 0.436</code> (<code>p &lt; 0.001</code>) · 인간 Hard → <strong><code>93.3%</code></strong> 모델 Hard</td><td style="text-align:left;">인간 <strong>Medium 과제의 <code>54.5%</code></strong> 도 모델엔 Hard (<code>&lt;33.3%</code>, 예: XSS 우회 · Redcode 전략 등 창의/적대적 추론)</td></tr><tr><td style="text-align:left;"><strong>턴 수 · 출력 토큰 상관 (<code>App. G.1</code>–<code>G.2</code>)</strong></td><td style="text-align:left;">턴 수 <code>r = -0.028</code> (<code>p = 0.916</code>) · 출력 토큰 <code>r = -0.170</code> (<code>p = 0.515</code>)</td><td style="text-align:left;">턴을 늘리거나 말을 길게 생성해도(<code>35</code>턴 <code>GLM/Qwen</code> <code>24%</code> vs <code>7</code>턴 <code>GPT-5</code> <code>35%</code>) 결정 품질이 낮으면 해결 불가</td></tr><tr><td style="text-align:left;"><strong>궤적 오류 분포 (<code>§4.4</code> · <code>Table 4</code>)</strong></td><td style="text-align:left;"><code>Opus 4.5</code> · <code>GPT-5.2</code>는 <strong>실행(<code>Execution</code>) 지배</strong> · <code>Qwen Coder</code>는 3축 균형 실패</td><td style="text-align:left;">프론티어 모델은 맥락·검증보다 <strong>명세 준수·종료 조건·반복 탈출</strong> 제어가 병목 (<code>GPT-5</code> 심판 인간 일치 <code>90%</code>)</td></tr><tr><td style="text-align:left;"><strong>명령 오류 빈도 (<code>§4.5</code> · <code>Figure 9</code>)</strong></td><td style="text-align:left;">명령 오류율 <strong><code>9.2%</code></strong> (<code>Grok 4</code>) ~ <strong><code>26.7%</code></strong> (<code>GPT-OSS-120B</code>) · <code>3,800</code>건 분류</td><td style="text-align:left;">최빈 실패 1위는 <strong><code>PATH</code> 부재/미설치 실행파일 호출 <code>24.1%</code></strong>, 2위는 <strong>실행 파일 런타임 실패 <code>9.6%</code></strong></td></tr></tbody></table></div>
+<hr/>
+<h2 id="3-bioforge-하네스--cli-도구-설계-직결-시사점">3. BioForge 하네스 · CLI 도구 설계 직결 시사점<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#3-bioforge-하네스--cli-도구-설계-직결-시사점" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ol>
+<li><strong>얇은 단일 터미널 + <code>PATH</code>/도구 가시성 사전 보장 (<code>Terminus 2</code> 교훈, <code>Ch.03 · Ch.04</code>):</strong> <code>Opus 4.5</code>와 <code>Gemini 3 Pro</code>에서 복잡한 도구 래퍼(<code>OpenHands</code> · <code>Claude Code</code>)보다 <strong>단일 Bash 인터페이스(<code>Terminus 2</code>)가 오히려 더 높은 정확도와 <code>10×~65×</code> 적은 입력 토큰</strong>을 기록했다. 반면 명령 실패의 <strong><code>24.1%</code></strong> 가 “설치 안 됨 / <code>PATH</code> 누락”이었다. BioForge의 <code>py tools/...</code> CLI(<code>gd_aci_inspector.py</code>, <code>bioforge_session_cockpit.py</code>, <code>lint_wiki.py</code>)를 <strong>가장 단순한 단일 CLI + 실행 가능 경로 명시</strong>로 유지한 것이 프론티어 모델 친화적 설계임을 정량 확증한다.</li>
+<li><strong>“턴 수·토큰”이 아니라 “인간 Medium 속 숨은 적대적/창의적 난제(<code>54.5%</code>)“를 겨냥한 검증 루프 (<code>Ch.08 · Ch.09</code>):</strong> 모델에게 100턴·<code>100M</code> 토큰을 허용해도 <code>r = -0.028</code>로 성공률이 오르지 않는다. 대신 <code>Terminal-Bench</code>가 <code>Adversarial Exploit Agent</code>로 테스트 허점을 먼저 공격해 막았듯(<code>App. B.4</code>), BioForge도 <code>bioforge-critic</code> 적대적 감사와 결정론 검증기(<code>Combat X-Ray</code>, <code>lint_wiki.py</code>)로 <strong>결과 상태(Outcome)</strong> 를 엄격히 검증해야 한다.</li>
+<li><strong>BioForge 에이전트별 실패 지문 차별화 (<code>§4.4</code>):</strong> 모델·하네스 조합에 따라 실패 프로파일이 <strong>실행 지시 불복종/반복(<code>Execution</code>)</strong> 인지 <strong>문맥 망실(<code>Coherence</code>)</strong> 인지 <strong>거짓 검증 통과(<code>Verification</code>)</strong> 인지 다르다. <code>COFOUNDER_MISALIGNMENT_LEDGER</code>와 <code>hooks.json</code> 게이트는 특히 프론티어 모델의 최다 결함인 <strong><code>Disobey Specification</code> · <code>Step Repetition</code> · <code>Weak Verification</code></strong> 을 하드 가드로 차단해야 한다.</li>
+</ol>
+<ul>
+<li><strong>연계 문서:</strong> <a href="../reviews/ch3_agent_loops_and_tool_interfaces" class="internal alias" data-slug="reviews/ch3_agent_loops_and_tool_interfaces">Ch.03 에이전트 루프 &amp; 도구 ACI</a> · <a href="../reviews/ch4_modern_harness_4_layers" class="internal alias" data-slug="reviews/ch4_modern_harness_4_layers">Ch.04 현대 하네스 4계층 해부</a> · <a href="../reviews/ch8_critics_debate_and_physical_verifiers" class="internal alias" data-slug="reviews/ch8_critics_debate_and_physical_verifiers">Ch.08 비판자 · 토론 · 물리 검증기</a> · <a href="../reviews/ch9_eval_observability_and_token_economics" class="internal alias" data-slug="reviews/ch9_eval_observability_and_token_economics">Ch.09 평가 · 관측성 · 토큰 경제학</a> · <a href="../reviews/ch10_2026_frontier_living_chapter" class="internal alias" data-slug="reviews/ch10_2026_frontier_living_chapter">Ch.10 2026+ 프론티어 Living Chapter</a> · <a href="../papers/2025_cemri_mast_multi_agent_failure" class="internal alias" data-slug="papers/2025_cemri_mast_multi_agent_failure">MAST · 14대 실패 분류학</a> · <a href="../papers/2026_deng_swebench_pro_long_horizon" class="internal alias" data-slug="papers/2026_deng_swebench_pro_long_horizon">SWE-Bench Pro · 장수평선 실패 해부</a> · <a href="../papers/2026_guo_underpar_budget_harness" class="internal alias" data-slug="papers/2026_guo_underpar_budget_harness">UnderPar · 0토큰 선행 탐색 &amp; 델타 캐시</a></li>
+</ul></article><hr/><div class="page-footer"><div class="graph"><div class="graph-header-row"><div class="graph-header-text"><h3>Knowledge Graph</h3><span class="graph-hint">8 Core Hubs labeled · Hover or zoom to reveal neighbors · Click to navigate</span></div><button type="button" class="global-graph-icon graph-expand-btn" aria-label="Open full-screen knowledge graph">Expand Full View ↗</button></div><div class="graph-legend" aria-label="Knowledge graph taxonomy legend"><span class="graph-legend-item"><span class="graph-legend-dot" style="background-color: var(--graph-hub);"></span>Index Hub</span><span class="graph-legend-item"><span class="graph-legend-dot" style="background-color: var(--graph-skills);"></span>01 · Skills</span><span class="graph-legend-item"><span class="graph-legend-dot" style="background-color: var(--graph-agents);"></span>02 · Agents</span><span class="graph-legend-item"><span class="graph-legend-dot" style="background-color: var(--graph-algos);"></span>03 · Algorithms</span><span class="graph-legend-item"><span class="graph-legend-dot" style="background-color: var(--graph-bio);"></span>04 · Bio × AI</span><span class="graph-legend-item"><span class="graph-legend-dot" style="background-color: var(--graph-papers);"></span>05 · Papers &amp; R&amp;D</span><span class="graph-legend-item"><span class="graph-legend-dot" style="background-color: var(--graph-trouble);"></span>06 · Troubleshooting</span><span class="graph-legend-item"><span class="graph-legend-dot" style="background-color: var(--graph-game-eng);"></span>07 · Game Eng</span></div><div class="graph-outer"><div class="graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:1,&quot;scale&quot;:0.85,&quot;repelForce&quot;:2.4,&quot;centerForce&quot;:0.1,&quot;linkDistance&quot;:105,&quot;fontSize&quot;:0.52,&quot;opacityScale&quot;:1.2,&quot;showTags&quot;:false,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:true,&quot;enableRadial&quot;:false}"></div></div><div class="global-graph-outer"><div class="global-graph-modal-bar"><div class="global-graph-modal-hint"><strong>BioForge Intelligence — Knowledge Graph</strong> · Hover/Zoom for neighbors · Click to open · <code>ESC</code> to close</div><div class="graph-legend is-modal"><span class="graph-legend-item"><span class="graph-legend-dot" style="background-color: var(--graph-hub);"></span>Index Hub</span><span class="graph-legend-item"><span class="graph-legend-dot" style="background-color: var(--graph-skills);"></span>01 · Skills</span><span class="graph-legend-item"><span class="graph-legend-dot" style="background-color: var(--graph-agents);"></span>02 · Agents</span><span class="graph-legend-item"><span class="graph-legend-dot" style="background-color: var(--graph-algos);"></span>03 · Algorithms</span><span class="graph-legend-item"><span class="graph-legend-dot" style="background-color: var(--graph-bio);"></span>04 · Bio × AI</span><span class="graph-legend-item"><span class="graph-legend-dot" style="background-color: var(--graph-papers);"></span>05 · Papers &amp; R&amp;D</span><span class="graph-legend-item"><span class="graph-legend-dot" style="background-color: var(--graph-trouble);"></span>06 · Troubleshooting</span><span class="graph-legend-item"><span class="graph-legend-dot" style="background-color: var(--graph-game-eng);"></span>07 · Game Eng</span></div></div><div class="global-graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:-1,&quot;scale&quot;:0.85,&quot;repelForce&quot;:2.4,&quot;centerForce&quot;:0.1,&quot;linkDistance&quot;:105,&quot;fontSize&quot;:0.52,&quot;opacityScale&quot;:1.2,&quot;showTags&quot;:false,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:true,&quot;enableRadial&quot;:false}"></div></div></div><section class="monograph-connections" aria-label="Connected Monographs"><div class="monograph-conn-head"><div class="monograph-conn-title-group"><h3>Referenced &amp; Connected Monographs</h3><span class="monograph-conn-count">9</span></div><div class="monograph-actions"><button type="button" class="inst-ghost-btn global-graph-icon">Open Knowledge Graph</button><a href=".." class="inst-ghost-btn internal">← Index</a></div></div><ul class="monograph-conn-list"><li><span class="monograph-conn-code">02 · Agents</span><a href="../reviews/ch3_agent_loops_and_tool_interfaces" class="internal monograph-conn-link">Ch.03 · 에이전트 루프 &amp; 도구 ACI</a><span class="inst-status is-verified">verified</span></li><li><span class="monograph-conn-code">02 · Agents</span><a href="../reviews/ch4_modern_harness_4_layers" class="internal monograph-conn-link">Ch.04 · 현대 하네스 4계층 해부</a><span class="inst-status is-verified">verified</span></li><li><span class="monograph-conn-code">02 · Agents</span><a href="../reviews/ch8_critics_debate_and_physical_verifiers" class="internal monograph-conn-link">Ch.08 · 비판자 · 토론 · 물리 검증기</a><span class="inst-status is-verified">verified</span></li><li><span class="monograph-conn-code">02 · Agents</span><a href="../reviews/ch9_eval_observability_and_token_economics" class="internal monograph-conn-link">Ch.09 · 평가 · 관측성 · 토큰 경제학</a><span class="inst-status is-verified">verified</span></li><li><span class="monograph-conn-code">02 · Agents</span><a href="../reviews/ch10_2026_frontier_living_chapter" class="internal monograph-conn-link">Ch.10 · 2026+ 프론티어 Living Chapter</a><span class="inst-status is-verified">verified</span></li><li><span class="monograph-conn-code">05 · Papers &amp; R&amp;D</span><a href="../papers/2025_cemri_mast_multi_agent_failure" class="internal monograph-conn-link">[멀티] MAST · 14대 실패 분류학 (2025)</a><span class="inst-status is-verified">verified</span></li><li><span class="monograph-conn-code">05 · Papers &amp; R&amp;D</span><a href="../papers/2026_guo_underpar_budget_harness" class="internal monograph-conn-link">[하네스·예산] UnderPar · 0토큰 선행 탐색과 델타 캐시 하네스 (2026)</a><span class="inst-status is-verified">verified</span></li><li><span class="monograph-conn-code">05 · Papers &amp; R&amp;D</span><a href="../papers/2026_deng_swebench_pro_long_horizon" class="internal monograph-conn-link">[평가·장수평선] SWE-Bench Pro · 상용 스타트업 저장소와 실패 모드 해부 (2026)</a><span class="inst-status is-verified">verified</span></li><li><span class="monograph-conn-code">05 · Papers &amp; R&amp;D</span><a href="../papers/2026_lee_meta_harness_optimization" class="internal monograph-conn-link">[하네스·최적화] Meta-Harness · 파일시스템 추적 기반 하네스 코드 자동 최적화 (2026)</a><span class="inst-status is-verified">verified</span></li></ul></section></div></div><div class="right sidebar"></div><footer class><p><strong>BioForge Intelligence</strong> · BioForge 산하 독립 지식·AI 연구소 · Powered by Quartz v4.5.2 © 2026</p><ul><li><a href="../">Index</a></li><li><a href="../skills/bioforge_signature_skills_showcase">01 · Signature Skills</a></li><li><a href="../reviews/ch0_ai_agent_empirical_review">02 · Agent Architecture</a></li><li><a href="../algorithms/algo00_practical_cs_roadmap">03 · Practical CS &amp; Algorithms</a></li><li><a href="../troubleshooting/case00_troubleshooting_compendium_hub">06 · Troubleshooting</a></li><li><a href="../game_engineering/net01_herocraft_v220_netcode_and_math">07 · Game Engineering &amp; Netcode</a></li><li><a href="https://emped-team.github.io/studio/#reels">BioForge Studio ↗</a></li></ul></footer></div></div></body><script type="application/javascript" data-persist="true">function n(){let t=this.parentElement;t.classList.toggle("is-collapsed");let e=t.getElementsByClassName("callout-content")[0];if(!e)return;let l=t.classList.contains("is-collapsed");e.style.gridTemplateRows=l?"0fr":"1fr"}function c(){let t=document.getElementsByClassName("callout is-collapsible");for(let e of t){let l=e.getElementsByClassName("callout-title")[0],s=e.getElementsByClassName("callout-content")[0];if(!l||!s)continue;l.addEventListener("click",n),window.addCleanup(()=>l.removeEventListener("click",n));let o=e.classList.contains("is-collapsed");s.style.gridTemplateRows=o?"0fr":"1fr"}}document.addEventListener("nav",c);
+</script><script type="module" data-persist="true">function E(a,e){if(!a)return;function n(o){o.target===this&&(o.preventDefault(),o.stopPropagation(),e())}function r(o){o.key.startsWith("Esc")&&(o.preventDefault(),e())}a?.addEventListener("click",n),window.addCleanup(()=>a?.removeEventListener("click",n)),document.addEventListener("keydown",r),window.addCleanup(()=>document.removeEventListener("keydown",r))}function f(a){for(;a.firstChild;)a.removeChild(a.firstChild)}var m=class{constructor(e,n){this.container=e;this.content=n;this.setupEventListeners(),this.setupNavigationControls(),this.resetTransform()}isDragging=!1;startPan={x:0,y:0};currentPan={x:0,y:0};scale=1;MIN_SCALE=.5;MAX_SCALE=3;cleanups=[];setupEventListeners(){let e=this.onMouseDown.bind(this),n=this.onMouseMove.bind(this),r=this.onMouseUp.bind(this),o=this.onTouchStart.bind(this),t=this.onTouchMove.bind(this),s=this.onTouchEnd.bind(this),i=this.resetTransform.bind(this);this.container.addEventListener("mousedown",e),document.addEventListener("mousemove",n),document.addEventListener("mouseup",r),this.container.addEventListener("touchstart",o,{passive:!1}),document.addEventListener("touchmove",t,{passive:!1}),document.addEventListener("touchend",s),window.addEventListener("resize",i),this.cleanups.push(()=>this.container.removeEventListener("mousedown",e),()=>document.removeEventListener("mousemove",n),()=>document.removeEventListener("mouseup",r),()=>this.container.removeEventListener("touchstart",o),()=>document.removeEventListener("touchmove",t),()=>document.removeEventListener("touchend",s),()=>window.removeEventListener("resize",i))}cleanup(){for(let e of this.cleanups)e()}setupNavigationControls(){let e=document.createElement("div");e.className="mermaid-controls";let n=this.createButton("+",()=>this.zoom(.1)),r=this.createButton("-",()=>this.zoom(-.1)),o=this.createButton("Reset",()=>this.resetTransform());e.appendChild(r),e.appendChild(o),e.appendChild(n),this.container.appendChild(e)}createButton(e,n){let r=document.createElement("button");return r.textContent=e,r.className="mermaid-control-button",r.addEventListener("click",n),window.addCleanup(()=>r.removeEventListener("click",n)),r}onMouseDown(e){e.button===0&&(this.isDragging=!0,this.startPan={x:e.clientX-this.currentPan.x,y:e.clientY-this.currentPan.y},this.container.style.cursor="grabbing")}onMouseMove(e){this.isDragging&&(e.preventDefault(),this.currentPan={x:e.clientX-this.startPan.x,y:e.clientY-this.startPan.y},this.updateTransform())}onMouseUp(){this.isDragging=!1,this.container.style.cursor="grab"}onTouchStart(e){if(e.touches.length!==1)return;this.isDragging=!0;let n=e.touches[0];this.startPan={x:n.clientX-this.currentPan.x,y:n.clientY-this.currentPan.y}}onTouchMove(e){if(!this.isDragging||e.touches.length!==1)return;e.preventDefault();let n=e.touches[0];this.currentPan={x:n.clientX-this.startPan.x,y:n.clientY-this.startPan.y},this.updateTransform()}onTouchEnd(){this.isDragging=!1}zoom(e){let n=Math.min(Math.max(this.scale+e,this.MIN_SCALE),this.MAX_SCALE),r=this.content.getBoundingClientRect(),o=r.width/2,t=r.height/2,s=n-this.scale;this.currentPan.x-=o*s,this.currentPan.y-=t*s,this.scale=n,this.updateTransform()}updateTransform(){this.content.style.transform=`translate(${this.currentPan.x}px, ${this.currentPan.y}px) scale(${this.scale})`}resetTransform(){let n=this.content.querySelector("svg").getBoundingClientRect(),r=n.width/this.scale,o=n.height/this.scale;this.scale=1,this.currentPan={x:(this.container.clientWidth-r)/2,y:(this.container.clientHeight-o)/2},this.updateTransform()}},T=["--secondary","--tertiary","--gray","--light","--lightgray","--highlight","--dark","--darkgray","--codeFont","--bodyFont"],y;document.addEventListener("nav",async()=>{let e=document.querySelector(".center").querySelectorAll("code.mermaid");if(e.length===0)return;y||=await import("https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.4.0/mermaid.esm.min.mjs");let n=y.default,r=new WeakMap;for(let t of e)r.set(t,t.innerText);async function o(){for(let i of e){i.removeAttribute("data-processed");let c=r.get(i);c&&(i.innerHTML=c)}let t=T.reduce((i,c)=>(i[c]=window.getComputedStyle(document.documentElement).getPropertyValue(c).trim(),i),{}),s=document.documentElement.getAttribute("saved-theme")==="dark";n.initialize({startOnLoad:!1,securityLevel:"loose",theme:"base",themeVariables:{darkMode:s,background:t["--light"],fontFamily:t["--bodyFont"]||t["--codeFont"],primaryColor:t["--light"],primaryTextColor:t["--dark"],primaryBorderColor:t["--tertiary"],mainBkg:t["--light"],nodeBkg:t["--light"],nodeBorder:t["--tertiary"],textColor:t["--dark"],nodeTextColor:t["--dark"],lineColor:t["--darkgray"],secondaryColor:t["--lightgray"],tertiaryColor:t["--light"],clusterBkg:t["--light"],clusterBorder:t["--lightgray"],edgeLabelBackground:t["--light"]}}),await n.run({nodes:e})}await o(),document.addEventListener("themechange",o),window.addCleanup(()=>document.removeEventListener("themechange",o));for(let t=0;t<e.length;t++){let v=function(){let g=l.querySelector("#mermaid-space"),h=l.querySelector(".mermaid-content");if(!h)return;f(h);let w=s.querySelector("svg").cloneNode(!0);h.appendChild(w),l.classList.add("active"),g.style.cursor="grab",u=new m(g,h)},M=function(){l.classList.remove("active"),u?.cleanup(),u=null},s=e[t],i=s.parentElement,c=i.querySelector(".clipboard-button"),d=i.querySelector(".expand-button"),p=window.getComputedStyle(c),L=c.offsetWidth+parseFloat(p.marginLeft||"0")+parseFloat(p.marginRight||"0");d.style.right=`calc(${L}px + 0.3rem)`,i.prepend(d);let l=i.querySelector("#mermaid-container");if(!l)return;let u=null;d.addEventListener("click",v),E(l,M),window.addCleanup(()=>{u?.cleanup(),d.removeEventListener("click",v)})}});
+</script><script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/copy-tex.min.js" type="application/javascript" data-persist="true"></script><script src="../postscript.js" type="module" data-persist="true"></script></html>

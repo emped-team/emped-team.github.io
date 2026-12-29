@@ -5,7 +5,7 @@
   const LATEST_MAC_DMG_URL = 'https://github.com/emped-team/emped-team.github.io/releases/latest/download/HeroCraft-macOS.dmg';
   const LATEST_MAC_ZIP_URL = 'https://github.com/emped-team/emped-team.github.io/releases/latest/download/HeroCraft-macos.zip';
   const LATEST_STUDIO_EXE_URL = 'https://github.com/emped-team/emped-team.github.io/releases/latest/download/HeroCraft_Studio.exe';
-  const MIN_RELEASE = { version: '2.5.0', tag: 'v2.5.0', date: '2026-12-17' };
+  const MIN_RELEASE = { version: '2.6.0', tag: 'v2.6.0', date: '2026-12-30' };
 
   function compareVer(a, b) {
     const pa = String(a || '').replace(/^v/, '').split('.').map(Number);

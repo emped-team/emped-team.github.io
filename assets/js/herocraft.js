@@ -1,6 +1,7 @@
 // HeroCraft deep-dive portal · live deliveries.json sync + 1.00x clip switcher.
 (() => {
   const NOTES = {
+    '2.6.0': '신규 7번째 무기 한손검·방패를 정식 탑재했어요. 6체형 전완 스트랩 장착, 상대 근접 공격을 받아쳐 밀어내는 Z+C 방패 밀어내기(기술서 장착 시 기술서 우선), 66개 기술의 모션·VFX 싱크, 그리고 마이페이지·로비·대기실·전투 HUD의 7무기 UI를 반영했어요. 온라인 대전은 프로토콜 233으로 올라가 v2.6.0끼리만 연결됩니다.',
     '2.5.0': '성수 지하철·성수 아카데미 신규 2개 스테이지와 서울 전용 서버(SEUL) 실시간 스테이지 선택, 4슬롯 온라인 대기실, 신화 5무기 스킨 + 4레이어 검기 VFX + 전용 33종 사운드, 최초 실행 닉네임 설정을 정식 탑재했어요. macOS(Apple Silicon · Intel) 자동 업데이트 설치 파일(.dmg)도 함께 제공합니다.',
     '2.4.2': '6무기 전용 4층 정밀 사운드 리마스터와 실시간 믹싱(배경음 덕킹·마스터 리미터), 전 무기 3D 셀 VFX 전면 업그레이드, 그리고 곡면 반투명 방어 결계 쉴드(게이지 감소 시 균열)·지면 밀착 전술 락온 조준 표시로 전면 개편했어요.',
     '2.4.1': '구형 맨손 중복 무기 2종을 제거해 6종 정예 무기(맨손·양손무기·대검·카타나·창·쌍단검) 3×2 체계로 개편했어요. 전 체형 점프 X와 필살기의 허공 뻥범위를 완전히 근절하고, 3중 재발방지 자동 검증 락을 적용했어요.',
@@ -31,8 +32,8 @@
   const LATEST_MAC_ZIP_URL = 'https://github.com/emped-team/emped-team.github.io/releases/latest/download/HeroCraft-macos.zip';
   const LATEST_STUDIO_EXE_URL = 'https://github.com/emped-team/emped-team.github.io/releases/latest/download/HeroCraft_Studio.exe';
   const FALLBACK_BUILD = {
-    version: '2.5.0',
-    date: '2026-12-17',
+    version: '2.6.0',
+    date: '2026-12-30',
     url: LATEST_GAME_EXE_URL,
     macUrl: LATEST_MAC_DMG_URL,
     studioUrl: LATEST_STUDIO_EXE_URL,
@@ -64,7 +65,7 @@
       seen.add(v);
       builds.push({
         version: v,
-        date: String(lr.date || '2026-12-17'),
+        date: String(lr.date || '2026-12-30'),
         url: String(lr.game_exe_url).endsWith('.exe') ? LATEST_GAME_EXE_URL : lr.game_exe_url,
         macUrl,
         studioUrl: String(lr.studio_exe_url || '').endsWith('.exe')
@@ -133,8 +134,18 @@
     const list = document.querySelector('[data-timeline]');
     const template = document.getElementById('tl-row');
     if (list && template) {
+      // Releases without a delivery report exist only in the static HTML rows: keep them in the history.
+      const known = new Set(builds.map((b) => b.version));
+      const older = [...list.querySelectorAll('.tl')]
+        .map((li) => ({
+          version: li.querySelector('.tl__ver').textContent.replace(/^v/, ''),
+          date: li.querySelector('.tl__date').textContent,
+          report: '',
+        }))
+        .filter((b) => !known.has(b.version));
+      const rows = [...builds, ...older].sort((a, b) => compareVer(a.version, b.version));
       list.replaceChildren();
-      builds.slice(0, 8).forEach((b, i) => {
+      rows.slice(0, 8).forEach((b, i) => {
         const row = template.content.firstElementChild.cloneNode(true);
         row.classList.toggle('tl--latest', i === 0);
         row.querySelector('.tl__date').textContent = b.date;

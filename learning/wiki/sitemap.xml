@@ -23,6 +23,9 @@
     <loc>https://emped-team.github.io/learning/wiki/bio_ai/2024_abramson_alphafold3_biomolecular_interactions</loc>
     <lastmod>2026-12-10T15:00:00.000Z</lastmod>
   </url><url>
+    <loc>https://emped-team.github.io/learning/wiki/bio_ai/2025_pacesa_bindcraft_protein_binders</loc>
+    <lastmod>2026-12-24T15:00:00.000Z</lastmod>
+  </url><url>
     <loc>https://emped-team.github.io/learning/wiki/bio_ai/2025_passaro_boltz2_binding_affinity</loc>
     <lastmod>2026-12-17T15:00:00.000Z</lastmod>
   </url><url>
@@ -39,7 +42,7 @@
     <lastmod>2026-12-05T15:00:00.000Z</lastmod>
   </url><url>
     <loc>https://emped-team.github.io/learning/wiki/bio_ai/critic_and_physical_verifiers</loc>
-    <lastmod>2026-12-17T15:00:00.000Z</lastmod>
+    <lastmod>2026-12-24T15:00:00.000Z</lastmod>
   </url><url>
     <loc>https://emped-team.github.io/learning/wiki/game_engineering/net01_herocraft_v220_netcode_and_math</loc>
     <lastmod>2026-12-10T15:00:00.000Z</lastmod>
@@ -51,7 +54,7 @@
     <lastmod>2026-12-18T15:00:00.000Z</lastmod>
   </url><url>
     <loc>https://emped-team.github.io/learning/wiki/</loc>
-    <lastmod>2026-12-17T15:00:00.000Z</lastmod>
+    <lastmod>2026-12-24T15:00:00.000Z</lastmod>
   </url><url>
     <loc>https://emped-team.github.io/learning/wiki/papers/2022_wei_chain_of_thought</loc>
     <lastmod>2026-12-05T15:00:00.000Z</lastmod>
@@ -131,6 +134,9 @@
     <loc>https://emped-team.github.io/learning/wiki/papers/2025_zhang_swebench_live</loc>
     <lastmod>2026-12-05T15:00:00.000Z</lastmod>
   </url><url>
+    <loc>https://emped-team.github.io/learning/wiki/papers/2026_araujo_retargeting_matters_gmr</loc>
+    <lastmod>2026-12-21T15:00:00.000Z</lastmod>
+  </url><url>
     <loc>https://emped-team.github.io/learning/wiki/papers/2026_barres_tau2_bench_dual_control</loc>
     <lastmod>2026-12-17T15:00:00.000Z</lastmod>
   </url><url>
@@ -142,6 +148,18 @@
   </url><url>
     <loc>https://emped-team.github.io/learning/wiki/papers/2026_kassis_scientific_agent_skills</loc>
     <lastmod>2026-12-05T15:00:00.000Z</lastmod>
+  </url><url>
+    <loc>https://emped-team.github.io/learning/wiki/papers/2026_lee_meta_harness_optimization</loc>
+    <lastmod>2026-12-24T15:00:00.000Z</lastmod>
+  </url><url>
+    <loc>https://emped-team.github.io/learning/wiki/papers/2026_merrill_terminal_bench_cli_agents</loc>
+    <lastmod>2026-12-21T15:00:00.000Z</lastmod>
+  </url><url>
+    <loc>https://emped-team.github.io/learning/wiki/papers/2026_ouyang_reasoningbank_test_time_memory</loc>
+    <lastmod>2026-12-21T15:00:00.000Z</lastmod>
+  </url><url>
+    <loc>https://emped-team.github.io/learning/wiki/papers/2026_xia_skillrl_recursive_skills</loc>
+    <lastmod>2026-12-24T15:00:00.000Z</lastmod>
   </url><url>
     <loc>https://emped-team.github.io/learning/wiki/papers/2026_zhang_agentic_context_engineering</loc>
     <lastmod>2026-12-17T15:00:00.000Z</lastmod>
@@ -156,7 +174,7 @@
     <lastmod>2026-12-05T15:00:00.000Z</lastmod>
   </url><url>
     <loc>https://emped-team.github.io/learning/wiki/reviews/ch10_2026_frontier_living_chapter</loc>
-    <lastmod>2026-12-17T15:00:00.000Z</lastmod>
+    <lastmod>2026-12-24T15:00:00.000Z</lastmod>
   </url><url>
     <loc>https://emped-team.github.io/learning/wiki/reviews/ch1_context_window_physics</loc>
     <lastmod>2026-12-10T15:00:00.000Z</lastmod>
