@@ -1,6 +1,7 @@
 // HeroCraft deep-dive portal · live deliveries.json sync + 1.00x clip switcher.
 (() => {
   const NOTES = {
+    '2.6.1': '대검에 맞은 상대는 더 오래 휘청이고 더 멀리 밀려나고, 쌍단검은 한 번 휘두르면 두 번 베어요(총 데미지는 거의 같아요). 딱 맞춰 누르거나 캔슬로 이은 무기 공격이 맨손 속도로 나가던 버그를 고쳤어요. 이제 약공격에서 이어 쓰는 필살기도 무기 고유 속도로 나가서 확정 콤보가 늘었어요. 여섯 무기의 지상 기본기는 칼이 닿는 순간에 맞도록 타격 시점을 다시 맞췄고, 대시 공격은 대체로 더 먼 거리에서도 맞아요. 쌍단검처럼 짧은 무기가 헤비 체형에게 잘 닿지 않던 문제와, 지연이 있는 온라인 대전에서 이어 친 공격이 내 화면에 두 번 나오던 문제도 고쳤어요. 온라인 대전은 프로토콜 234로 올라가 v2.6.1끼리만 연결됩니다.',
     '2.6.0': '신규 7번째 무기 한손검·방패를 정식 탑재했어요. 6체형 전완 스트랩 장착, 상대 근접 공격을 받아쳐 밀어내는 Z+C 방패 밀어내기(기술서 장착 시 기술서 우선), 66개 기술의 모션·VFX 싱크, 그리고 마이페이지·로비·대기실·전투 HUD의 7무기 UI를 반영했어요. 온라인 대전은 프로토콜 233으로 올라가 v2.6.0끼리만 연결됩니다.',
     '2.5.0': '성수 지하철·성수 아카데미 신규 2개 스테이지와 서울 전용 서버(SEUL) 실시간 스테이지 선택, 4슬롯 온라인 대기실, 신화 5무기 스킨 + 4레이어 검기 VFX + 전용 33종 사운드, 최초 실행 닉네임 설정을 정식 탑재했어요. macOS(Apple Silicon · Intel) 자동 업데이트 설치 파일(.dmg)도 함께 제공합니다.',
     '2.4.2': '6무기 전용 4층 정밀 사운드 리마스터와 실시간 믹싱(배경음 덕킹·마스터 리미터), 전 무기 3D 셀 VFX 전면 업그레이드, 그리고 곡면 반투명 방어 결계 쉴드(게이지 감소 시 균열)·지면 밀착 전술 락온 조준 표시로 전면 개편했어요.',
@@ -32,8 +33,8 @@
   const LATEST_MAC_ZIP_URL = 'https://github.com/emped-team/emped-team.github.io/releases/latest/download/HeroCraft-macos.zip';
   const LATEST_STUDIO_EXE_URL = 'https://github.com/emped-team/emped-team.github.io/releases/latest/download/HeroCraft_Studio.exe';
   const FALLBACK_BUILD = {
-    version: '2.6.0',
-    date: '2026-12-30',
+    version: '2.6.1',
+    date: '2026-12-31',
     url: LATEST_GAME_EXE_URL,
     macUrl: LATEST_MAC_DMG_URL,
     studioUrl: LATEST_STUDIO_EXE_URL,
@@ -65,7 +66,7 @@
       seen.add(v);
       builds.push({
         version: v,
-        date: String(lr.date || '2026-12-30'),
+        date: String(lr.date || '2026-12-31'),
         url: String(lr.game_exe_url).endsWith('.exe') ? LATEST_GAME_EXE_URL : lr.game_exe_url,
         macUrl,
         studioUrl: String(lr.studio_exe_url || '').endsWith('.exe')
