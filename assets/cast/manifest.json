@@ -7,7 +7,7 @@
     "avatar": "slender_f_avatar.png",
     "width": 900,
     "height": 1350,
-    "bytes": 307532
+    "bytes": 282942
   },
   {
     "id": "slender_m",
@@ -17,7 +17,7 @@
     "avatar": "slender_m_avatar.png",
     "width": 900,
     "height": 1350,
-    "bytes": 320248
+    "bytes": 356528
   },
   {
     "id": "average_f",
@@ -27,7 +27,7 @@
     "avatar": "average_f_avatar.png",
     "width": 900,
     "height": 1350,
-    "bytes": 333470
+    "bytes": 218546
   },
   {
     "id": "average_m",
@@ -37,7 +37,7 @@
     "avatar": "average_m_avatar.png",
     "width": 900,
     "height": 1350,
-    "bytes": 345939
+    "bytes": 248592
   },
   {
     "id": "heavy_f",
@@ -47,7 +47,7 @@
     "avatar": "heavy_f_avatar.png",
     "width": 900,
     "height": 1350,
-    "bytes": 354766
+    "bytes": 430003
   },
   {
     "id": "heavy_m",
@@ -57,6 +57,6 @@
     "avatar": "heavy_m_avatar.png",
     "width": 900,
     "height": 1350,
-    "bytes": 367427
+    "bytes": 442077
   }
 ]

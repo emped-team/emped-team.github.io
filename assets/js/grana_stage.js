@@ -15,7 +15,7 @@
   const SVG_W = 1600;
   const SVG_H = 900;
 
-  // Verified v2.4.2 6-weapon 3×2 lineup physics summaries
+  // v2.7.0: what one finisher does with each body, after the game's own sentences (scripts/body_morph_data.gd "finishers")
   const WEAPON_SPECS = [
     {
       id: 'bare_fist',
@@ -25,27 +25,27 @@
     {
       id: 'two_handed',
       name: '양손무기',
-      summary: '양손무기 (1.60m · 1.12×) — 슬렌더: 올려베기→[V] 공중 추격 · 보통: 투구깨기 바운드 · 헤비: 대지 양단 내려찍기 OTG',
+      summary: '양손무기 (1.60m · X X 등 뒤로 메치기) — 슬렌더: 걸어서 등 뒤로 높이 던지기 · 보통: 등 뒤에 메치고 한 대 더 · 헤비: 어깨 너머로 메다꽂고 또 찍기',
     },
     {
       id: 'greatsword',
       name: '대검',
-      summary: '대검 (1.58m · 1.16×) — 슬렌더: 대검 올려베기→[V] · 보통: 대검 양단 바운드 · 헤비: 대검 대지 분쇄 OTG',
+      summary: '대검 (1.58m · X X 팽이처럼 돌리기) — 슬렌더: 제자리에서 돌다 쓰러지게 하기 · 보통: 돌려 미끄러뜨리고 한 대 더 · 헤비: 돌려서 벽까지 날리기',
     },
     {
       id: 'katana',
       name: '카타나',
-      summary: '카타나 (1.08m · 1.06×) — 슬렌더: 발도 올려베기→[V] · 보통: 일섬 바운드 · 헤비: 거합 대지 절단 OTG',
+      summary: '카타나 (1.08m · C C C 베고 지나가기) — 슬렌더: 지나가면 상대가 무릎 꿇고 쓰러지기 · 보통: 굳은 상대 등 뒤에서 한 대 더 · 헤비: 어깨로 뚫고 지나가며 눕히기',
     },
     {
       id: 'spear',
-      name: '창',
-      summary: '창 (1.88m · 최장 리치) — 슬렌더: 올려치기→[V] 공중 추격 · 보통: 내려찍기 바운드 · 헤비: 대지 관통 OTG',
+      name: '언월도',
+      summary: '언월도 (1.88m · X X 멀리 날리기) — 슬렌더: 자루를 짚고 날아 차기 · 보통: 굴려 보내고 쫓아가 한 대 더 · 헤비: 홈런처럼 날려 벽에 박기',
     },
     {
       id: 'dual_dagger',
       name: '쌍단검',
-      summary: '쌍단검 (0.42m×2 · 최고속 1.10×) — 슬렌더: 쌍검 올려베기→[V] · 보통: 쌍검 십자 바운드 · 헤비: 쌍검 대지 찢기 OTG',
+      summary: '쌍단검 (0.42m×2 · C C C 난도질) — 슬렌더: 빙 돌며 난도질하고 등 뒤로 · 보통: 붙잡아 두고 여섯 번 찌르기 · 헤비: 가드를 부수며 난도질하고 꽂기',
     },
   ];
 
