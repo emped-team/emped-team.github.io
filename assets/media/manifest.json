@@ -1,29 +1,29 @@
 {
-  "herocraft_trailer_v242.mp4": {
-    "source": "site/assets/media/herocraft_trailer_v242.mp4",
-    "bytes": 7250107,
-    "poster": "herocraft_trailer_v242.jpg",
+  "herocraft_trailer_v271.mp4": {
+    "source": "site/assets/media/herocraft_trailer_v271.mp4",
+    "bytes": 7337689,
+    "poster": "herocraft_trailer_v271.jpg",
     "width": 1280,
     "height": 720,
-    "duration_s": 21.4,
+    "duration_s": 20.0,
     "fps": 30.0
   },
-  "herocraft_3bodies_same_weapon.mp4": {
-    "source": "site/assets/media/herocraft_3bodies_same_weapon.mp4",
-    "bytes": 6456236,
-    "poster": "herocraft_3bodies_same_weapon.jpg",
-    "width": 1280,
-    "height": 720,
-    "duration_s": 15.1,
-    "fps": 30.0
-  },
-  "herocraft_v242_combat_craft.mp4": {
-    "source": "site/assets/media/herocraft_v242_combat_craft.mp4",
-    "bytes": 6032229,
-    "poster": "herocraft_v242_combat_craft.jpg",
+  "herocraft_3bodies_v271.mp4": {
+    "source": "site/assets/media/herocraft_3bodies_v271.mp4",
+    "bytes": 6389087,
+    "poster": "herocraft_3bodies_v271.jpg",
     "width": 1280,
     "height": 720,
     "duration_s": 13.8,
+    "fps": 30.0
+  },
+  "herocraft_finishers_v271.mp4": {
+    "source": "site/assets/media/herocraft_finishers_v271.mp4",
+    "bytes": 6349893,
+    "poster": "herocraft_finishers_v271.jpg",
+    "width": 1280,
+    "height": 720,
+    "duration_s": 13.6,
     "fps": 30.0
   },
   "skill_01_combat_xray.mp4": {

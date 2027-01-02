@@ -15,39 +15,17 @@
   const SVG_W = 1600;
   const SVG_H = 900;
 
-  // v2.7.0: what one finisher does with each body, after the game's own sentences (scripts/body_morph_data.gd "finishers")
-  const WEAPON_SPECS = [
-    {
-      id: 'bare_fist',
-      name: '맨손',
-      summary: '맨손 (순수 체술) — 슬렌더: 올려차기→[V] 공중 추격 · 보통: 내려찍기 1.05m 바운드 · 헤비: 땅찍기·땅긁기 OTG',
-    },
-    {
-      id: 'two_handed',
-      name: '양손무기',
-      summary: '양손무기 (1.60m · X X 등 뒤로 메치기) — 슬렌더: 걸어서 등 뒤로 높이 던지기 · 보통: 등 뒤에 메치고 한 대 더 · 헤비: 어깨 너머로 메다꽂고 또 찍기',
-    },
-    {
-      id: 'greatsword',
-      name: '대검',
-      summary: '대검 (1.58m · X X 팽이처럼 돌리기) — 슬렌더: 제자리에서 돌다 쓰러지게 하기 · 보통: 돌려 미끄러뜨리고 한 대 더 · 헤비: 돌려서 벽까지 날리기',
-    },
-    {
-      id: 'katana',
-      name: '카타나',
-      summary: '카타나 (1.08m · C C C 베고 지나가기) — 슬렌더: 지나가면 상대가 무릎 꿇고 쓰러지기 · 보통: 굳은 상대 등 뒤에서 한 대 더 · 헤비: 어깨로 뚫고 지나가며 눕히기',
-    },
-    {
-      id: 'spear',
-      name: '언월도',
-      summary: '언월도 (1.88m · X X 멀리 날리기) — 슬렌더: 자루를 짚고 날아 차기 · 보통: 굴려 보내고 쫓아가 한 대 더 · 헤비: 홈런처럼 날려 벽에 박기',
-    },
-    {
-      id: 'dual_dagger',
-      name: '쌍단검',
-      summary: '쌍단검 (0.42m×2 · C C C 난도질) — 슬렌더: 빙 돌며 난도질하고 등 뒤로 · 보통: 붙잡아 두고 여섯 번 찌르기 · 헤비: 가드를 부수며 난도질하고 꽂기',
-    },
-  ];
+  // Weapon: name, keys, what only it does, then what those keys do with Slender, Average and Heavy.
+  // The game's own sentences (scripts/body_morph_data.gd BARE_FINISHERS / "finishers"); keep them in step.
+  const WEAPON_SPECS = {
+    bare_fist: ['맨손', 'X X', '주먹과 발로 싸워요', '차올려서 공중에 띄워요', '내려차서 바닥에 튕겨 올려요', '날아오르며 무릎으로 쳐서 날려요'],
+    two_handed: ['도끼', 'X X', '막혀도 상대 가드를 크게 깎아요', '도끼로 걸어 등 뒤로 높이 던져요', '도끼로 걸어 등 뒤에 메쳐요', '어깨 너머로 메다꽂아요'],
+    greatsword: ['대검', 'X X', '맞은 상대를 더 멀리 밀어내요', '상대가 제자리에서 팽이처럼 돌다 쓰러져요', '상대가 돌면서 미끄러져요', '팽이처럼 돌려 벽까지 날려요'],
+    katana: ['카타나', 'C C C', '딱 맞춰 이어 누르면 한 번 더 베요', '베고 지나가면 상대가 무릎 꿇고 쓰러져요', '베고 지나가 굳은 상대의 등 뒤에 서요', '어깨로 뚫고 지나가며 바로 눕혀요'],
+    spear: ['언월도', 'X X', '일곱 무기 중 가장 멀리 닿아요', '언월도를 짚고 날아 차서 날려요', '멀리 굴려 보내고 쫓아가 한 대 더 때려요', '홈런처럼 제일 멀리 날려 벽에 박아요'],
+    dual_dagger: ['쌍단검', 'C C C', '한 번 휘두르면 두 번 베요', '빙 돌면서 난도질하고 등 뒤에 서요', '붙잡아 두고 여섯 번 찔러요', '가드를 부수며 난도질하고 바닥에 꽂아요'],
+    sword_and_shield: ['한손검·방패', 'C C C', '방패로 공격을 받아쳐요', '방패로 치고 뒤로 물러나요', '방패로 얼굴을 쳐서 오래 비틀거리게 해요', '방패로 밀고 들어가 벽에 박아요'],
+  };
 
   // 4 Native 1920×1080 Actual Bandaged HeroCraft 3-Body Plates + 4 Matched Depth Maps
   const PLATES_META = [
@@ -603,7 +581,7 @@
   const nextBtn = stage.querySelector('[data-grana-next]');
   const weaponsBar = stage.querySelector('[data-grana-weapons]');
   const weaponBtns = Array.from(stage.querySelectorAll('[data-weapon-id]'));
-  const weaponSummary = stage.querySelector('[data-weapon-summary]');
+  const weaponCells = Array.from(stage.querySelectorAll('[data-weapon-summary] :is(b, kbd, dd)'));
 
   // Breakpoint parity: exact CSS matchMedia('(max-width: 760px)')
   const compactMQ = window.matchMedia('(max-width: 760px)');
@@ -611,16 +589,14 @@
     return compactMQ.matches;
   }
 
-  // ── 6-Weapon Arsenal Strip (Act 4) ────────────────────────────────────────
+  // ── 7-Weapon Strip (Act 4) ────────────────────────────────────────
   function selectWeapon(weaponId) {
-    const spec = WEAPON_SPECS.find((w) => w.id === weaponId) || WEAPON_SPECS[3];
     weaponBtns.forEach((btn) => {
-      const active = btn.dataset.weaponId === spec.id;
-      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      btn.setAttribute('aria-pressed', btn.dataset.weaponId === weaponId ? 'true' : 'false');
     });
-    if (weaponSummary) {
-      weaponSummary.textContent = spec.summary;
-    }
+    weaponCells.forEach((cell, i) => {
+      cell.textContent = WEAPON_SPECS[weaponId][i];
+    });
   }
 
   weaponBtns.forEach((btn) => {
@@ -1066,7 +1042,7 @@
     fallbackBg.classList.remove('is-ready');
   }
 
-  // ── Memoized Editorial Copy, Scrim, Rail & 6-Weapon Bar (W1: zero idle DOM writes)
+  // ── Memoized Editorial Copy, Scrim, Rail & 7-Weapon Bar (W1: zero idle DOM writes)
   function updateEditorialPanels(P, rect) {
     const pastStory = rect.bottom <= 80;
     if (Math.abs(P - lastPanelP) < 0.0001 && pastStory === lastPastStory) {
@@ -1120,7 +1096,7 @@
       }
     }
 
-    // Bottom 6-Weapon Arsenal Strip glides up cleanly during Act 4B (0.87..0.94)
+    // Bottom 7-weapon strip glides up cleanly during Act 4B (0.87..0.94)
     if (weaponsBar) {
       const wOp = smoothstep(0.87, 0.935, P);
       const wActive = wOp > 0.4;
